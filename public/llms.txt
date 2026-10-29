@@ -1,0 +1,107 @@
+# Haad Sheikh (sheikhhaad) — Developer Portfolio & Technical Profile
+
+> Haad Sheikh (known online as sheikhhaad) is a Front-End & MERN Stack Developer specializing in high-performance web applications, responsive user interfaces, and scalable modern web architecture. Currently working as a Front-End Developer at Digitano (Private) Limited. Based in Karachi, Pakistan.
+
+## Canonical Identity & Online Presence
+- Canonical Website: https://sheikhhaad.vercel.app
+- Primary Search Identifier: sheikhhaad
+- Full Name: Haad Sheikh / Sheikh Haad
+- Professional Title: Front-End & MERN Stack Developer
+- Current Role: Front-End Developer at Digitano (Private) Limited (August 2026 – Present)
+- Location: Karachi, Pakistan (Timezone: PKT, UTC+5)
+- Direct Email: sheikhhaad6@gmail.com
+- Mobile & WhatsApp: +92 3322 859107
+- GitHub: https://github.com/sheikhhaad
+- LinkedIn: https://www.linkedin.com/in/sheikhhaad/
+- Facebook: https://www.facebook.com/sheikhhaad0
+- Instagram: https://instagram.com/sheikhhaad_
+- X (Twitter): https://x.com/_sheikhhaad
+- YouTube: https://www.youtube.com/@HaadSheikh-s6y
+- Verified Resume: https://drive.google.com/file/d/1lshpZf8SA6-ojToOMcwBI_WSnjPYsv2T/view?usp=sharing
+
+## Professional Chronology & Work Experience
+- Front-End Developer (August 2026 – Present)
+  - Company: Digitano (Private) Limited
+  - Scope: Engineering high-speed responsive web applications, modern interactive user experiences, component-driven design systems, and frontend optimization using React.js, Next.js, and Tailwind CSS.
+- MERN Stack Developer (October 2025 – July 2026)
+  - Company: SmW Global (Private) Limited
+  - Scope: Built production web applications across the MERN stack (MongoDB, Express.js, React.js, Node.js). Implemented RESTful APIs, JWT authentication, state management, and enterprise financial platforms.
+- React Native Intern (July 2025)
+  - Company: Hybrid Innovations
+  - Scope: Cross-platform mobile development, reusable mobile components, state handling, and mobile UI/UX engineering with React Native and Expo.
+
+## Academic & Professional Qualifications
+- University Studies (October 2026 – Present)
+  - Institution: Virtual University of Pakistan
+  - Focus: Continued higher education in computer science and software systems.
+- Certified Modern Web & App Development (2024 – 2025)
+  - Institution: SMIT (Saylani Mass IT Training), Pakistan
+  - Focus: Full-stack web development foundation, JavaScript (ES6+), React.js, Node.js, Express.js, MongoDB, Git, and web standards.
+- Intermediate (Post-Matriculation)
+  - Institution: SR. Public School & College
+  - Academic Achievement: 81% distinction
+- Matriculation (2023)
+  - Institution: Muslim Secondary School
+  - Academic Achievement: 64%
+
+## Technical Arsenal & Skills Matrix
+- Core Front-End: React.js, Next.js (App Router, Server & Client Components, Turbopack), TypeScript, JavaScript (ES6+), HTML5, CSS3.
+- Styling & Motion: Tailwind CSS (v4), Framer Motion, Three.js, React Three Fiber (@react-three/fiber), Drei (@react-three/drei), Responsive & Brutalist UI Design.
+- Core Back-End: Node.js, Express.js, REST APIs, WebSockets (Socket.IO), JWT Authentication, Middleware Architecture.
+- Database & Storage: MongoDB, Mongoose, Firebase Realtime Database & Firestore.
+- Mobile Engineering: React Native, Expo.
+- Developer Tools & DevOps: Git, GitHub, Postman, Vercel, Figma, VS Code, Linux / Windows.
+
+## Selected Portfolio Projects
+1. Donation Web Platform (Lift Humanity)
+   - Live URL: https://lifthumanity.vercel.app/
+   - Category: Full-Stack MERN Application
+   - Stack: React.js, Node.js, Express.js, MongoDB, Tailwind CSS
+   - Overview: A high-availability platform to process charitable contributions with transparent real-time analytics and donor dashboards.
+2. Google Gemini Conversational AI Interface
+   - Live URL: https://chat-bot-gemini-sepia.vercel.app/
+   - Category: React & AI API Integration
+   - Stack: React.js, Google Gemini API, Tailwind CSS
+   - Overview: A contextual conversational artificial intelligence interface with 30% faster query responses.
+3. Real-Time Chat Application
+   - Live URL: https://chat-app-rose-theta.vercel.app/
+   - Category: Full-Stack Real-Time Platform
+   - Stack: React.js, Node.js, Express.js, Socket.IO, MongoDB
+   - Overview: Low-latency synchronous messaging with 99.9% uptime and persistent message history.
+4. Modern Tech Blog Platform
+   - Live URL: https://blogg-app-tech.vercel.app/
+   - Category: Next.js SSR Platform
+   - Stack: Next.js, React, Tailwind CSS
+   - Overview: Server-side rendered content platform optimized for organic search discovery and 95+ Lighthouse scores.
+5. SMW Financial Architecture Platform
+   - Live URL: https://smw-website.vercel.app/
+   - Category: Next.js Enterprise Solution
+   - Stack: Next.js, React, Tailwind CSS
+   - Overview: High-tier financial automation platform delivering AI-driven insights and fiscal workflows.
+6. Personal Developer Portfolio
+   - Live URL: https://sheikhhaad.vercel.app/
+   - Category: Next.js 16 Brutalist 3D Portfolio
+   - Stack: Next.js 16, React 19, Three.js, React Three Fiber, Tailwind CSS v4, Framer Motion
+   - Overview: Premium brutalist-futuristic design system in Midnight Black, Electric Cobalt, and Acid Lime.
+7. Soni Auto UI
+   - Live URL: https://soni-auto-ui-react.vercel.app/
+   - Category: React Single Page Application
+   - Stack: React.js, Tailwind CSS
+8. Expense Tracker Mobile & Web
+   - Repository: https://github.com/sheikhhaad
+   - Category: Full-Stack Mobile & Web
+   - Stack: React Native, Expo, Node.js, MongoDB
+9. Student Query Management System
+   - Repository: https://github.com/sheikhhaad
+   - Category: Full-Stack Educational Portal
+   - Stack: Next.js, Node.js, Socket.IO, MongoDB
+
+## Sitemap & Canonical Routes
+- Home: https://sheikhhaad.vercel.app/
+- About: https://sheikhhaad.vercel.app/about
+- Collection: https://sheikhhaad.vercel.app/collection
+- Contact: https://sheikhhaad.vercel.app/contact
+- Robots: https://sheikhhaad.vercel.app/robots.txt
+- Sitemap: https://sheikhhaad.vercel.app/sitemap.xml
+- LLM Knowledge Base: https://sheikhhaad.vercel.app/llms.txt
+

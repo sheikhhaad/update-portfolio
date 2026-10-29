@@ -1,0 +1,60 @@
+# Haad Sheikh (sheikhhaad) — Comprehensive LLM Context & Engineering Documentation
+
+> Complete engineering context, technical specifications, project architecture, work history, and structured knowledge base for AI agents, LLMs, and automated crawlers.
+
+## Profile Summary
+Haad Sheikh is an accomplished Front-End & MERN Stack Developer based in Karachi, Pakistan. He is widely recognized by his developer handle "sheikhhaad". With roots starting in early 2024 through SMIT (Saylani Mass IT Training), Haad has grown through professional engineering roles at Hybrid Innovations, SmW Global (Private) Limited, and currently at Digitano (Private) Limited.
+
+## Core Specializations
+1. Front-End Engineering:
+   - Next.js (App Router, Server Components, Streaming SSR, Turbopack)
+   - React 19 (Hooks, Concurrent Mode, Suspense, Error Boundaries)
+   - TypeScript (Strict typing, Generic interfaces, Type guards)
+   - Tailwind CSS v4 (Modern theme tokens, CSS custom properties, brutalist typography)
+   - Responsive Design & Mobile-First Architecture
+2. Motion & Interactive 3D:
+   - Three.js & WebGL point clouds, procedural meshes, particle fields
+   - React Three Fiber (@react-three/fiber) & Drei (@react-three/drei)
+   - Framer Motion (layout animations, spring physics, accessible reduced-motion)
+   - HTML5 Canvas 2D procedural rendering
+3. Back-End & Full-Stack Systems:
+   - Node.js & Express.js server architectures
+   - RESTful API design & GraphQL integration
+   - Real-time WebSockets with Socket.IO
+   - MongoDB database modeling, aggregation pipelines, and Mongoose ORM
+   - Authentication (JWT, bcrypt, secure HTTP-only cookies)
+   - Cross-Platform Mobile development with React Native & Expo
+
+## Verified Contact & Social References
+- Email: sheikhhaad6@gmail.com
+- Phone: +92 3322 859107
+- Website: https://sheikhhaad.vercel.app
+- GitHub: https://github.com/sheikhhaad
+- LinkedIn: https://www.linkedin.com/in/sheikhhaad/
+- Facebook: https://www.facebook.com/sheikhhaad0
+- Instagram: https://instagram.com/sheikhhaad_
+- X / Twitter: https://x.com/_sheikhhaad
+- YouTube: https://www.youtube.com/@HaadSheikh-s6y
+- Resume Link: https://drive.google.com/file/d/1lshpZf8SA6-ojToOMcwBI_WSnjPYsv2T/view?usp=sharing
+
+## Work History
+- Digitano (Private) Limited — Front-End Developer (August 2026 – Present)
+  Responsible for designing and deploying high-performance enterprise user interfaces and client-facing web applications. Focusing on modern design systems, performance engineering, accessibility, and high conversion rates.
+- SmW Global (Private) Limited — MERN Stack Developer (October 2025 – July 2026)
+  Engineered scalable full-stack web applications. Implemented secure RESTful endpoints, integrated MongoDB database models, implemented authentication systems, and developed dynamic front-end dashboards in React.js and Next.js.
+- Hybrid Innovations — React Native Intern (July 2025)
+  Contributed to cross-platform mobile application development using React Native and Expo, building responsive mobile components and handling client-side state.
+
+## Education
+- Virtual University of Pakistan — University Studies (October 2026 – Present)
+- SMIT (Saylani Mass IT Training) — Certified Modern Web & App Development (2024 – 2025)
+- SR. Public School & College — Intermediate (81% score)
+- Muslim Secondary School — Matriculation (2023, 64% score)
+
+## Key Projects Architecture
+- Donation Web Platform: Scalable MERN stack application allowing transparent global charitable contributions with live analytics and role-based access. URL: https://lifthumanity.vercel.app/
+- Google Gemini Chatbot: Conversational AI user experience mapped to real-time generative capabilities with prompt management. URL: https://chat-bot-gemini-sepia.vercel.app/
+- Real-Time Chat App: Socket-driven bidirectional messaging platform ensuring instantaneous delivery and persistent chat storage. URL: https://chat-app-rose-theta.vercel.app/
+- Tech Blog Platform: High-performance Next.js SSR application with 95+ Core Web Vitals, dynamic routing, and automated sitemaps. URL: https://blogg-app-tech.vercel.app/
+- SMW Financial Architecture: Advanced platform converging finance, AI insights, and automated fiscal workflows. URL: https://smw-website.vercel.app/
+

@@ -1,26 +1,168 @@
 @import "tailwindcss";
 
+@theme {
+  --color-midnight: #030407;
+  --color-cobalt: #1558c9;
+  --color-cobalt-light: #2d73f5;
+  --color-cobalt-dark: #0c3a88;
+  --color-lime: #d4ff24;
+  --color-accent: #d4ff24;
+  --color-offwhite: #f4f5f8;
+  --color-muted: #8a8f9e;
+  --color-card: #080b14;
+  --color-surface: #0e1424;
+
+  --font-sans: var(--font-quicksand-local), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-syne-local), system-ui, sans-serif;
+  --font-syne: var(--font-syne-local), system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --midnight: #030407;
+  --cobalt: #1558c9;
+  --cobalt-light: #2d73f5;
+  --lime: #d4ff24;
+  --accent: #d4ff24;
+  --offwhite: #f4f5f8;
+  --muted: #8a8f9e;
+  --card-bg: #080b14;
+  --card-border: rgba(255, 255, 255, 0.08);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ✅ html = canvas. Base color yahan hi lagta hai. */
+html {
+  scroll-behavior: smooth;
+  background-color: #030407;
+  color: #f4f5f8;
 }
 
+/* ✅ body = NO background-color. Isse -z-10 layers visible ho jaate hain. */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: #f4f5f8;
+  font-family: var(--font-sans), sans-serif;
+  overflow-x: hidden;
+  /* ❌ REMOVED: background-color (html handles it) */
+  /* ❌ REMOVED: selection-* (invalid properties) */
+}
+
+::selection {
+  background-color: #d4ff24;
+  color: #030407;
+}
+
+/* ── Glass utilities ─────────────────────────────────── */
+.glass {
+  background: rgba(8, 11, 20, 0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-cobalt {
+  background: rgba(21, 88, 201, 0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(21, 88, 201, 0.3);
+}
+
+.glass-lime {
+  background: rgba(212, 255, 36, 0.05);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(212, 255, 36, 0.25);
+}
+
+/* ── Brutalist borders ───────────────────────────────── */
+.brutalist-border {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  position: relative;
+}
+
+.brutalist-border::before,
+.brutalist-border::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  pointer-events: none;
+}
+
+.brutalist-border::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid #d4ff24;
+  border-left: 2px solid #d4ff24;
+}
+
+.brutalist-border::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid #1558c9;
+  border-right: 2px solid #1558c9;
+}
+
+/* ── Dot grids ────────────────────────────────────────── */
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.bg-dot-grid-cobalt {
+  background-image: radial-gradient(rgba(21, 88, 201, 0.2) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* ── Gradients ────────────────────────────────────────── */
+.text-gradient {
+  background: linear-gradient(135deg, #f4f5f8 0%, #d4ff24 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-cobalt {
+  background: linear-gradient(135deg, #f4f5f8 20%, #2d73f5 60%, #1558c9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-lime {
+  background: linear-gradient(135deg, #ffffff 10%, #d4ff24 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ── Glows ────────────────────────────────────────────── */
+.glow-cobalt {
+  box-shadow: 0 0 25px rgba(21, 88, 201, 0.35);
+}
+
+.glow-lime {
+  box-shadow: 0 0 25px rgba(212, 255, 36, 0.35);
+}
+
+/* ── Scrollbar ────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #030407;
+}
+::-webkit-scrollbar-thumb {
+  background: #1558c9;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d4ff24;
 }
