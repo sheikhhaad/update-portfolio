@@ -14,14 +14,13 @@ import SocialBtn from '@/components/SocialBtn';
 import { SOCIALS } from '@/mock/home';
 
 import type { Social } from '@/types';
+import { EASE } from '@/types';
 
 // Three.js only loads client-side, never on server
 const HeroThreeBackground = dynamic(
     () => import("./HeroThree"),
     { ssr: false },
 );
-
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 const btnSecondary =
     'group inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.02] px-4 py-2.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#F4F5F8] transition-all duration-200 hover:border-[#1558C9] hover:bg-[#1558C9]/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1558C9] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030407]';
@@ -105,7 +104,7 @@ export default function Hero() {
                     </motion.h1>
 
                     <motion.p
-                        className="text-pretty mt-5 max-w-2xl font-sans text-sm leading-relaxed text-[#8A8F9E] sm:text-base md:text-lg"
+                        className="text-pretty mt-5 max-w-2xl font-sans text-base leading-relaxed text-[#8A8F9E] sm:text-lg md:text-xl"
                         initial={reduce ? false : { opacity: 0, y: 16 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{
@@ -115,7 +114,7 @@ export default function Hero() {
                         }}
                     >
                         <strong className="font-semibold text-white">Haad Sheikh</strong> —
-                        Front-End &amp; MERN Stack Developer transforming complex technical
+                        Full &amp; MERN Stack Developer transforming complex technical
                         architectures into high-speed, intuitive, and conversion-focused
                         digital experiences.
                     </motion.p>
@@ -156,7 +155,7 @@ export default function Hero() {
                             ease: EASE,
                         }}
                     >
-                        <span className="font-mono text-[10px] uppercase tracking-widest text-[#8A8F9E] sm:text-[11px]">
+                        <span className="font-mono text-sm uppercase tracking-widest text-[#8A8F9E] md:text-[11px]">
                             CONNECT {'//'}
                         </span>
                         <div className="flex gap-2.5">
@@ -238,7 +237,7 @@ export default function Hero() {
                                 {/* HUD footer — minimal status pill */}
                                 <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-xl border border-white/10 bg-[#030407]/90 px-3 py-2 backdrop-blur-md">
                                     <span className="font-display text-xs font-bold text-[#F4F5F8]">
-                                        Front-End &amp; MERN
+                                        Full &amp; MERN Stack
                                     </span>
                                     <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#D4FF24]">
                                         <FaCheckCircle className="text-[9px]" aria-hidden="true" />

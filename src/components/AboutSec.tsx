@@ -7,11 +7,12 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { FiArrowUpRight, FiMapPin, FiBriefcase, FiCode } from 'react-icons/fi';
 
 import type { AboutSecProps, StatItem } from '@/types';
+import { EASE } from '@/types';
 
 /* ─── Defaults ─── */
 const DEFAULT_STATS: StatItem[] = [
   { label: 'Based in', value: 'Karachi, PK', Icon: FiMapPin },
-  { label: 'Role', value: 'Front-End @ Digitano', Icon: FiBriefcase },
+  { label: 'Role', value: 'Full & MERN @ Digitano', Icon: FiBriefcase },
   { label: 'Focus', value: 'MERN · React Native', Icon: FiCode },
 ];
 
@@ -48,15 +49,13 @@ function renderTitle(title: string) {
   return <>{title}<span className="text-[#D4FF24]">.</span></>;
 }
 
-const EASE = [0.22, 1, 0.36, 1] as const;
-
 /* ─── Component ─── */
 export default function AboutSec({
   badge = 'About',
   title = 'ENGINEERING DIGITAL PRODUCTS WITH PRECISION, PERFORMANCE & PURPOSE',
   description = '',
   imageSrc = '/Images/mypic.webp',
-  imageAlt = 'Haad Sheikh — Front-End & MERN Stack Developer',
+  imageAlt = 'Haad Sheikh — Full & MERN Stack Developer',
   stats = DEFAULT_STATS,
   availability = 'Open to opportunities',
   ctaPrimary = { label: 'Read full story', href: '/about' },
@@ -91,7 +90,7 @@ export default function AboutSec({
         </div>
 
         {/* main heading */}
-        <h2 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-medium tracking-tight text-white leading-[1.1]">
+        <h2 className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-[3.25rem] font-medium tracking-tight text-white leading-[1.1]">
           {renderTitle(title)}
         </h2>
       </motion.header>
@@ -144,7 +143,7 @@ export default function AboutSec({
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.9, delay: 0.1, ease: EASE }}
         >
-          <p className="font-sans text-[15px] sm:text-base leading-[1.85] text-[#9CA3B4]">
+          <p className="font-sans text-base sm:text-lg leading-[1.85] text-[#9CA3B4]">
             {renderDescription(description)}
           </p>
 
@@ -158,11 +157,11 @@ export default function AboutSec({
                 viewport={{ once: true, amount: 0.5 }}
                 transition={{ duration: 0.6, delay: i * 0.08, ease: EASE }}
               >
-                <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.18em] text-[#8A8F9E]">
+                <div className="flex items-center gap-2 text-xs sm:text-sm uppercase tracking-[0.18em] text-[#8A8F9E]">
                   {Icon && <Icon size={12} className="text-[#D4FF24]/80" />}
                   {label}
                 </div>
-                <div className="mt-1.5 text-sm font-medium text-white/90">{value}</div>
+                <div className="mt-1.5 text-base font-medium text-white/90">{value}</div>
               </motion.div>
             ))}
           </div>

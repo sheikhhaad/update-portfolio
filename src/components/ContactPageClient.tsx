@@ -100,7 +100,7 @@ const ContactPageClient: React.FC = () => {
                 <Available />
               </div>
 
-              <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold leading-[1.1] text-[#F4F5F8]">
+              <h1 className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold leading-[1.1] text-[#F4F5F8]">
                 LET&apos;S ENGINEER SOMETHING{' '}
                 <span className="text-gradient">
                   MEMORABLE
@@ -108,7 +108,7 @@ const ContactPageClient: React.FC = () => {
                 </span>
               </h1>
 
-              <p className="mt-4 font-sans text-sm sm:text-base text-[#8A8F9E] leading-relaxed max-w-lg">
+              <p className="mt-4 font-sans text-base sm:text-lg text-[#8A8F9E] leading-relaxed max-w-lg">
                 Have a new project, an architectural challenge, or a technical inquiry? My inbox and communication channels are open.
               </p>
             </div>
@@ -240,7 +240,7 @@ const ContactPageClient: React.FC = () => {
                     autoComplete="name"
                     value={formData.name}
                     onChange={handleChange}
-                    className="w-full rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3 font-sans text-sm text-[#F4F5F8] outline-none transition-all placeholder:text-white/20 focus:border-[#D4FF24] focus:bg-white/[0.04]"
+                    className="w-full rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3 font-sans text-base text-[#F4F5F8] outline-none transition-all placeholder:text-white/20 focus:border-[#D4FF24] focus:bg-white/[0.04]"
                     placeholder="Jane Doe"
                   />
                 </div>
@@ -261,7 +261,7 @@ const ContactPageClient: React.FC = () => {
                     autoComplete="email"
                     value={formData.email}
                     onChange={handleChange}
-                    className="w-full rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3 font-sans text-sm text-[#F4F5F8] outline-none transition-all placeholder:text-white/20 focus:border-[#D4FF24] focus:bg-white/[0.04]"
+                    className="w-full rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3 font-sans text-base text-[#F4F5F8] outline-none transition-all placeholder:text-white/20 focus:border-[#D4FF24] focus:bg-white/[0.04]"
                     placeholder="jane@company.com"
                   />
                 </div>
@@ -281,7 +281,7 @@ const ContactPageClient: React.FC = () => {
                     required
                     value={formData.message}
                     onChange={handleChange}
-                    className="w-full resize-none rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3 font-sans text-sm text-[#F4F5F8] outline-none transition-all placeholder:text-white/20 focus:border-[#D4FF24] focus:bg-white/[0.04]"
+                    className="w-full resize-none rounded-xl border border-white/10 bg-white/[0.02] px-4 py-3 font-sans text-base text-[#F4F5F8] outline-none transition-all placeholder:text-white/20 focus:border-[#D4FF24] focus:bg-white/[0.04]"
                     placeholder="Briefly describe your requirements or ideas..."
                   />
                 </div>
@@ -323,7 +323,7 @@ const ContactPageClient: React.FC = () => {
             <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#D4FF24]">
               {"//"} KNOWLEDGE BASE
             </span>
-            <h2 className="mt-1 font-display text-2xl sm:text-3xl font-extrabold text-[#F4F5F8]">
+            <h2 className="mt-1 font-display text-xl sm:text-2xl md:text-3xl font-extrabold text-[#F4F5F8]">
               FREQUENTLY ASKED QUESTIONS
             </h2>
           </div>

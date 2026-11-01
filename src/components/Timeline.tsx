@@ -19,6 +19,7 @@ import type {
   EducationItem,
   TabConfig,
   FilterTab,
+  TimelineSectionProps,
 } from '@/types';
 
 const { Briefcase: BriefcaseIcon, GraduationCap: GraduationCapIcon } =
@@ -117,7 +118,7 @@ const ExperienceCard: React.FC<{ item: ExperienceItem }> = ({ item }) => (
         {item.role}
       </h4>
       <CardOrg name={item.company} />
-      <p className="mb-4 font-sans text-sm leading-relaxed text-[#8A8F9E]">
+      <p className="mb-4 font-sans text-base leading-relaxed text-[#8A8F9E]">
         {item.description}
       </p>
       {item.skills.length > 0 && (
@@ -155,20 +156,12 @@ const EducationCard: React.FC<{ item: EducationItem }> = ({ item }) => (
         {item.title}
       </h4>
       <CardOrg name={item.institution} />
-      <p className="font-sans text-sm leading-relaxed text-[#8A8F9E]">
+      <p className="font-sans text-base leading-relaxed text-[#8A8F9E]">
         {item.description}
       </p>
     </CardShell>
   </div>
 );
-
-interface TimelineSectionProps {
-  icon: React.ReactNode;
-  title: string;
-  className?: string;
-  delay?: number;
-  children: React.ReactNode;
-}
 
 const TimelineSection: React.FC<TimelineSectionProps> = ({
   icon,
@@ -205,7 +198,7 @@ const Timeline: React.FC = () => {
           <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#D4FF24]">
             {"//"} TRAJECTORY
           </span>
-          <h2 className="mt-1 flex items-center gap-3 font-display text-2xl font-extrabold text-[#F4F5F8] sm:text-3xl">
+          <h2 className="mt-1 flex items-center gap-3 font-display text-xl sm:text-2xl md:text-3xl font-extrabold text-[#F4F5F8]">
             <span className="rounded-xl border border-[#1558C9]/30 bg-[#1558C9]/10 p-2 text-[#1558C9]">
               <Sparkles className="h-5 w-5" />
             </span>

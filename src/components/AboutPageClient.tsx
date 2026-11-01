@@ -40,7 +40,7 @@ const AboutPageClient: React.FC = () => {
                 <span className="h-2 w-2 rounded-full bg-[#D4FF24] animate-pulse" />
                 {"//"} PROFESSIONAL PROFILE
               </div>
-              <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight text-[#F4F5F8]">
+              <h1 className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold leading-tight text-[#F4F5F8]">
                 BUILDING MODERN WEB EXPERIENCES WITH{' '}
                 <span className="text-gradient">
                   PURPOSE &amp; PRECISION
@@ -77,7 +77,7 @@ const AboutPageClient: React.FC = () => {
             </div>
 
             {/* Detailed Career Narrative */}
-            <div className="space-y-6 font-sans text-base sm:text-lg leading-relaxed text-[#8A8F9E]">
+            <div className="space-y-6 font-sans text-base sm:text-lg leading-relaxed text-[#8A8F9E] lg:text-xl">
               <p>
                 My professional software engineering journey started in{' '}
                 <strong className="text-white font-semibold">2024</strong> when I enrolled in the intensive{' '}
@@ -104,7 +104,7 @@ const AboutPageClient: React.FC = () => {
 
               <p>
                 Since August 2026, I work as a{' '}
-                <span className="text-[#D4FF24] font-medium">Front-End Developer</span> at{' '}
+                <span className="text-[#D4FF24] font-medium">Full & MERN Stack Developer</span> at{' '}
                 <strong className="text-white font-semibold">Digitano (Private) Limited</strong>, where I focus on architecting responsive, ultra-clean, high-performance web products that deliver measurable business results.
               </p>
             </div>
@@ -139,7 +139,7 @@ const AboutPageClient: React.FC = () => {
               <div className="relative h-[440px] w-full overflow-hidden rounded-2xl bg-black">
                 <Image
                   src="/Images/mypic-4.png"
-                  alt="Haad Sheikh — Front-End & MERN Developer"
+                  alt="Haad Sheikh — Full & MERN Stack Developer"
                   fill
                   sizes="(min-width: 1024px) 420px, 90vw"
                   priority

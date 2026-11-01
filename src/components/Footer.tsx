@@ -52,19 +52,19 @@ const Footer: React.FC = () => {
             <Link
               href="/"
               aria-label="Haad Sheikh — Home"
-              className="inline-flex items-center gap-2 font-display text-3xl font-extrabold tracking-tight text-[#F4F5F8] transition-opacity hover:opacity-90"
+              className="inline-flex items-center gap-2 font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[#F4F5F8] transition-opacity hover:opacity-90"
             >
               <span>HAAD SHEIKH</span>
               <span className="font-mono text-2xl font-bold text-[#D4FF24]">.</span>
             </Link>
 
-            <p className="max-w-md font-sans text-sm leading-relaxed text-[#8A8F9E] sm:text-base">
-              Front-End &amp; MERN Stack Developer engineering high-performance web
+            <p className="max-w-md font-sans text-base leading-relaxed text-[#8A8F9E] sm:text-lg">
+              Full &amp; MERN Stack Developer engineering high-performance web
               applications, interactive systems, and scalable digital architectures.
             </p>
 
             {/* Quick Contact Info */}
-            <div className="space-y-3 pt-2 font-mono text-xs sm:text-sm">
+            <div className="space-y-3 pt-2 font-mono text-sm sm:text-base">
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
                 className="group flex items-center gap-3 py-1 text-[#8A8F9E] transition-colors hover:text-[#D4FF24]"
@@ -96,7 +96,7 @@ const Footer: React.FC = () => {
 
           {/* Quick Links */}
           <nav aria-label="Footer Navigation" className="space-y-5 lg:col-span-3">
-            <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-[#D4FF24]">
+            <h3 className="font-mono text-sm font-bold uppercase tracking-widest text-[#D4FF24]">
               {"//"} Navigation
             </h3>
             <ul className="space-y-3">
@@ -104,7 +104,7 @@ const Footer: React.FC = () => {
                 <li key={link.name}>
                   <Link
                     href={link.path}
-                    className="inline-block py-1 font-sans text-sm text-[#8A8F9E] transition-all duration-200 hover:translate-x-1 hover:text-[#F4F5F8]"
+                    className="inline-block py-1 font-sans text-base text-[#8A8F9E] transition-all duration-200 hover:translate-x-1 hover:text-[#F4F5F8]"
                   >
                     {link.name}
                   </Link>
@@ -115,31 +115,9 @@ const Footer: React.FC = () => {
 
           {/* System & Social Information */}
           <div className="space-y-6 lg:col-span-4">
+       
             <div>
-              <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-[#D4FF24]">
-                {"//"} System Status
-              </h3>
-              <div className="mt-3 space-y-2 rounded-xl border border-white/10 bg-[#080B14] p-4 font-mono text-xs text-[#8A8F9E]">
-                <div className="flex items-center justify-between">
-                  <span>LOCATION:</span>
-                  <span className="text-[#F4F5F8]">KARACHI, PK (UTC+5)</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span>LOCAL TIME:</span>
-                  <span className="font-bold text-[#D4FF24]">{localTime}</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span>AVAILABILITY:</span>
-                  <span className="inline-flex items-center gap-1.5 text-emerald-400">
-                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
-                    OPEN FOR CLIENTS
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <h3 className="mb-3 font-mono text-xs font-bold uppercase tracking-widest text-[#D4FF24]">
+              <h3 className="mb-3 font-mono text-sm font-bold uppercase tracking-widest text-[#D4FF24]">
                 {"//"} Connect
               </h3>
               <div className="flex flex-wrap gap-3" aria-label="Social Profiles">
@@ -160,14 +138,14 @@ const Footer: React.FC = () => {
 
         {/* Bottom Bar */}
         <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row">
-          <p className="font-mono text-xs text-[#8A8F9E]">
+          <p className="font-mono text-sm text-[#8A8F9E]">
             &copy; 2026 HAAD SHEIKH. ALL RIGHTS RESERVED.
           </p>
 
           <button
             onClick={scrollToTop}
             aria-label="Back to top"
-            className="group flex items-center gap-2 p-2 font-mono text-xs uppercase tracking-wider text-[#8A8F9E] transition-colors hover:text-[#D4FF24]"
+            className="group flex items-center gap-2 p-2 font-mono text-sm uppercase tracking-wider text-[#8A8F9E] transition-colors hover:text-[#D4FF24]"
           >
             <span>Back to Top</span>
             <span className="flex h-7 w-7 items-center justify-center rounded border border-white/10 bg-white/5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:border-[#D4FF24]">

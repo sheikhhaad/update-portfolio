@@ -18,8 +18,8 @@ const SkillItem: React.FC<{ skill: Skill }> = ({ skill }) => {
       className="
         group/pill
         mr-3 md:mr-4 inline-flex shrink-0 items-center justify-center gap-2
-        min-w-[110px] md:min-w-[135px]
-        px-4 py-2.5 md:px-5
+        min-w-[100px] sm:min-w-[110px] md:min-w-[135px]
+        px-3.5 py-2 sm:px-4 sm:py-2.5 md:px-5
         rounded-full border border-white/[0.08]
         bg-[#080B14]/75 backdrop-blur-md text-[#F4F5F8]
         whitespace-nowrap select-none
@@ -36,7 +36,7 @@ const SkillItem: React.FC<{ skill: Skill }> = ({ skill }) => {
           aria-hidden
         />
       </span>
-      <span className="font-mono text-[0.78rem] md:text-[0.85rem] font-semibold tracking-wide">
+      <span className="font-mono text-[0.85rem] sm:text-[0.9rem] md:text-[1rem] font-semibold tracking-wide">
         {name}
       </span>
     </div>

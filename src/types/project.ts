@@ -66,3 +66,22 @@ export interface PortfolioCardProps {
   /** Extra classes on outer wrapper */
   className?: string;
 }
+
+export interface ProjectDetailClientProps {
+  project: {
+    id: number;
+    name: string;
+    slug: string;
+    overview: string;
+    description: string;
+    features: string[];
+    techStack: string[];
+    link: string;
+    codeLink?: string;
+    image: string;
+    images?: string[];
+    category: string;
+    year: string;
+  };
+  isExternal: boolean;
+}

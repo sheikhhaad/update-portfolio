@@ -2,9 +2,10 @@
 
 import React, { useRef, useMemo } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import type { ThreeElements } from '@react-three/fiber';
+
 import { Points, PointMaterial } from '@react-three/drei';
 import * as THREE from 'three';
+import type { ParticleGroupProps } from '@/types';
 
 const COBALT_COUNT = 1400;
 const LIME_COUNT = 160;
@@ -24,8 +25,6 @@ function generateShellPositions(count: number, radius: number): Float32Array {
   }
   return positions;
 }
-
-type ParticleGroupProps = Omit<ThreeElements['points'], 'ref'>;
 
 function FuturisticConstellation(props: ParticleGroupProps) {
   const cobaltRef = useRef<THREE.Points>(null);

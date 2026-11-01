@@ -151,6 +151,35 @@ body {
   box-shadow: 0 0 25px rgba(212, 255, 36, 0.35);
 }
 
+/* ── Mobile readability base ───────────────────────────────── */
+@media (max-width: 640px) {
+  html {
+    font-size: 16px;
+  }
+  body {
+    font-size: 16px;
+  }
+  /* Ensure paragraphs are never smaller than 16px on mobile */
+  p, span, div, li {
+    font-size: inherit;
+  }
+}
+
+/* ── Touch target minimum (44px+) for accessibility ─────────── */
+@media (max-width: 768px) {
+  button, a[role="button"], [tabindex], input, textarea, select {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* ── Prevent horizontal overflow on mobile ─────────────────── */
+@media (max-width: 640px) {
+  .marquee-wrap, .sm-wrap {
+    overflow-x: auto !important;
+  }
+}
+
 /* ── Scrollbar ────────────────────────────────────────── */
 ::-webkit-scrollbar {
   width: 7px;

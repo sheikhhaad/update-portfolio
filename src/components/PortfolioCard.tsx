@@ -1,14 +1,12 @@
 'use client';
 
-import React from 'react';
-import Link from 'next/link';
+import React, { useCallback } from 'react';
+import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { FaExternalLinkAlt } from 'react-icons/fa';
 
 import type { PortfolioCardProps } from '@/types';
-
-const MotionLink = motion(Link);
 
 const PortfolioCard: React.FC<PortfolioCardProps> = ({
   name,
@@ -21,9 +19,14 @@ const PortfolioCard: React.FC<PortfolioCardProps> = ({
   outcome,
   className = '',
 }) => {
+  const router = useRouter();
   // Internal detail route: /collection/<slug>
   const detailHref = `/collection/${slug}`;
   const isExternalLink = /^https?:\/\//.test(link || '');
+
+  const handleCardClick = useCallback(() => {
+    router.push(detailHref);
+  }, [router, detailHref]);
 
   const sharedClassName = `
     group relative flex h-full cursor-pointer flex-col overflow-hidden
@@ -32,15 +35,16 @@ const PortfolioCard: React.FC<PortfolioCardProps> = ({
     ${className}
   `;
 
-  const motionProps = {
-    className: sharedClassName,
-    whileHover: { y: -4 },
-    transition: { duration: 0.25 },
-    'aria-label': `${name} — ${category}`,
-  };
-
-  const content = (
-    <>
+  return (
+    <motion.div
+      {...{
+        className: sharedClassName,
+        whileHover: { y: -4 },
+        transition: { duration: 0.25 },
+        'aria-label': `${name} — ${category}`,
+        onClick: handleCardClick,
+      }}
+    >
       {/* Brutalist Window Header */}
       <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.02] px-4 py-2.5">
         <div className="flex items-center gap-1.5">
@@ -70,7 +74,7 @@ const PortfolioCard: React.FC<PortfolioCardProps> = ({
               <span className="font-mono text-[10px] font-bold tracking-widest text-[#D4FF24] uppercase block">
                 PROBLEM
               </span>
-              <p className="font-sans text-xs text-[#F4F5F8] line-clamp-2">
+              <p className="font-sans text-sm text-[#F4F5F8] line-clamp-2">
                 {problem}
               </p>
             </div>
@@ -81,7 +85,7 @@ const PortfolioCard: React.FC<PortfolioCardProps> = ({
               <span className="font-mono text-[10px] font-bold tracking-widest text-[#1558C9] uppercase block">
                 SOLUTION &amp; IMPACT
               </span>
-              <p className="font-sans text-xs text-[#8A8F9E] line-clamp-2">
+              <p className="font-sans text-sm text-[#8A8F9E] line-clamp-2">
                 {outcome}
               </p>
             </div>
@@ -114,18 +118,12 @@ const PortfolioCard: React.FC<PortfolioCardProps> = ({
           aria-label={`Open ${name} live`}
           className="absolute bottom-4 right-4 flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#030407]/90 text-[#D4FF24] transition-all duration-200 hover:bg-[#D4FF24] hover:text-[#030407] backdrop-blur-sm"
           tabIndex={-1}
+          onClick={(e) => e.stopPropagation()}
         >
           <FaExternalLinkAlt size={14} aria-hidden="true" />
         </a>
       )}
-    </>
-  );
-
-  // Internal navigation → project detail page
-  return (
-    <MotionLink {...motionProps} href={detailHref}>
-      {content}
-    </MotionLink>
+    </motion.div>
   );
 };
 

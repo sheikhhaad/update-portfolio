@@ -35,7 +35,7 @@ const AnimatedBtn: React.FC<AnimatedBtnProps> = ({
           group relative inline-flex items-center justify-center gap-2.5
           min-w-[11rem] px-7 py-3.5
           rounded-xl border border-[#1558C9] bg-[#080B14]
-          font-mono text-xs font-bold tracking-wider uppercase text-[#F4F5F8]
+          font-mono text-sm font-bold tracking-wider uppercase text-[#F4F5F8]
           cursor-pointer select-none overflow-hidden
           transition-all duration-200 ease-out
           shadow-[0_4px_16px_rgba(0,0,0,0.5),0_0_15px_rgba(21,88,201,0.2)]

@@ -70,7 +70,7 @@ const LeftSec: React.FC<LeftSecProps> = ({
       {title && (
         <motion.div {...itemMotion}>
           <Heading
-            className="mb-4 text-3xl font-extrabold leading-[1.1] tracking-tight text-[#F4F5F8] sm:text-4xl md:text-5xl lg:text-6xl"
+            className="mb-4 text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-extrabold leading-[1.1] tracking-tight text-[#F4F5F8]"
           >
             {title}
           </Heading>

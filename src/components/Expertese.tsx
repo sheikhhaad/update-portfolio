@@ -63,7 +63,7 @@ const ServiceCard: React.FC<{ service: Service }> = ({ service }) => {
         <h3 className="mb-3 font-display text-xl sm:text-2xl font-bold text-[#F4F5F8] group-hover:text-white">
           {service.title}
         </h3>
-        <p className="font-sans text-sm leading-relaxed text-[#8A8F9E]">
+        <p className="font-sans text-base leading-relaxed text-[#8A8F9E]">
           {service.description}
         </p>
       </div>
@@ -102,10 +102,10 @@ const ProcessCard: React.FC<{ step: ProcessStep }> = ({ step }) => {
           {step.num}
         </span>
       </div>
-      <h3 className="mb-2 font-display text-base font-bold uppercase tracking-wider text-[#F4F5F8]">
+      <h3 className="mb-2 font-display text-sm sm:text-base font-bold uppercase tracking-wider text-[#F4F5F8]">
         {step.title}
       </h3>
-      <p className="max-w-[220px] font-sans text-xs sm:text-sm text-[#8A8F9E] leading-relaxed">
+      <p className="max-w-[220px] font-sans text-sm sm:text-base text-[#8A8F9E] leading-relaxed">
         {step.description}
       </p>
     </motion.div>

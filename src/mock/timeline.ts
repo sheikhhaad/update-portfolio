@@ -9,7 +9,7 @@ import { ExperienceItem, EducationItem, TabConfig } from '@/types';
 
 export const EXPERIENCE_DATA: ExperienceItem[] = [
   {
-    role: 'Front-End Developer',
+    role: 'Full & MERN Stack Developer',
     company: 'Digitano (Private) Limited',
     period: 'August 2026 - Present',
     isCurrent: true,

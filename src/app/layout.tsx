@@ -5,6 +5,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SiteBackground from "@/components/SiteBackground";
+import SmoothScroll from "@/components/SmoothScroll";
 
 const quicksand = Quicksand({
   subsets: ["latin"],
@@ -23,15 +24,15 @@ const syne = Syne({
 export const metadata: Metadata = {
   title: {
     template: "%s | Haad Sheikh — Portfolio",
-    default: "Haad Sheikh | Front-End & MERN Developer — Sheikhhaad",
+    default: "Haad Sheikh | Full & MERN Stack Developer",
   },
   description:
-    "Haad Sheikh (Sheikhhaad) is a Front-End & MERN Stack Developer transforming complex ideas into high-performance digital products and futuristic web experiences. Based in Pakistan.",
+    "Full & MERN Stack Developer at Digitano, Karachi. Building high-performance digital products and scalable web applications.",
   keywords: [
     "sheikhhaad",
     "Haad Sheikh",
     "Sheikh Haad",
-    "Front-End Developer",
+    "Full Stack Developer",
     "MERN Stack Developer",
     "React Developer",
     "Next.js Developer",
@@ -54,9 +55,9 @@ export const metadata: Metadata = {
     canonical: "https://sheikhhaad.vercel.app/",
   },
   openGraph: {
-    title: "Haad Sheikh | Front-End & MERN Developer — Sheikhhaad",
+    title: "Haad Sheikh | Full & MERN Stack Developer",
     description:
-      "Front-End & MERN Stack Developer transforming complex ideas into high-performance digital products.",
+      "Full & MERN Stack Developer at Digitano, Karachi. Building high-performance digital products and scalable web experiences.",
     url: "https://sheikhhaad.vercel.app/",
     siteName: "Haad Sheikh Portfolio",
     type: "website",
@@ -66,15 +67,15 @@ export const metadata: Metadata = {
         url: "/Images/mypic.webp",
         width: 1000,
         height: 1000,
-        alt: "Haad Sheikh — Front-End & MERN Developer",
+        alt: "Haad Sheikh — Full & MERN Stack Developer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Haad Sheikh | Front-End & MERN Developer — Sheikhhaad",
+    title: "Haad Sheikh | Full & MERN Stack Developer",
     description:
-      "Front-End & MERN Stack Developer transforming complex ideas into high-performance digital products.",
+      "Full & MERN Stack Developer at Digitano, Karachi. Building high-performance digital products.",
     images: ["/Images/mypic.webp"],
     creator: "@_sheikhhaad",
   },
@@ -116,7 +117,7 @@ export default function RootLayout({
         alternateName: ["Sheikh Haad", "sheikhhaad", "Sheikhhaad"],
         url: "https://sheikhhaad.vercel.app",
         image: "https://sheikhhaad.vercel.app/Images/mypic.webp",
-        jobTitle: "Front-End & MERN Stack Developer",
+        jobTitle: "Full & MERN Stack Developer",
         worksFor: {
           "@type": "Organization",
           name: "Digitano (Private) Limited",
@@ -140,7 +141,7 @@ export default function RootLayout({
           "https://www.youtube.com/@HaadSheikh-s6y",
         ],
         knowsAbout: [
-          "Front-End Development",
+          "Full & MERN Development",
           "MERN Stack",
           "React.js",
           "Next.js",
@@ -160,13 +161,14 @@ export default function RootLayout({
         url: "https://sheikhhaad.vercel.app",
         name: "Sheikhhaad Portfolio",
         description:
-          "Portfolio of Haad Sheikh — Front-End & MERN Stack Developer.",
+          "Portfolio of Haad Sheikh — Full & MERN Stack Developer.",
         publisher: {
           "@id": "https://sheikhhaad.vercel.app/#person",
         },
       },
     ],
   };
+
 
   return (
     <html
@@ -189,6 +191,8 @@ export default function RootLayout({
       {/* ✅ NO bg-[#030407] here — html + SiteBackground handle it */}
       <body className="antialiased min-h-screen flex flex-col text-[#F4F5F8] selection:bg-[#D4FF24] selection:text-[#030407]">
         {/* ✅ 1. Fixed background — z-0, sits above html canvas but below content */}
+      <SmoothScroll>
+
         <SiteBackground />
 
         {/* ✅ 2. Navbar — highest layer, always clickable above bg + content */}
@@ -203,6 +207,7 @@ export default function RootLayout({
         <div className="relative z-20">
           <Footer />
         </div>
+      </SmoothScroll>
       </body>
     </html>
   );

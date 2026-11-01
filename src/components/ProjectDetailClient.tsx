@@ -5,31 +5,13 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 
 import LeftSec from "@/components/LeftSec";
-
-interface ProjectDetailClientProps {
-  project: {
-    id: number;
-    name: string;
-    slug: string;
-    overview: string;
-    description: string;
-    features: string[];
-    techStack: string[];
-    link: string;
-    codeLink?: string;
-    image: string;
-    images?: string[];
-    category: string;
-    year: string;
-  };
-  isExternal: boolean;
-}
+import type { ProjectDetailClientProps } from "@/types";
+import { EASE } from "@/types";
 
 const VIEWPORT = { once: true, margin: "-80px" } as const;
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 const btnBase =
-  "inline-flex items-center justify-center gap-2 rounded-xl px-6 sm:px-8 py-3.5 sm:py-4 font-mono text-xs font-bold uppercase tracking-wider transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4FF24] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030407]";
+  "inline-flex items-center justify-center gap-2 rounded-xl px-6 sm:px-8 py-3.5 sm:py-4 font-mono text-sm font-bold uppercase tracking-wider transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4FF24] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030407]";
 
 export default function ProjectDetailClient({
   project,
@@ -112,13 +94,13 @@ export default function ProjectDetailClient({
             <div className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-widest text-[#D4FF24]">
               <span>{'// Case Study'}</span>
             </div>
-            <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#F4F5F8] leading-[1.1] text-balance">
+            <h1 className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-extrabold tracking-tight text-[#F4F5F8] leading-[1.1] text-balance">
               {project.name}
             </h1>
             <p className="font-mono text-sm font-bold uppercase tracking-wider text-[#D4FF24]">
               {project.overview}
             </p>
-            <p className="font-sans text-base sm:text-lg leading-relaxed text-[#8A8F9E] whitespace-pre-line text-pretty">
+            <p className="font-sans text-base sm:text-lg md:text-xl leading-relaxed text-[#8A8F9E] whitespace-pre-line text-pretty">
               {project.description}
             </p>
           </motion.div>

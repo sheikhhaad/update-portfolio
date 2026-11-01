@@ -50,7 +50,7 @@ const Navbar: React.FC = () => {
                 <Link
                   key={link.name}
                   href={link.path}
-                  className={`relative px-4 py-2 rounded-full text-xs font-mono font-medium tracking-wide uppercase transition-all duration-200 ${
+                  className={`relative px-4 py-2 rounded-full text-sm font-mono font-medium tracking-wide uppercase transition-all duration-200 ${
                     isActive
                       ? 'text-[#030407] font-bold bg-[#D4FF24] shadow-[0_0_15px_rgba(212,255,36,0.4)]'
                       : 'text-[#8A8F9E] hover:text-[#F4F5F8] hover:bg-white/[0.04]'
@@ -116,7 +116,7 @@ const Navbar: React.FC = () => {
                 }`}
               >
                 <Icon className="text-lg" />
-                <span className="text-[10px] mt-0.5 font-mono tracking-tight font-medium">
+                <span className="text-[11px] mt-0.5 font-mono tracking-tight font-medium">
                   {link.name}
                 </span>
               </Link>

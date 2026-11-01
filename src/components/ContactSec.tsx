@@ -25,7 +25,7 @@ const AnimatedBtn: React.FC<ContactSecAnimatedBtnProps> = ({
         px-8 py-4
         border border-[#D4FF24] rounded-xl
         bg-[#D4FF24] text-[#030407]
-        font-mono text-xs font-semibold tracking-[0.16em] uppercase
+        font-mono text-sm font-semibold tracking-[0.16em] uppercase
         overflow-hidden no-underline cursor-pointer
         transition-all duration-300 ease-out
         shadow-[0_0_25px_rgba(212,255,36,0.4),0_0_50px_rgba(21,88,201,0.2)]
@@ -263,20 +263,20 @@ const ContactSec: React.FC<ContactSecProps> = ({
             <AvailableBadge />
           </div>
 
-          <p className="mb-4 font-mono text-xs uppercase tracking-[0.25em] text-[#8A8F9E]">
+          <p className="mb-4 font-mono text-sm uppercase tracking-[0.25em] text-[#8A8F9E]">
             {"//"} READY FOR NEXT COLLABORATION
           </p>
 
           <h2
             id={`${id}-heading`}
-            className="m-0 font-display text-3xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-[#F4F5F8] leading-[1.15]"
+            className="m-0 font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight text-[#F4F5F8] leading-[1.15]"
           >
             LET&apos;S BUILD YOUR
             <br />
             NEXT <span className="text-[#D4FF24]">BREAKTHROUGH.</span>
           </h2>
 
-          <p className="mx-auto mt-4 max-w-xl font-sans text-sm sm:text-base text-[#8A8F9E]">
+          <p className="mx-auto mt-4 max-w-xl font-sans text-base sm:text-lg text-[#8A8F9E]">
             High-performance web applications, modern MERN architectures, and creative front-ends built to convert.
           </p>
 

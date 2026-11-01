@@ -24,3 +24,11 @@ export interface TabConfig {
   id: FilterTab;
   label: string;
 }
+
+export interface TimelineSectionProps {
+  icon: React.ReactNode;
+  title: string;
+  className?: string;
+  delay?: number;
+  children: React.ReactNode;
+}

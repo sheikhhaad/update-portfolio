@@ -17,9 +17,8 @@ import ExpertiseSec from '@/components/Expertese';
 import { SOCIALS } from '@/mock/home';
 
 import type { Social } from '@/types';
+import { EASE } from '@/types';
 import Hero from './Hero';
-
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 const btnSecondary =
   'inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.02] px-5 py-3 font-mono text-xs font-bold uppercase tracking-wider text-[#F4F5F8] transition-all duration-200 hover:border-[#1558C9] hover:bg-[#1558C9]/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1558C9] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030407]';
@@ -76,7 +75,7 @@ const Homepage: React.FC = () => {
             <AboutSec
               badge="BIOGRAPHY // SHEIKH HAAD"
               title="ENGINEERING DIGITAL PRODUCTS WITH PRECISION, PERFORMANCE & PURPOSE"
-              description="I am Haad Sheikh, a Front-End & MERN Stack Developer based in Karachi, Pakistan. Since 2024, my web engineering path began at SMIT (Saylani Mass IT Training), followed by hands-on engineering as a React Native Intern at Hybrid Innovations, MERN Developer at SmW Global, and currently Front-End Developer at Digitano. I specialize in turning complex logic into polished, responsive, and robust digital platforms."
+              description="I am Haad Sheikh, a Full & MERN Stack Developer based in Karachi, Pakistan. Since 2024, my web engineering path began at SMIT (Saylani Mass IT Training), followed by hands-on engineering as a React Native Intern at Hybrid Innovations, MERN Developer at SmW Global, and currently Full & MERN Stack Developer at Digitano. I specialize in turning complex logic into polished, responsive, and robust digital platforms."
             />
           </Container>
         </FadeSection>
@@ -104,7 +103,7 @@ const Homepage: React.FC = () => {
 
             <div className="relative flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#080B14]/85 shadow-2xl backdrop-blur-2xl md:flex-row">
               {/* Content */}
-              <div className="flex flex-col justify-between gap-6 p-6 sm:p-8 md:w-1/2 md:p-10 lg:p-12">
+              <div className="flex flex-col justify-between gap-6 p-4 sm:p-6 md:w-1/2 md:p-8 lg:p-10">
                 <div>
                   <div className="mb-4 flex flex-wrap items-center gap-2 font-mono text-xs font-bold tracking-widest text-[#D4FF24]">
                     <span>FULL-STACK MERN SYSTEM</span>
@@ -112,11 +111,11 @@ const Homepage: React.FC = () => {
                     <span>2025</span>
                   </div>
 
-                  <h3 className="text-balance mb-3 font-display text-2xl font-extrabold text-[#F4F5F8] sm:text-3xl md:text-4xl">
+                  <h3 className="text-balance mb-3 font-display text-xl sm:text-2xl md:text-3xl font-extrabold text-[#F4F5F8]">
                     Donation Web Platform
                   </h3>
 
-                  <p className="text-pretty mb-6 font-sans text-sm leading-relaxed text-[#8A8F9E] sm:text-base">
+                  <p className="text-pretty mb-6 font-sans text-base leading-relaxed text-[#8A8F9E] sm:text-lg">
                     A highly available, transparent platform transforming
                     charitable contribution processing. Built with real-time
                     analytics, secure donor tracking, and high-conversion
@@ -154,7 +153,7 @@ const Homepage: React.FC = () => {
               </div>
 
               {/* Image */}
-              <div className="relative min-h-[280px] overflow-hidden border-t border-white/10 bg-black/60 sm:min-h-[360px] md:min-h-[440px] md:w-1/2 md:border-l md:border-t-0">
+              <div className="relative min-h-[240px] overflow-hidden border-t border-white/10 bg-black/60 sm:min-h-[320px] md:min-h-[400px] md:w-1/2 md:border-l md:border-t-0">
                 <Image
                   src="/Images/donationweb.png"
                   alt="Donation Web Platform preview"

@@ -6,8 +6,10 @@ import ProjectDetailClient from "@/components/ProjectDetailClient";
 
 const BASE_URL = "https://sheikhhaad.vercel.app";
 
-const slugToProject = (slug: string) =>
-  PROJECTS.find((p) => p.slug === slug);
+const slugToProject = (slug: string) => PROJECTS.find((p) => p.slug === slug);
+
+const truncate = (text: string, max = 150) =>
+  text.length > max ? text.slice(0, max).trim() + "…" : text;
 
 interface PageParams {
   params: Promise<{ slug: string }>;
@@ -21,20 +23,23 @@ export async function generateMetadata({
 
   if (!project) {
     return {
-      title: "Project Not Found",
+      title: "Project Not Found | Haad Sheikh",
       description: "The requested project was not found.",
     };
   }
 
+  const title = `${project.name} | Haad Sheikh`;
+  const desc = truncate(`${project.overview} — ${project.description}`);
+
   return {
-    title: `${project.name} | Haad Sheikh`,
-    description: `${project.overview} ${project.description}`.trim(),
+    title,
+    description: desc,
     alternates: {
       canonical: `${BASE_URL}/collection/${slug}`,
     },
     openGraph: {
-      title: `${project.name} | Haad Sheikh — Portfolio`,
-      description: `${project.overview} ${project.description}`.trim(),
+      title,
+      description: desc,
       url: `${BASE_URL}/collection/${slug}`,
       siteName: "Haad Sheikh Portfolio",
       type: "website",
@@ -43,14 +48,14 @@ export async function generateMetadata({
           url: project.image,
           width: 1200,
           height: 630,
-          alt: project.name,
+          alt: `${project.name} — Project Preview by Haad Sheikh`,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${project.name} | Haad Sheikh`,
-      description: `${project.overview} ${project.description}`.trim(),
+      title,
+      description: desc,
       images: [project.image],
     },
     robots: "index, follow, max-snippet:-1, max-image-preview:large",
