@@ -1,14 +1,11 @@
-'use client';
-
-import React, { useCallback } from 'react';
-import { useRouter } from 'next/navigation';
+import type { FC } from 'react';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
+import Link from 'next/link';
 import { FaExternalLinkAlt } from 'react-icons/fa';
 
 import type { PortfolioCardProps } from '@/types';
 
-const PortfolioCard: React.FC<PortfolioCardProps> = ({
+const PortfolioCard: FC<PortfolioCardProps> = ({
   name,
   Img,
   id,
@@ -19,31 +16,20 @@ const PortfolioCard: React.FC<PortfolioCardProps> = ({
   outcome,
   className = '',
 }) => {
-  const router = useRouter();
   // Internal detail route: /collection/<slug>
   const detailHref = `/collection/${slug}`;
   const isExternalLink = /^https?:\/\//.test(link || '');
 
-  const handleCardClick = useCallback(() => {
-    router.push(detailHref);
-  }, [router, detailHref]);
-
-  const sharedClassName = `
-    group relative flex h-full cursor-pointer flex-col overflow-hidden
-    rounded-2xl border border-white/10 bg-[#080B14]/90 backdrop-blur-xl
-    transition-all duration-300 hover:border-[#1558C9] hover:shadow-[0_12px_32px_rgba(0,0,0,0.8),0_0_20px_rgba(21,88,201,0.25)]
-    ${className}
-  `;
-
   return (
-    <motion.div
-      {...{
-        className: sharedClassName,
-        whileHover: { y: -4 },
-        transition: { duration: 0.25 },
-        'aria-label': `${name} — ${category}`,
-        onClick: handleCardClick,
-      }}
+    <div
+      className={`
+        group relative flex h-full flex-col overflow-hidden
+        rounded-2xl border border-white/10 bg-[#080B14]/95
+        transition-all duration-300 hover:-translate-y-1 hover:border-[#1558C9]
+        hover:shadow-[0_12px_32px_rgba(0,0,0,0.8),0_0_20px_rgba(21,88,201,0.25)]
+        motion-reduce:hover:translate-y-0
+        ${className}
+      `}
     >
       {/* Brutalist Window Header */}
       <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.02] px-4 py-2.5">
@@ -68,7 +54,7 @@ const PortfolioCard: React.FC<PortfolioCardProps> = ({
         />
 
         {/* Tactical Hover Overlay */}
-        <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-[#030407] via-[#030407]/90 to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+        <div className="pointer-events-none absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-[#030407] via-[#030407]/90 to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
           {problem && (
             <div className="mb-2">
               <span className="font-mono text-[10px] font-bold tracking-widest text-[#D4FF24] uppercase block">
@@ -109,21 +95,26 @@ const PortfolioCard: React.FC<PortfolioCardProps> = ({
         </span>
       </div>
 
-      {/* External live link button (bottom-right overlay) */}
+      {/* Full-card internal detail link (accessible, keyboard focusable) */}
+      <Link
+        href={detailHref}
+        aria-label={`${name} — ${category}`}
+        className="absolute inset-0 z-10 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4FF24] focus-visible:ring-inset"
+      />
+
+      {/* External live link button (bottom-right overlay, above card link) */}
       {isExternalLink && (
         <a
           href={link}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Open ${name} live`}
-          className="absolute bottom-4 right-4 flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#030407]/90 text-[#D4FF24] transition-all duration-200 hover:bg-[#D4FF24] hover:text-[#030407] backdrop-blur-sm"
-          tabIndex={-1}
-          onClick={(e) => e.stopPropagation()}
+          className="absolute bottom-4 right-4 z-20 flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#030407] text-[#D4FF24] transition-all duration-200 hover:bg-[#D4FF24] hover:text-[#030407]"
         >
           <FaExternalLinkAlt size={14} aria-hidden="true" />
         </a>
       )}
-    </motion.div>
+    </div>
   );
 };
 

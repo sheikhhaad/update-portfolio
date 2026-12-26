@@ -1,54 +1,27 @@
-'use client';
+import type { CSSProperties } from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
 
-import Link from "next/link";
-import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
-
-import LeftSec from "@/components/LeftSec";
-import type { ProjectDetailClientProps } from "@/types";
-import { EASE } from "@/types";
-
-const VIEWPORT = { once: true, margin: "-80px" } as const;
+import LeftSec from '@/components/LeftSec';
+import type { ProjectDetailClientProps } from '@/types';
 
 const btnBase =
   "inline-flex items-center justify-center gap-2 rounded-xl px-6 sm:px-8 py-3.5 sm:py-4 font-mono text-sm font-bold uppercase tracking-wider transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4FF24] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030407]";
+
+const enter = (delayMs = 0): CSSProperties =>
+  ({
+    '--enter-duration': '0.45s',
+    '--enter-delay': `${delayMs}ms`,
+  }) as CSSProperties;
 
 export default function ProjectDetailClient({
   project,
   isExternal,
 }: ProjectDetailClientProps) {
-  const reduceMotion = useReducedMotion() ?? false;
-
-  // Hero content fade-in (image is intentionally NOT animated — best LCP)
-  const enter = (delay = 0, distance = 20) => ({
-    initial: reduceMotion ? false : { opacity: 0, y: distance },
-    animate: { opacity: 1, y: 0 },
-    transition: {
-      duration: reduceMotion ? 0 : 0.45,
-      delay: reduceMotion ? 0 : delay,
-      ease: EASE,
-    },
-  });
-
-  // Below-fold scroll-triggered animation
-  const inView = (delay = 0, distance = 30) => ({
-    initial: reduceMotion ? false : { opacity: 0, y: distance },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: VIEWPORT,
-    transition: {
-      duration: reduceMotion ? 0 : 0.5,
-      delay: reduceMotion ? 0 : delay,
-      ease: EASE,
-    },
-  });
-
   return (
     <article className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 xl:px-16 py-16 sm:py-20 lg:py-28">
       {/* ── Header Navigation ─────────────────────────────────────── */}
-      <motion.div
-        {...enter(0, 12)}
-        className="mb-10 sm:mb-14 flex flex-col items-center justify-between gap-3 sm:flex-row sm:items-center"
-      >
+      <div className="enter-down mb-10 sm:mb-14 flex flex-col items-center justify-between gap-3 sm:flex-row sm:items-center">
         <Link
           href="/collection"
           className="inline-flex items-center gap-2 rounded font-mono text-xs font-bold uppercase tracking-wider text-[#D4FF24] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4FF24]"
@@ -59,7 +32,7 @@ export default function ProjectDetailClient({
         <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-xs font-semibold text-[#D4FF24]">
           {project.category}
         </span>
-      </motion.div>
+      </div>
 
       {/* ── Hero: Image + Content ─────────────────────────────────── */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 xl:gap-16 mb-16 sm:mb-20 lg:mb-24">
@@ -72,7 +45,7 @@ export default function ProjectDetailClient({
             sizes="(max-width: 1024px) 100vw, 600px"
             quality={85}
             className="object-cover object-top"
-            priority
+            preload
           />
           <div
             aria-hidden="true"
@@ -87,9 +60,9 @@ export default function ProjectDetailClient({
 
         {/* Content */}
         <div className="space-y-6 sm:space-y-8">
-          <motion.div
-            {...enter(0.05)}
-            className="flex flex-col gap-4 sm:gap-5"
+          <div
+            className="enter-rise flex flex-col gap-4 sm:gap-5"
+            style={enter(50)}
           >
             <div className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-widest text-[#D4FF24]">
               <span>{'// Case Study'}</span>
@@ -103,13 +76,13 @@ export default function ProjectDetailClient({
             <p className="font-sans text-base sm:text-lg md:text-xl leading-relaxed text-[#8A8F9E] whitespace-pre-line text-pretty">
               {project.description}
             </p>
-          </motion.div>
+          </div>
 
           {/* Tech Stack */}
-          <motion.div
-            {...enter(0.15)}
+          <div
+            className="enter-rise flex flex-wrap gap-2"
+            style={enter(150)}
             aria-label="Technologies used"
-            className="flex flex-wrap gap-2"
           >
             {project.techStack.map((tech) => (
               <span
@@ -119,12 +92,12 @@ export default function ProjectDetailClient({
                 {tech}
               </span>
             ))}
-          </motion.div>
+          </div>
 
           {/* CTAs */}
-          <motion.div
-            {...enter(0.2)}
-            className="flex flex-col flex-wrap gap-3 sm:flex-row sm:gap-4"
+          <div
+            className="enter-rise flex flex-col flex-wrap gap-3 sm:flex-row sm:gap-4"
+            style={enter(200)}
           >
             {isExternal ? (
               <a
@@ -163,17 +136,13 @@ export default function ProjectDetailClient({
               <span>Hire Me</span>
               <span aria-hidden="true">→</span>
             </Link>
-          </motion.div>
+          </div>
         </div>
       </div>
 
       {/* ── Features ─────────────────────────────────────────────── */}
       {project.features.length > 0 && (
-        <motion.section
-          {...inView(0)}
-          aria-labelledby="features-heading"
-          className="mt-16 sm:mt-20"
-        >
+        <section aria-labelledby="features-heading" className="reveal mt-16 sm:mt-20">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3 sm:mb-8">
             <h2
               id="features-heading"
@@ -185,19 +154,12 @@ export default function ProjectDetailClient({
               {project.features.length} Features
             </span>
           </div>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+          <div className="reveal-stagger grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
             {project.features.map((feature, i) => (
-              <motion.div
+              <div
                 key={feature}
-                initial={reduceMotion ? false : { opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={VIEWPORT}
-                transition={{
-                  duration: reduceMotion ? 0 : 0.35,
-                  delay: reduceMotion ? 0 : Math.min(i * 0.04, 0.3),
-                  ease: EASE,
-                }}
-                className="rounded-2xl border border-white/10 bg-white/[0.02] p-4 transition-colors hover:border-[#1558C9]/50 hover:bg-white/[0.04] sm:p-5"
+                style={{ '--stagger-delay': `${Math.min(i * 40, 300)}ms` } as CSSProperties}
+                className="stagger-item rounded-2xl border border-white/10 bg-white/[0.02] p-4 transition-colors hover:border-[#1558C9]/50 hover:bg-white/[0.04] sm:p-5"
               >
                 <div className="mb-3 flex h-8 w-8 items-center justify-center rounded-lg bg-[#1558C9]/10">
                   <span className="text-[#D4FF24]" aria-hidden="true">
@@ -207,14 +169,14 @@ export default function ProjectDetailClient({
                 <p className="font-sans text-sm leading-relaxed text-[#F4F5F8]">
                   {feature}
                 </p>
-              </motion.div>
+              </div>
             ))}
           </div>
-        </motion.section>
+        </section>
       )}
 
       {/* ── Related Work ─────────────────────────────────────────── */}
-      <motion.section {...inView(0)} className="mt-20 sm:mt-24">
+      <section className="reveal mt-20 sm:mt-24">
         <LeftSec
           heading="✧ Related Work"
           title="Explore More Projects"
@@ -228,7 +190,7 @@ export default function ProjectDetailClient({
           <span>View All Projects</span>
           <span aria-hidden="true">→</span>
         </Link>
-      </motion.section>
+      </section>
     </article>
   );
 }

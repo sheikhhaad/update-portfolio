@@ -1,12 +1,10 @@
-'use client';
-
-import React from 'react';
+import type { FC } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 
 import type { LogoProps } from '@/types';
 
-const Logo: React.FC<LogoProps> = ({ isScrolled }) => {
+const Logo: FC<LogoProps> = ({ isScrolled }) => {
   return (
     <Link
       href="/"
@@ -21,7 +19,7 @@ const Logo: React.FC<LogoProps> = ({ isScrolled }) => {
             alt="Haad Sheikh"
             width={36}
             height={36}
-            priority
+            loading="eager"
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
           />
         </div>

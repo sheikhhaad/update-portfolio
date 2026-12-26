@@ -1,47 +1,24 @@
-'use client';
-
-import React, { useState, useEffect } from 'react';
+import type { FC } from 'react';
 import Link from 'next/link';
-import { FaEnvelope, FaPhoneAlt, FaMapMarkerAlt, FaArrowUp } from 'react-icons/fa';
+import { FaEnvelope, FaPhoneAlt, FaMapMarkerAlt } from 'react-icons/fa';
+
+import BackToTop from '@/components/BackToTop';
 import SocialBtn from '@/components/SocialBtn';
 import { SOCIALS, LINKS, CONTACT_EMAIL, CONTACT_PHONE, LOCATION } from '@/mock/footer';
 
 import type { Social, NavLink } from '@/types';
 
-const Footer: React.FC = () => {
-  const [localTime, setLocalTime] = useState<string>('PKT (UTC+5)');
-
-  useEffect(() => {
-    const updateTime = () => {
-      try {
-        const timeStr = new Intl.DateTimeFormat('en-US', {
-          timeZone: 'Asia/Karachi',
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit',
-          hour12: true,
-        }).format(new Date());
-        setLocalTime(timeStr);
-      } catch {
-        setLocalTime('PKT (UTC+5)');
-      }
-    };
-
-    updateTime();
-    const interval = setInterval(updateTime, 1000);
-    return () => clearInterval(interval);
-  }, []);
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
+const Footer: FC = () => {
   return (
     <footer className="relative z-20 overflow-hidden border-t border-white/10 bg-[#030407] pb-28 pt-20 font-sans md:pb-12">
       {/* Subtle Electric Cobalt ambient glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-[220px] w-full max-w-4xl bg-[#1558C9] opacity-15 blur-[120px]"
+        className="pointer-events-none absolute -top-24 left-1/2 h-[260px] w-full max-w-4xl -translate-x-1/2 opacity-30"
+        style={{
+          background:
+            'radial-gradient(ellipse at center, rgba(21,88,201,0.9) 0%, rgba(21,88,201,0.25) 45%, transparent 72%)',
+        }}
       />
 
       <div className="container relative z-10 mx-auto px-6 sm:px-10 lg:px-16">
@@ -115,7 +92,6 @@ const Footer: React.FC = () => {
 
           {/* System & Social Information */}
           <div className="space-y-6 lg:col-span-4">
-       
             <div>
               <h3 className="mb-3 font-mono text-sm font-bold uppercase tracking-widest text-[#D4FF24]">
                 {"//"} Connect
@@ -142,16 +118,7 @@ const Footer: React.FC = () => {
             &copy; 2026 HAAD SHEIKH. ALL RIGHTS RESERVED.
           </p>
 
-          <button
-            onClick={scrollToTop}
-            aria-label="Back to top"
-            className="group flex items-center gap-2 p-2 font-mono text-sm uppercase tracking-wider text-[#8A8F9E] transition-colors hover:text-[#D4FF24]"
-          >
-            <span>Back to Top</span>
-            <span className="flex h-7 w-7 items-center justify-center rounded border border-white/10 bg-white/5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:border-[#D4FF24]">
-              <FaArrowUp size={10} aria-hidden="true" />
-            </span>
-          </button>
+          <BackToTop />
         </div>
       </div>
     </footer>

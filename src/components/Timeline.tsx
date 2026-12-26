@@ -1,7 +1,6 @@
-'use client';
+﻿'use client';
 
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState, type CSSProperties, type FC, type ReactNode } from 'react';
 import {
   Calendar,
   Building2,
@@ -25,7 +24,7 @@ import type {
 const { Briefcase: BriefcaseIcon, GraduationCap: GraduationCapIcon } =
   TIMELINE_ICONS;
 
-const TimelineDot: React.FC<{ isCurrent: boolean }> = ({ isCurrent }) => (
+const TimelineDot: FC<{ isCurrent: boolean }> = ({ isCurrent }) => (
   <div
     className={`absolute -left-[31px] top-2 h-4 w-4 rounded-full border-4 border-[#030407] transition-transform duration-300 group-hover:scale-125 sm:-left-[39px] ${
       isCurrent
@@ -35,7 +34,7 @@ const TimelineDot: React.FC<{ isCurrent: boolean }> = ({ isCurrent }) => (
   />
 );
 
-const CardBadge: React.FC<{ label: string; isCurrent: boolean }> = ({
+const CardBadge: FC<{ label: string; isCurrent: boolean }> = ({
   label,
   isCurrent,
 }) => (
@@ -53,7 +52,7 @@ const CardBadge: React.FC<{ label: string; isCurrent: boolean }> = ({
   </div>
 );
 
-const CardMeta: React.FC<{ period: string; extra?: React.ReactNode }> = ({
+const CardMeta: FC<{ period: string; extra?: ReactNode }> = ({
   period,
   extra,
 }) => (
@@ -64,37 +63,37 @@ const CardMeta: React.FC<{ period: string; extra?: React.ReactNode }> = ({
     </span>
     {extra && (
       <>
-        <span className="text-xs text-[#8A8F9E]">•</span>
+        <span className="text-xs text-[#8A8F9E]">â€¢</span>
         {extra}
       </>
     )}
   </div>
 );
 
-const CardOrg: React.FC<{ name: string }> = ({ name }) => (
+const CardOrg: FC<{ name: string }> = ({ name }) => (
   <div className="mb-3 mt-1 flex items-center gap-1.5 text-sm font-medium text-[#8A8F9E]">
     <Building2 className="h-4 w-4 text-[#1558C9]" />
     <span className="text-[#F4F5F8]">{name}</span>
   </div>
 );
 
-const CardShell: React.FC<{
+const CardShell: FC<{
   isCurrent: boolean;
-  children: React.ReactNode;
+  children: ReactNode;
 }> = ({ isCurrent, children }) => (
   <div
-    className={`relative overflow-hidden rounded-2xl border p-6 backdrop-blur-xl transition-all duration-300 sm:p-7 ${
+    className={`relative overflow-hidden rounded-2xl border p-6 transition-all duration-300 sm:p-7 ${
       isCurrent
-        ? 'border-[#D4FF24]/40 bg-[#080B14]/90 shadow-[0_0_30px_rgba(212,255,36,0.08)]'
-        : 'border-white/10 bg-[#080B14]/60 hover:border-[#1558C9]/40 hover:bg-[#080B14]/80'
+        ? 'border-[#D4FF24]/40 bg-[#080B14]/95 shadow-[0_0_30px_rgba(212,255,36,0.08)]'
+        : 'border-white/10 bg-[#080B14]/85 hover:border-[#1558C9]/40 hover:bg-[#080B14]/95'
     }`}
   >
     {children}
   </div>
 );
 
-const ColumnHeader: React.FC<{
-  icon: React.ReactNode;
+const ColumnHeader: FC<{
+  icon: ReactNode;
   title: string;
 }> = ({ icon, title }) => (
   <div className="mb-6 flex items-center gap-3">
@@ -105,7 +104,7 @@ const ColumnHeader: React.FC<{
   </div>
 );
 
-const ExperienceCard: React.FC<{ item: ExperienceItem }> = ({ item }) => (
+const ExperienceCard: FC<{ item: ExperienceItem }> = ({ item }) => (
   <div className="group relative">
     <TimelineDot isCurrent={item.isCurrent} />
     <CardShell isCurrent={item.isCurrent}>
@@ -137,7 +136,7 @@ const ExperienceCard: React.FC<{ item: ExperienceItem }> = ({ item }) => (
   </div>
 );
 
-const EducationCard: React.FC<{ item: EducationItem }> = ({ item }) => (
+const EducationCard: FC<{ item: EducationItem }> = ({ item }) => (
   <div className="group relative">
     <TimelineDot isCurrent={item.isCurrent} />
     <CardShell isCurrent={item.isCurrent}>
@@ -163,28 +162,25 @@ const EducationCard: React.FC<{ item: EducationItem }> = ({ item }) => (
   </div>
 );
 
-const TimelineSection: React.FC<TimelineSectionProps> = ({
+const TimelineSection: FC<TimelineSectionProps> = ({
   icon,
   title,
   className = '',
   delay = 0,
   children,
 }) => (
-  <motion.div
-    className={`space-y-6 ${className}`}
-    initial={{ opacity: 0, y: 20 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, amount: 0.2 }}
-    transition={{ duration: 0.5, delay }}
+  <div
+    className={`tab-panel space-y-6 ${className}`}
+    style={{ '--tab-delay': `${Math.round(delay * 1000)}ms` } as CSSProperties}
   >
     <ColumnHeader icon={icon} title={title} />
     <div className="relative space-y-8 border-l-2 border-white/10 pl-6 sm:pl-8">
       {children}
     </div>
-  </motion.div>
+  </div>
 );
 
-const Timeline: React.FC = () => {
+const Timeline: FC = () => {
   const [activeTab, setActiveTab] = useState<FilterTab>('all');
 
   const showExperience = activeTab === 'all' || activeTab === 'experience';
@@ -236,42 +232,36 @@ const Timeline: React.FC = () => {
         </div>
       </div>
 
-      {/* Columns */}
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.div
-          key={activeTab}
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: 0.25, ease: 'easeOut' }}
-          className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-14"
-        >
-          {showExperience && (
-            <TimelineSection
-              icon={<BriefcaseIcon className="h-5 w-5" />}
-              title="Professional Experience"
-              className={activeTab === 'experience' ? 'lg:col-span-2' : ''}
-            >
-              {EXPERIENCE_DATA.map((item: ExperienceItem) => (
-                <ExperienceCard key={item.role} item={item} />
-              ))}
-            </TimelineSection>
-          )}
+      {/* Columns â€” remount on tab change so the CSS panel animation replays */}
+      <div
+        key={activeTab}
+        className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-14"
+      >
+        {showExperience && (
+          <TimelineSection
+            icon={<BriefcaseIcon className="h-5 w-5" />}
+            title="Professional Experience"
+            className={activeTab === 'experience' ? 'lg:col-span-2' : ''}
+          >
+            {EXPERIENCE_DATA.map((item: ExperienceItem) => (
+              <ExperienceCard key={item.role} item={item} />
+            ))}
+          </TimelineSection>
+        )}
 
-          {showEducation && (
-            <TimelineSection
-              icon={<GraduationCapIcon className="h-5 w-5" />}
-              title="Education &amp; Training"
-              className={activeTab === 'education' ? 'lg:col-span-2' : ''}
-              delay={0.1}
-            >
-              {EDUCATION_DATA.map((item: EducationItem) => (
-                <EducationCard key={item.title} item={item} />
-              ))}
-            </TimelineSection>
-          )}
-        </motion.div>
-      </AnimatePresence>
+        {showEducation && (
+          <TimelineSection
+            icon={<GraduationCapIcon className="h-5 w-5" />}
+            title="Education & Training"
+            className={activeTab === 'education' ? 'lg:col-span-2' : ''}
+            delay={0.1}
+          >
+            {EDUCATION_DATA.map((item: EducationItem) => (
+              <EducationCard key={item.title} item={item} />
+            ))}
+          </TimelineSection>
+        )}
+      </div>
     </div>
   );
 };

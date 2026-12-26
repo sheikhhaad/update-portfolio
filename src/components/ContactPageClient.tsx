@@ -1,15 +1,14 @@
-'use client';
+﻿'use client';
 
-import React, { useState, useRef, useEffect, ChangeEvent, FormEvent } from 'react';
+import { useState, useRef, useEffect, type ChangeEvent, type FormEvent, type CSSProperties, type FC } from 'react';
 import { FaPaperPlane, FaEnvelope, FaPhoneAlt, FaMapMarkerAlt } from 'react-icons/fa';
-import { motion, AnimatePresence } from 'framer-motion';
 import Available from '@/components/Available';
 import Accordion from '@/components/Accodian';
 import { FAQ_ITEMS, SOCIALS, CONTACT } from '@/mock/contact';
 
 import type { FormData, FaqItem } from '@/types';
 
-const ContactPageClient: React.FC = () => {
+const ContactPageClient: FC = () => {
   const [formData, setFormData] = useState<FormData>({
     name: '',
     email: '',
@@ -89,11 +88,9 @@ const ContactPageClient: React.FC = () => {
         {/* ==================== SPLIT EDITORIAL LAYOUT ==================== */}
         <div className="mb-28 grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16 items-start">
           {/* Left Column: Direct Inquiries & Contact Channels */}
-          <motion.div
-            className="lg:col-span-6 space-y-8"
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7 }}
+          <div
+            className="enter-left lg:col-span-6 space-y-8"
+            style={{ '--enter-duration': '0.7s' } as CSSProperties}
           >
             <div>
               <div className="mb-4">
@@ -172,16 +169,14 @@ const ContactPageClient: React.FC = () => {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* Right Column: Web3Forms Contact Form */}
-          <motion.div
-            className="lg:col-span-6"
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7 }}
+          <div
+            className="enter-right lg:col-span-6"
+            style={{ '--enter-duration': '0.7s' } as CSSProperties}
           >
-            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#080B14]/90 p-6 sm:p-9 backdrop-blur-2xl shadow-[0_20px_50px_rgba(0,0,0,0.8),0_0_30px_rgba(21,88,201,0.15)]">
+            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#080B14]/95 p-6 sm:p-9 shadow-[0_20px_50px_rgba(0,0,0,0.8),0_0_30px_rgba(21,88,201,0.15)]">
               {/* Corner crosshairs */}
               <span
                 aria-hidden="true"
@@ -193,26 +188,22 @@ const ContactPageClient: React.FC = () => {
               />
 
               {/* Success Overlay */}
-              <AnimatePresence>
-                {isSent && (
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#080B14]/95 p-8 text-center backdrop-blur-md"
-                  >
-                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#D4FF24] bg-[#D4FF24]/10 text-2xl text-[#D4FF24] shadow-[0_0_20px_rgba(212,255,36,0.3)]">
-                      <FaPaperPlane aria-hidden="true" />
-                    </div>
-                    <h3 className="mt-5 font-display text-xl font-bold text-[#F4F5F8]">
-                      TRANSMISSION SUCCESSFUL
-                    </h3>
-                    <p className="mt-2 font-mono text-xs text-[#D4FF24]">
-                      Your inquiry has been received. I will reply shortly.
-                    </p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              {isSent && (
+                <div
+                  style={{ '--enter-duration': '0.2s' } as CSSProperties}
+                  className="enter-fade absolute inset-0 z-20 flex flex-col items-center justify-center bg-[#080B14] p-8 text-center"
+                >
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#D4FF24] bg-[#D4FF24]/10 text-2xl text-[#D4FF24] shadow-[0_0_20px_rgba(212,255,36,0.3)]">
+                    <FaPaperPlane aria-hidden="true" />
+                  </div>
+                  <h3 className="mt-5 font-display text-xl font-bold text-[#F4F5F8]">
+                    TRANSMISSION SUCCESSFUL
+                  </h3>
+                  <p className="mt-2 font-mono text-xs text-[#D4FF24]">
+                    Your inquiry has been received. I will reply shortly.
+                  </p>
+                </div>
+              )}
 
               <form onSubmit={handleSubmit} noValidate className="space-y-6">
                 <div className="border-b border-white/10 pb-2">
@@ -308,17 +299,11 @@ const ContactPageClient: React.FC = () => {
                 </button>
               </form>
             </div>
-          </motion.div>
+          </div>
         </div>
 
         {/* ==================== FREQUENTLY ASKED QUESTIONS ==================== */}
-        <motion.div
-          className="mx-auto max-w-4xl border-t border-white/10 pt-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.7 }}
-        >
+        <div className="reveal mx-auto max-w-4xl border-t border-white/10 pt-16">
           <div className="mb-8 text-center">
             <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#D4FF24]">
               {"//"} KNOWLEDGE BASE
@@ -339,7 +324,7 @@ const ContactPageClient: React.FC = () => {
               />
             ))}
           </div>
-        </motion.div>
+        </div>
       </div>
     </>
   );

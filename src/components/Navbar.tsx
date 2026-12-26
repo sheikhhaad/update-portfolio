@@ -1,7 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { useEffect, useState, type CSSProperties, type FC } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Logo from './logo';
@@ -9,34 +8,47 @@ import { menuItems, socialLinks } from '@/mock/menu';
 
 import type { MenuItem, SocialLink } from '@/types';
 
-const Navbar: React.FC = () => {
+const Navbar: FC = () => {
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
   const pathname = usePathname();
 
   useEffect(() => {
-    const detectScroll = (): void => {
-      setIsScrolled(window.scrollY > 40);
+    let raf = 0;
+    let last = window.scrollY > 40;
+
+    const update = (): void => {
+      raf = 0;
+      const next = window.scrollY > 40;
+      if (next !== last) {
+        last = next;
+        setIsScrolled(next);
+      }
     };
+
+    const detectScroll = (): void => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+
     window.addEventListener('scroll', detectScroll, { passive: true });
-    detectScroll();
-    return () => window.removeEventListener('scroll', detectScroll);
+    return () => {
+      window.removeEventListener('scroll', detectScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, []);
 
   return (
     <>
       {/* Top Navbar for desktop */}
-      <motion.header
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className="fixed top-4 left-0 right-0 z-50 hidden md:flex justify-center px-6"
+      <header
+        style={{ '--enter-duration': '0.5s' } as CSSProperties}
+        className="enter-down fixed top-4 left-0 right-0 z-50 hidden md:flex justify-center px-6"
       >
         <nav
           aria-label="Main Navigation"
           className={`flex items-center justify-between transition-all duration-300 font-sans ${
             isScrolled
-              ? 'w-full max-w-4xl px-6 py-2.5 rounded-full bg-[#080B14]/85 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5),0_0_20px_rgba(21,88,201,0.15)]'
-              : 'w-full max-w-6xl px-6 py-3.5 rounded-2xl bg-[#080B14]/50 backdrop-blur-md border border-white/5'
+              ? 'w-full max-w-4xl px-6 py-2.5 rounded-full bg-[#080B14]/95 border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5),0_0_20px_rgba(21,88,201,0.15)]'
+              : 'w-full max-w-6xl px-6 py-3.5 rounded-2xl bg-[#080B14]/85 border border-white/5'
           }`}
         >
           {/* Logo / Brand */}
@@ -91,15 +103,13 @@ const Navbar: React.FC = () => {
             </Link>
           </div>
         </nav>
-      </motion.header>
+      </header>
 
       {/* Bottom Floating Navigation Dock for Mobile (min 48px tap targets for 100% SEO & A11y) */}
-      <motion.nav
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, ease: 'easeOut' }}
+      <nav
+        style={{ '--enter-duration': '0.4s' } as CSSProperties}
         aria-label="Mobile Navigation"
-        className="fixed bottom-4 left-4 right-4 z-50 md:hidden rounded-2xl bg-[#080B14]/95 backdrop-blur-2xl border border-white/10 p-2 shadow-[0_10px_30px_rgba(0,0,0,0.8),0_0_25px_rgba(21,88,201,0.2)]"
+        className="enter-rise fixed bottom-4 left-4 right-4 z-50 md:hidden rounded-2xl bg-[#080B14]/95 border border-white/10 p-2 shadow-[0_10px_30px_rgba(0,0,0,0.8),0_0_25px_rgba(21,88,201,0.2)]"
       >
         <div className="flex justify-around items-center">
           {(menuItems as MenuItem[]).map((link) => {
@@ -123,7 +133,7 @@ const Navbar: React.FC = () => {
             );
           })}
         </div>
-      </motion.nav>
+      </nav>
     </>
   );
 };

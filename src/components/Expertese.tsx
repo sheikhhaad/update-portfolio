@@ -1,41 +1,21 @@
-'use client';
-
-import React from 'react';
-import { motion, Variants } from 'framer-motion';
+import type { CSSProperties, FC } from 'react';
 import AnimatedBtn from './Button';
 import LeftSec from '@/components/LeftSec';
 import { SERVICES, PROCESS_STEPS } from '@/mock/expertise';
 
 import type { Service, ProcessStep } from '@/types';
 
-const staggerContainer: Variants = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.12, delayChildren: 0.05 },
-  },
-};
-
-const cardItem: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
-  },
-};
-
-const ServiceCard: React.FC<{ service: Service }> = ({ service }) => {
+const ServiceCard: FC<{ service: Service; index: number }> = ({ service, index }) => {
   const { Icon } = service;
   return (
-    <motion.div
-      variants={cardItem}
-      whileHover={{ y: -6 }}
-      transition={{ type: 'spring', stiffness: 350, damping: 25 }}
+    <div
+      style={{ '--stagger-delay': `${50 + index * 120}ms` } as CSSProperties}
       className="
+        stagger-item
         group relative flex flex-col justify-between rounded-2xl
-        border border-white/10 bg-[#080B14]/80 p-8 backdrop-blur-xl
+        border border-white/10 bg-[#080B14]/90 p-8
         transition-all duration-300
-        hover:border-[#1558C9] hover:shadow-[0_10px_30px_rgba(0,0,0,0.7),0_0_25px_rgba(21,88,201,0.25)]
+        hover:-translate-y-1.5 hover:border-[#1558C9] hover:shadow-[0_10px_30px_rgba(0,0,0,0.7),0_0_25px_rgba(21,88,201,0.25)]
       "
     >
       {/* Corner indicator */}
@@ -72,22 +52,22 @@ const ServiceCard: React.FC<{ service: Service }> = ({ service }) => {
         <span className="h-1.5 w-1.5 rounded-full bg-[#1558C9] group-hover:bg-[#D4FF24] transition-colors" />
         <span>PRODUCTION READY</span>
       </div>
-    </motion.div>
+    </div>
   );
 };
 
-const ProcessCard: React.FC<{ step: ProcessStep }> = ({ step }) => {
+const ProcessCard: FC<{ step: ProcessStep; index: number }> = ({ step, index }) => {
   const { Icon } = step;
   return (
-    <motion.div
-      variants={cardItem}
-      className="relative flex flex-col items-center text-center"
+    <div
+      style={{ '--stagger-delay': `${50 + index * 120}ms` } as CSSProperties}
+      className="stagger-item relative flex flex-col items-center text-center"
     >
       <div
         className="
           group relative mb-6 flex h-20 w-20 items-center justify-center
           rounded-2xl border border-white/10 bg-[#080B14] text-2xl text-[#1558C9]
-          shadow-lg backdrop-blur-xl
+          shadow-lg
           transition-all duration-300 hover:border-[#D4FF24] hover:text-[#D4FF24] hover:scale-105
         "
       >
@@ -108,22 +88,16 @@ const ProcessCard: React.FC<{ step: ProcessStep }> = ({ step }) => {
       <p className="max-w-[220px] font-sans text-sm sm:text-base text-[#8A8F9E] leading-relaxed">
         {step.description}
       </p>
-    </motion.div>
+    </div>
   );
 };
 
-const ExpertiseSec: React.FC = () => {
+const ExpertiseSec: FC = () => {
   return (
     <section className="relative w-full py-12 md:py-20">
       <div className="relative z-10 mx-auto w-full max-w-7xl">
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.7 }}
-          className="mb-14 text-center"
-        >
+        <div className="reveal mb-14 text-center">
           <LeftSec
             align="center"
             heading="// VALUE ADDITION"
@@ -131,29 +105,17 @@ const ExpertiseSec: React.FC = () => {
             subheading="Delivering resilient, ultra-scalable digital products engineered with modern architectural paradigms."
             withAccentBar
           />
-        </motion.div>
+        </div>
 
         {/* Service Cards */}
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
-          className="grid grid-cols-1 gap-6 md:grid-cols-3"
-        >
-          {SERVICES.map((service) => (
-            <ServiceCard key={service.id} service={service} />
+        <div className="reveal-stagger grid grid-cols-1 gap-6 md:grid-cols-3">
+          {SERVICES.map((service, index) => (
+            <ServiceCard key={service.id} service={service} index={index} />
           ))}
-        </motion.div>
+        </div>
 
         {/* Process Section */}
-        <motion.div
-          className="mt-28"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.8 }}
-        >
+        <div className="reveal mt-28">
           <div className="mb-16 text-center">
             <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#D4FF24]">
               {"//"} METHODOLOGY
@@ -167,35 +129,26 @@ const ExpertiseSec: React.FC = () => {
             />
           </div>
 
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.15 }}
-            className="relative grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4"
-          >
+          <div className="reveal-stagger relative grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {/* Connector Line (Desktop) */}
             <div
               aria-hidden="true"
               className="absolute left-[12%] right-[12%] top-[40px] -z-10 hidden h-[1px] bg-gradient-to-r from-[#1558C9]/40 via-[#D4FF24]/40 to-[#1558C9]/40 lg:block"
             />
 
-            {PROCESS_STEPS.map((step) => (
-              <ProcessCard key={step.num} step={step} />
+            {PROCESS_STEPS.map((step, index) => (
+              <ProcessCard key={step.num} step={step} index={index} />
             ))}
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
 
         {/* Bottom CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ delay: 0.2, duration: 0.6 }}
-          className="mt-20 text-center"
+        <div
+          className="reveal mt-20 text-center"
+          style={{ '--reveal-delay': '200ms' } as CSSProperties}
         >
           <AnimatedBtn title="Initiate Project" subtitle="Let's build" href="/contact" />
-        </motion.div>
+        </div>
       </div>
     </section>
   );

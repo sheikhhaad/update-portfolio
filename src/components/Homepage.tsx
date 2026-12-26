@@ -1,23 +1,14 @@
-'use client';
-
-import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import type { FC, ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { FaArrowRight, FaCheckCircle, FaExternalLinkAlt } from 'react-icons/fa';
+import { FaArrowRight, FaExternalLinkAlt } from 'react-icons/fa';
 
 import AboutSec from '@/components/AboutSec';
 import Marquee from '@/components/Marquee';
-import SocialBtn from '@/components/SocialBtn';
-import AnimatedBtn from '@/components/Button';
 import SkillMarquee from '@/components/SkillMarquee';
 import ContactSec from '@/components/ContactSec';
 import Timeline from '@/components/Timeline';
 import ExpertiseSec from '@/components/Expertese';
-import { SOCIALS } from '@/mock/home';
-
-import type { Social } from '@/types';
-import { EASE } from '@/types';
 import Hero from './Hero';
 
 const btnSecondary =
@@ -26,26 +17,8 @@ const btnSecondary =
 const btnPrimary =
   'inline-flex items-center gap-2 rounded-xl border border-[#D4FF24] bg-[#D4FF24] px-5 py-3 font-mono text-xs font-bold uppercase tracking-wider text-[#030407] transition-all duration-200 hover:border-white hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4FF24] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030407]';
 
-const FadeSection: React.FC<{
-  children: React.ReactNode;
-  className?: string;
-}> = ({ children, className = '' }) => {
-  const reduce = useReducedMotion() ?? false;
-  return (
-    <motion.div
-      className={className}
-      initial={reduce ? false : { opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1 }}
-      transition={{ duration: reduce ? 0 : 0.5, ease: EASE }}
-    >
-      {children}
-    </motion.div>
-  );
-};
-
-const Container: React.FC<{
-  children: React.ReactNode;
+const Container: FC<{
+  children: ReactNode;
   className?: string;
 }> = ({ children, className = '' }) => (
   <div
@@ -55,12 +28,9 @@ const Container: React.FC<{
   </div>
 );
 
-const Homepage: React.FC = () => {
-  const reduce = useReducedMotion() ?? false;
-
+const Homepage: FC = () => {
   return (
     <>
-
       <Hero />
 
       <main>
@@ -70,7 +40,7 @@ const Homepage: React.FC = () => {
         </div>
 
         {/* ==================== ABOUT SUMMARY ==================== */}
-        <FadeSection>
+        <div className="reveal">
           <Container className="py-16">
             <AboutSec
               badge="BIOGRAPHY // SHEIKH HAAD"
@@ -78,10 +48,10 @@ const Homepage: React.FC = () => {
               description="I am Haad Sheikh, a Full & MERN Stack Developer based in Karachi, Pakistan. Since 2024, my web engineering path began at SMIT (Saylani Mass IT Training), followed by hands-on engineering as a React Native Intern at Hybrid Innovations, MERN Developer at SmW Global, and currently Full & MERN Stack Developer at Digitano. I specialize in turning complex logic into polished, responsive, and robust digital platforms."
             />
           </Container>
-        </FadeSection>
+        </div>
 
         {/* ==================== FEATURED CASE STUDY ==================== */}
-        <FadeSection>
+        <div className="reveal">
           <Container className="py-12">
             <div className="mb-8 flex items-center justify-between gap-4">
               <div>
@@ -101,7 +71,7 @@ const Homepage: React.FC = () => {
               </Link>
             </div>
 
-            <div className="relative flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#080B14]/85 shadow-2xl backdrop-blur-2xl md:flex-row">
+            <div className="relative flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#080B14]/95 shadow-2xl md:flex-row">
               {/* Content */}
               <div className="flex flex-col justify-between gap-6 p-4 sm:p-6 md:w-1/2 md:p-8 lg:p-10">
                 <div>
@@ -165,21 +135,21 @@ const Homepage: React.FC = () => {
               </div>
             </div>
           </Container>
-        </FadeSection>
+        </div>
 
         {/* ==================== SERVICES & EXPERTISE ==================== */}
-        <FadeSection>
+        <div className="reveal">
           <Container className="py-12">
             <ExpertiseSec />
           </Container>
-        </FadeSection>
+        </div>
 
         {/* ==================== TIMELINE ==================== */}
-        <FadeSection>
+        <div className="reveal">
           <Container className="py-12">
             <Timeline />
           </Container>
-        </FadeSection>
+        </div>
 
         {/* ==================== SKILLS MARQUEE ==================== */}
         <div className="relative z-10 my-12 border-y border-white/10 bg-[#030407]">
@@ -187,11 +157,11 @@ const Homepage: React.FC = () => {
         </div>
 
         {/* ==================== CONTACT ==================== */}
-        <FadeSection>
+        <div className="reveal">
           <Container className="py-16">
             <ContactSec />
           </Container>
-        </FadeSection>
+        </div>
       </main>
     </>
   );

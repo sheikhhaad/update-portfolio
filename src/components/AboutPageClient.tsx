@@ -1,7 +1,4 @@
-'use client';
-
-import React from 'react';
-import { motion } from 'framer-motion';
+import type { CSSProperties, FC } from 'react';
 import Image from 'next/image';
 import { FaFileAlt, FaMapMarkerAlt, FaGraduationCap, FaBriefcase } from 'react-icons/fa';
 
@@ -11,7 +8,7 @@ import { TOOLS } from '@/mock/about';
 
 import type { ToolGroup } from '@/types';
 
-const ToolRow: React.FC<{ group: ToolGroup }> = ({ group }) => (
+const ToolRow: FC<{ group: ToolGroup }> = ({ group }) => (
   <div className="flex flex-col justify-between gap-2 rounded-xl border border-white/10 bg-[#080B14] p-4 transition-all duration-200 hover:border-[#1558C9] hover:bg-[#080B14]/90 sm:flex-row sm:items-center sm:gap-6">
     <span className="w-28 font-mono text-xs font-bold tracking-widest text-[#D4FF24] uppercase">
       {group.label}
@@ -22,22 +19,20 @@ const ToolRow: React.FC<{ group: ToolGroup }> = ({ group }) => (
   </div>
 );
 
-const AboutPageClient: React.FC = () => {
+const AboutPageClient: FC = () => {
   return (
     <>
       <div className="relative z-10 mx-auto max-w-7xl px-6 pb-20 pt-32 sm:px-10 lg:px-16">
         {/* ==================== HERO / NARRATIVE GRID ==================== */}
-        <motion.div
-          className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16"
-          initial={{ opacity: 0, y: 25 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
+        <div
+          className="enter-rise grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16"
+          style={{ '--enter-duration': '0.7s' } as CSSProperties}
         >
           {/* Narrative Column */}
           <div className="space-y-8 lg:col-span-7">
             <div>
-              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#D4FF24]/30 bg-[#D4FF24]/10 px-3.5 py-1 font-mono text-xs font-bold uppercase tracking-widest text-[#D4FF24]">
-                <span className="h-2 w-2 rounded-full bg-[#D4FF24] animate-pulse" />
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#D4FF24]/30 bg-[#D4FF24]/[0.08] px-3.5 py-1 font-mono text-xs font-bold uppercase tracking-widest text-[#D4FF24]">
+                <span className="h-2 w-2 rounded-full bg-[#D4FF24] motion-safe:animate-pulse" />
                 {"//"} PROFESSIONAL PROFILE
               </div>
               <h1 className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold leading-tight text-[#F4F5F8]">
@@ -113,11 +108,7 @@ const AboutPageClient: React.FC = () => {
           {/* Right Column: Sheikh Haad Portrait + Technical Arsenal */}
           <div className="space-y-10 lg:col-span-5 lg:sticky lg:top-28">
             {/* Photographic HUD Showcase */}
-            <motion.div
-              className="relative mx-auto w-full max-w-[420px] rounded-3xl border border-white/10 bg-[#080B14]/90 p-3.5 backdrop-blur-2xl shadow-[0_20px_50px_rgba(0,0,0,0.8),0_0_25px_rgba(21,88,201,0.2)]"
-              whileHover={{ y: -4 }}
-              transition={{ duration: 0.3 }}
-            >
+            <div className="relative mx-auto w-full max-w-[420px] rounded-3xl border border-white/10 bg-[#080B14]/95 p-3.5 shadow-[0_20px_50px_rgba(0,0,0,0.8),0_0_25px_rgba(21,88,201,0.2)] transition-transform duration-300 hover:-translate-y-1 motion-reduce:hover:translate-y-0">
               {/* Corner crosshairs */}
               <span
                 aria-hidden="true"
@@ -142,12 +133,12 @@ const AboutPageClient: React.FC = () => {
                   alt="Haad Sheikh — Full & MERN Stack Developer"
                   fill
                   sizes="(min-width: 1024px) 420px, 90vw"
-                  priority
+                  preload
                   className="object-cover object-top"
                 />
 
                 {/* HUD Overlay details */}
-                <div className="absolute bottom-3 left-3 right-3 rounded-xl border border-white/10 bg-[#030407]/90 p-3.5 backdrop-blur-md">
+                <div className="absolute bottom-3 left-3 right-3 rounded-xl border border-white/10 bg-[#030407]/95 p-3.5">
                   <div className="flex items-center justify-between font-mono text-[11px]">
                     <span className="text-[#8A8F9E]">HAAD SHEIKH // 2026</span>
                     <span className="text-[#D4FF24] font-bold">DIGITANO DEVELOPER</span>
@@ -157,7 +148,7 @@ const AboutPageClient: React.FC = () => {
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </div>
 
             {/* Technical Arsenal & Tools */}
             <div className="space-y-4">
@@ -188,30 +179,18 @@ const AboutPageClient: React.FC = () => {
               </div>
             </div>
           </div>
-        </motion.div>
+        </div>
 
         {/* ==================== COMPREHENSIVE TIMELINE ==================== */}
-        <motion.div
-          className="mt-28 border-t border-white/10 pt-16"
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.7 }}
-        >
+        <div className="reveal mt-28 border-t border-white/10 pt-16">
           <Timeline />
-        </motion.div>
+        </div>
       </div>
 
       {/* ==================== CONTACT BANNER ==================== */}
-      <motion.div
-        className="relative z-10 px-6 pb-16 sm:px-10 lg:px-16 max-w-7xl mx-auto"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.6 }}
-      >
+      <div className="reveal relative z-10 px-6 pb-16 sm:px-10 lg:px-16 max-w-7xl mx-auto">
         <ContactSec />
-      </motion.div>
+      </div>
     </>
   );
 };

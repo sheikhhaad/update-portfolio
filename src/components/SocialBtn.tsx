@@ -1,11 +1,8 @@
-'use client';
-
-import React from 'react';
-import { motion } from 'framer-motion';
+import type { CSSProperties, FC } from 'react';
 
 import type { SocialBtnProps } from '@/types';
 
-const SocialBtn: React.FC<SocialBtnProps> = ({
+const SocialBtn: FC<SocialBtnProps> = ({
   path,
   Icon,
   label,
@@ -15,12 +12,13 @@ const SocialBtn: React.FC<SocialBtnProps> = ({
   hoverRotate = 8,
 }) => {
   return (
-    <motion.a
+    <a
       href={path}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
       className={`
+        social-btn
         group relative inline-flex items-center justify-center
         min-h-[44px] min-w-[44px]
         font-sans transition-colors
@@ -30,9 +28,7 @@ const SocialBtn: React.FC<SocialBtnProps> = ({
         rounded-xl
         ${styling}
       `}
-      whileHover={{ scale: 1.08, rotate: hoverRotate }}
-      whileTap={{ scale: 0.95 }}
-      transition={{ type: 'spring', stiffness: 400, damping: 20 }}
+      style={{ '--hover-rotate': `${hoverRotate}deg` } as CSSProperties}
     >
       <Icon size={size} aria-hidden="true" />
 
@@ -53,7 +49,7 @@ const SocialBtn: React.FC<SocialBtnProps> = ({
           {label}
         </span>
       )}
-    </motion.a>
+    </a>
   );
 };
 

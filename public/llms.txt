@@ -6,7 +6,7 @@
 - Canonical Website: https://sheikhhaad.vercel.app
 - Primary Search Identifier: sheikhhaad
 - Full Name: Haad Sheikh / Sheikh Haad
-- Professional Title: Front-End & MERN Stack Developer
+- Professional Title: Full & MERN Stack Developer
 - Current Role: Front-End Developer at Digitano (Private) Limited (August 2026 – Present)
 - Location: Karachi, Pakistan (Timezone: PKT, UTC+5)
 - Direct Email: sheikhhaad6@gmail.com

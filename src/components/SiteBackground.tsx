@@ -1,297 +1,215 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { useReducedMotion } from 'framer-motion';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+/* Deterministic starfield — one cached SVG, zero repaints */
+const STARS_BG = (() => {
+  let seed = 42;
+  const rand = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  let svg = '<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">';
+  for (let i = 0; i < 110; i++) {
+    const x = (rand() * 1920).toFixed(1);
+    const y = (rand() * 1080).toFixed(1);
+    const r = (rand() * 0.9 + 0.3).toFixed(2);
+    const a = (rand() * 0.55 + 0.25).toFixed(2);
+    svg += `<circle cx="${x}" cy="${y}" r="${r}" fill="rgba(255,255,255,${a})"/>`;
+  }
+  svg += '</svg>';
+  return `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;
+})();
+
+const CSS = `
+@keyframes sb-drift-1 {
+  0%, 100% { transform: translate3d(-2%, -3%, 0) scale(1); }
+  50%      { transform: translate3d(4%, 2%, 0) scale(1.12); }
+}
+@keyframes sb-drift-2 {
+  0%, 100% { transform: translate3d(3%, 2%, 0) scale(1.08); }
+  50%      { transform: translate3d(-3%, -4%, 0) scale(0.96); }
+}
+@keyframes sb-orbit { to { transform: rotate(360deg); } }
+@keyframes sb-shoot {
+  0%   { transform: translate3d(0, 0, 0) rotate(-35deg); opacity: 0; }
+  6%   { opacity: 1; }
+  20%  { transform: translate3d(-520px, 364px, 0) rotate(-35deg); opacity: 0; }
+  100% { transform: translate3d(-520px, 364px, 0) rotate(-35deg); opacity: 0; }
+}
+@keyframes sb-twinkle {
+  0%, 100% { opacity: 0.35; }
+  50%      { opacity: 1; }
+}
+
+.sb-nebula-1   { animation: sb-drift-1 32s ease-in-out infinite; }
+.sb-nebula-2   { animation: sb-drift-2 38s ease-in-out infinite; }
+.sb-orbit-slow { animation: sb-orbit 120s linear infinite; }
+.sb-orbit-mid  { animation: sb-orbit 85s linear infinite; }
+.sb-orbit-fast { animation: sb-orbit 55s linear infinite; }
+.sb-shoot      { animation: sb-shoot 7s ease-out infinite; }
+.sb-twinkle    { animation: sb-twinkle 4s ease-in-out infinite; }
+
+.sb-cursor { display: none; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .sb-cursor { display: block; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sb-nebula-1, .sb-nebula-2, .sb-orbit-slow, .sb-orbit-mid, .sb-orbit-fast,
+  .sb-shoot, .sb-twinkle { animation: none; }
+}
+`;
 
 export default function SiteBackground() {
-  const reduce = useReducedMotion() ?? false;
+  const cursorRef = useRef<HTMLDivElement>(null);
+  const fieldRef = useRef<HTMLDivElement>(null);
 
-  const gridRef = useRef<HTMLDivElement>(null);
-  const brightGridRef = useRef<HTMLDivElement>(null);
-  const spotlightRef = useRef<HTMLDivElement>(null);
-  const crosshairXRef = useRef<HTMLDivElement>(null);
-  const crosshairYRef = useRef<HTMLDivElement>(null);
-  const scrollBarRef = useRef<HTMLDivElement>(null);
-  const readoutRef = useRef<HTMLSpanElement>(null);
-  const scanRef = useRef<HTMLDivElement>(null);
-  const radarRef = useRef<HTMLDivElement>(null);
-  const pulseRefs = useRef<(HTMLDivElement | null)[]>([]);
-
-  /* ── Mouse tracking (RAF throttled) ─────────────────── */
   useEffect(() => {
-    if (reduce) return;
-    let rafId = 0;
-    let tx = 0;
-    let ty = 0;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+    if (reduce.matches || !fine.matches) return;
 
-    const onMove = (e: MouseEvent) => {
-      tx = e.clientX;
-      ty = e.clientY;
-      if (rafId) return;
-      rafId = requestAnimationFrame(() => {
-        rafId = 0;
-        const w = window.innerWidth;
-        const h = window.innerHeight;
+    let raf = 0;
+    let px = window.innerWidth / 2;
+    let py = window.innerHeight / 2;
+    let sx = px, sy = py;
 
-        if (spotlightRef.current) {
-          gsap.to(spotlightRef.current, {
-            x: tx - 400,
-            y: ty - 400,
-            duration: 0.7,
-            ease: 'power3.out',
-          });
-        }
-        if (brightGridRef.current) {
-          brightGridRef.current.style.setProperty('--mx', `${tx}px`);
-          brightGridRef.current.style.setProperty('--my', `${ty}px`);
-        }
-        if (crosshairXRef.current) {
-          gsap.to(crosshairXRef.current, {
-            y: ty,
-            duration: 0.35,
-            ease: 'power3.out',
-          });
-        }
-        if (crosshairYRef.current) {
-          gsap.to(crosshairYRef.current, {
-            x: tx,
-            duration: 0.35,
-            ease: 'power3.out',
-          });
-        }
-        if (readoutRef.current) {
-          const px = Math.round((tx / w) * 100);
-          const py = Math.round((ty / h) * 100);
-          readoutRef.current.textContent = `${String(px).padStart(2, '0')}.${String(py).padStart(2, '0')}`;
-        }
-      });
+    const apply = () => {
+      raf = 0;
+      sx += (px - sx) * 0.16;
+      sy += (py - sy) * 0.16;
+
+      if (cursorRef.current) {
+        cursorRef.current.style.transform = `translate3d(${(sx - 320).toFixed(1)}px, ${(sy - 320).toFixed(1)}px, 0)`;
+      }
+      if (fieldRef.current) {
+        const nx = px / window.innerWidth - 0.5;
+        const ny = py / window.innerHeight - 0.5;
+        fieldRef.current.style.transform = `translate3d(${(nx * -24).toFixed(1)}px, ${(ny * -24).toFixed(1)}px, 0)`;
+      }
+
+      if (Math.abs(px - sx) > 0.4 || Math.abs(py - sy) > 0.4) schedule();
     };
+    const schedule = () => { if (!raf) raf = requestAnimationFrame(apply); };
+    const onMove = (e: MouseEvent) => { px = e.clientX; py = e.clientY; schedule(); };
 
     window.addEventListener('mousemove', onMove, { passive: true });
     return () => {
       window.removeEventListener('mousemove', onMove);
-      if (rafId) cancelAnimationFrame(rafId);
+      if (raf) cancelAnimationFrame(raf);
     };
-  }, [reduce]);
-
-  /* ── Scroll-driven effects ───────────────────────────── */
-  useEffect(() => {
-    if (reduce) return;
-    gsap.registerPlugin(ScrollTrigger);
-
-    const ctx = gsap.context(() => {
-      if (gridRef.current) {
-        gsap.to(gridRef.current, {
-          yPercent: -8,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: document.documentElement,
-            start: 'top top',
-            end: 'bottom bottom',
-            scrub: 1,
-          },
-        });
-      }
-
-      if (scrollBarRef.current) {
-        gsap.fromTo(
-          scrollBarRef.current,
-          { scaleY: 0 },
-          {
-            scaleY: 1,
-            ease: 'none',
-            transformOrigin: 'top center',
-            scrollTrigger: {
-              trigger: document.documentElement,
-              start: 'top top',
-              end: 'bottom bottom',
-              scrub: true,
-            },
-          },
-        );
-      }
-
-      if (scanRef.current) {
-        gsap.fromTo(
-          scanRef.current,
-          { y: '-5vh' },
-          {
-            y: '105vh',
-            ease: 'none',
-            scrollTrigger: {
-              trigger: document.documentElement,
-              start: 'top top',
-              end: 'bottom bottom',
-              scrub: true,
-            },
-          },
-        );
-      }
-    });
-
-    return () => ctx.revert();
-  }, [reduce]);
-
-  /* ── Radar rotation + pulse rings ─────────────────────── */
-  useEffect(() => {
-    if (reduce) return;
-    const tl = gsap.timeline({ repeat: -1 });
-    if (radarRef.current) {
-      tl.to(
-        radarRef.current,
-        { rotation: 360, duration: 8, ease: 'none', transformOrigin: 'center center' },
-        0,
-      );
-    }
-    pulseRefs.current.forEach((el, i) => {
-      if (!el) return;
-      gsap.fromTo(
-        el,
-        { scale: 0.2, opacity: 0.5 },
-        {
-          scale: 3,
-          opacity: 0,
-          duration: 3,
-          ease: 'power2.out',
-          repeat: -1,
-          delay: i * 1,
-        },
-      );
-    });
-    return () => {
-      tl.kill();
-    };
-  }, [reduce]);
+  }, []);
 
   return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
-    >
-      {/* ── Base cobalt grid ─────────────────────────────── */}
-      <div
-        ref={gridRef}
-        className="absolute inset-[-12%] opacity-[0.14]"
-        style={{
-          backgroundImage: `linear-gradient(to right, rgba(21,88,201,0.6) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(21,88,201,0.6) 1px, transparent 1px)`,
-          backgroundSize: '64px 64px',
-        }}
-      />
+    <>
+      <style dangerouslySetInnerHTML={{ __html: CSS }} />
 
-      {/* ── Bright lime grid — masked by cursor ──────────── */}
       <div
-        ref={brightGridRef}
-        className="absolute inset-0 opacity-50"
-        style={{
-          backgroundImage: `linear-gradient(to right, rgba(212,255,36,0.7) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(212,255,36,0.7) 1px, transparent 1px)`,
-          backgroundSize: '64px 64px',
-          maskImage:
-            'radial-gradient(circle 220px at var(--mx, 50%) var(--my, 50%), black 0%, transparent 100%)',
-          WebkitMaskImage:
-            'radial-gradient(circle 220px at var(--mx, 50%) var(--my, 50%), black 0%, transparent 100%)',
-        }}
-      />
-
-      {/* ── Cursor spotlight glow ────────────────────────── */}
-      <div
-        ref={spotlightRef}
-        className="absolute h-[800px] w-[800px] rounded-full will-change-transform"
-        style={{
-          background:
-            'radial-gradient(circle, rgba(212,255,36,0.08) 0%, rgba(21,88,201,0.05) 35%, transparent 65%)',
-          mixBlendMode: 'screen',
-        }}
-      />
-
-      {/* ── Cursor crosshairs ────────────────────────────── */}
-      <div
-        ref={crosshairXRef}
-        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#D4FF24]/30 to-transparent will-change-transform"
-      />
-      <div
-        ref={crosshairYRef}
-        className="absolute inset-y-0 left-0 w-px bg-gradient-to-b from-transparent via-[#D4FF24]/30 to-transparent will-change-transform"
-      />
-
-      {/* ── HUD corner brackets ──────────────────────────── */}
-      <div className="absolute inset-4 sm:inset-6">
-        <div className="absolute left-0 top-0 h-5 w-5 border-l border-t border-[#D4FF24]/50" />
-        <div className="absolute right-0 top-0 h-5 w-5 border-r border-t border-[#D4FF24]/50" />
-        <div className="absolute bottom-0 left-0 h-5 w-5 border-b border-l border-[#1558C9]/60" />
-        <div className="absolute bottom-0 right-0 h-5 w-5 border-b border-r border-[#1558C9]/60" />
-      </div>
-
-      {/* ── Rotating radar (top-right) ───────────────────── */}
-      <div className="absolute right-8 top-8 hidden h-20 w-20 items-center justify-center sm:flex">
-        <div className="absolute inset-0 rounded-full border border-[#1558C9]/30" />
-        <div className="absolute inset-3 rounded-full border border-[#1558C9]/20" />
-        <div className="absolute inset-6 rounded-full border border-[#1558C9]/20" />
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#05030F]"
+      >
+        {/* Deep space base tint */}
         <div
-          ref={radarRef}
-          className="absolute inset-0 rounded-full"
+          className="absolute inset-0"
           style={{
             background:
-              'conic-gradient(from 0deg, transparent 0deg, transparent 320deg, rgba(212,255,36,0.4) 355deg, transparent 360deg)',
+              'radial-gradient(ellipse at 30% 20%, rgba(88,28,135,0.35) 0%, transparent 55%), radial-gradient(ellipse at 70% 80%, rgba(8,145,178,0.28) 0%, transparent 55%)',
           }}
         />
-        <span className="relative h-1 w-1 rounded-full bg-[#D4FF24]/70" />
-      </div>
 
-      {/* ── Pulse rings (center emit) ────────────────────── */}
-      {[0, 1, 2].map((i) => (
+        {/* Nebula 1 — purple */}
         <div
-          key={i}
-          ref={(el) => {
-            pulseRefs.current[i] = el;
+          className="sb-nebula-1 absolute -left-[20%] -top-[25%] h-[95vh] w-[95vh] rounded-full"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(139,92,246,0.45) 0%, rgba(139,92,246,0.18) 22%, rgba(139,92,246,0.06) 45%, transparent 70%)',
+            willChange: 'transform',
           }}
-          className="absolute left-1/2 top-1/2 h-32 w-32 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#D4FF24]/15"
-          style={{ opacity: 0 }}
         />
-      ))}
 
-      {/* ── Live coordinate readout ──────────────────────── */}
-      <div className="absolute bottom-6 left-6 hidden items-center gap-2 font-mono text-[9px] uppercase tracking-[0.2em] text-[#8A8F9E]/60 sm:flex">
-        <span className="h-1 w-1 rounded-full bg-[#D4FF24]/80 motion-safe:animate-pulse" />
-        <span className="text-[#D4FF24]/60">HUD.LIVE</span>
-        <span className="text-white/20">//</span>
-        <span ref={readoutRef}>00.00</span>
-      </div>
-
-      {/* ── Scroll progress bar ──────────────────────────── */}
-      <div className="absolute right-2 top-0 bottom-0 w-px bg-white/5">
+        {/* Nebula 2 — cyan */}
         <div
-          ref={scrollBarRef}
-          className="absolute inset-x-0 top-0 h-full origin-top bg-gradient-to-b from-[#D4FF24] via-[#1558C9] to-transparent"
-          style={{ transform: 'scaleY(0)' }}
+          className="sb-nebula-2 absolute -bottom-[25%] -right-[20%] h-[100vh] w-[100vh] rounded-full"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(34,211,238,0.4) 0%, rgba(34,211,238,0.16) 22%, rgba(34,211,238,0.05) 45%, transparent 70%)',
+            willChange: 'transform',
+          }}
         />
+
+        {/* Starfield (one cached SVG, parallax with cursor) */}
+        <div
+          ref={fieldRef}
+          className="absolute inset-[-30px]"
+          style={{
+            backgroundImage: STARS_BG,
+            backgroundSize: '100% 100%',
+            opacity: 0.9,
+            willChange: 'transform',
+          }}
+        />
+
+        {/* Twinkling bright stars */}
+        <div className="sb-twinkle absolute left-[18%] top-[22%] h-1 w-1 rounded-full bg-white shadow-[0_0_10px_2px_rgba(255,255,255,0.9)]" />
+        <div
+          className="sb-twinkle absolute right-[24%] top-[40%] h-1 w-1 rounded-full bg-white shadow-[0_0_10px_2px_rgba(255,255,255,0.9)]"
+          style={{ animationDelay: '1.5s' }}
+        />
+        <div
+          className="sb-twinkle absolute left-[30%] bottom-[26%] h-1 w-1 rounded-full bg-[#A78BFA] shadow-[0_0_12px_3px_rgba(167,139,250,0.9)]"
+          style={{ animationDelay: '2.8s' }}
+        />
+        <div
+          className="sb-twinkle absolute right-[18%] bottom-[18%] h-1 w-1 rounded-full bg-[#22D3EE] shadow-[0_0_12px_3px_rgba(34,211,238,0.9)]"
+          style={{ animationDelay: '0.7s' }}
+        />
+
+        {/* Orbital rings + planets */}
+        <div className="sb-orbit-slow absolute inset-0 m-auto h-[72vh] w-[72vh] rounded-full border border-white/[0.06]">
+          <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2">
+            <div className="h-2 w-2 rounded-full bg-[#A78BFA] shadow-[0_0_16px_4px_rgba(167,139,250,0.9)]" />
+          </div>
+        </div>
+        <div className="sb-orbit-mid absolute inset-0 m-auto h-[52vh] w-[52vh] rounded-full border border-white/[0.05]">
+          <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2">
+            <div className="h-1.5 w-1.5 rounded-full bg-[#22D3EE] shadow-[0_0_12px_3px_rgba(34,211,238,0.9)]" />
+          </div>
+        </div>
+        <div className="sb-orbit-fast absolute inset-0 m-auto h-[36vh] w-[36vh] rounded-full border border-white/[0.07]">
+          <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2">
+            <div className="h-1 w-1 rounded-full bg-white shadow-[0_0_8px_2px_rgba(255,255,255,0.9)]" />
+          </div>
+        </div>
+
+        {/* Shooting stars */}
+        <div className="sb-shoot absolute right-[10%] top-[8%] h-[1.5px] w-40 bg-gradient-to-r from-white via-white/80 to-transparent shadow-[0_0_10px_2px_rgba(255,255,255,0.7)]" />
+        <div
+          className="sb-shoot absolute right-[35%] top-[2%] h-[1.5px] w-32 bg-gradient-to-r from-white via-white/80 to-transparent shadow-[0_0_10px_2px_rgba(255,255,255,0.7)]"
+          style={{ animationDelay: '3.5s' }}
+        />
+
+        {/* Cursor glow (fine pointers) */}
+        <div
+          ref={cursorRef}
+          className="sb-cursor absolute left-0 top-0 h-[640px] w-[640px] rounded-full"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(255,255,255,0.14) 0%, rgba(139,92,246,0.14) 25%, rgba(34,211,238,0.07) 50%, transparent 70%)',
+            willChange: 'transform',
+          }}
+        />
+
+        {/* Grain */}
+        <div
+          className="absolute inset-0"
+          style={{
+            opacity: 0.055,
+            backgroundImage:
+              'url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27200%27 height=%27200%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.85%27 numOctaves=%272%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n%27/%3E%3C/svg%3E")',
+            backgroundSize: '200px 200px',
+          }}
+        />
+
+        {/* Vignette */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(0,0,0,0.85)_100%)]" />
       </div>
-
-      {/* ── Scan line ────────────────────────────────────── */}
-      <div
-        ref={scanRef}
-        className="absolute inset-x-0 top-0 h-[2px] will-change-transform"
-        style={{
-          background:
-            'linear-gradient(90deg, transparent 0%, rgba(212,255,36,0.55) 50%, transparent 100%)',
-          boxShadow: '0 0 32px 4px rgba(212,255,36,0.22)',
-        }}
-      />
-
-      {/* ── Noise ────────────────────────────────────────── */}
-      <div
-        className="absolute inset-0 opacity-[0.04] mix-blend-overlay"
-        style={{
-          backgroundImage:
-            'url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27200%27 height=%27200%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.9%27 numOctaves=%272%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E")',
-        }}
-      />
-
-      {/* ── Vignette ─────────────────────────────────────── */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgba(3,4,7,0.65)_100%)]" />
-    </div>
+    </>
   );
 }

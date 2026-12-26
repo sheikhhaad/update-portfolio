@@ -1,12 +1,11 @@
 'use client';
 
-import React, { useId } from 'react';
+import { useId, type FC } from 'react';
 import { FiPlus, FiMinus } from 'react-icons/fi';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 
 import type { AccordionProps } from '@/types';
 
-const Accordion: React.FC<AccordionProps> = ({
+const Accordion: FC<AccordionProps> = ({
   title,
   description,
   icon,
@@ -17,14 +16,13 @@ const Accordion: React.FC<AccordionProps> = ({
   const uid = useId();
   const contentId = `accordion-content-${uid}`;
   const buttonId = `accordion-button-${uid}`;
-  const prefersReducedMotion = useReducedMotion() ?? false;
 
   return (
     <div
-      className={`overflow-hidden rounded-2xl border transition-colors duration-200 backdrop-blur-xl ${
+      className={`overflow-hidden rounded-2xl border transition-colors duration-200 ${
         isOpen
           ? 'border-[#D4FF24]/40 bg-[#080B14]/95 shadow-[0_0_20px_rgba(212,255,36,0.06)]'
-          : 'border-white/10 bg-[#080B14]/70 hover:border-white/20 hover:bg-[#080B14]/90'
+          : 'border-white/10 bg-[#080B14]/80 hover:border-white/20 hover:bg-[#080B14]/95'
       } ${className}`}
     >
       {/* Trigger */}
@@ -65,31 +63,23 @@ const Accordion: React.FC<AccordionProps> = ({
         </span>
       </button>
 
-      {/* Content */}
-      <AnimatePresence initial={false}>
-        {isOpen && (
-          <motion.div
-            key="content"
-            id={contentId}
-            role="region"
-            aria-labelledby={buttonId}
-            initial={prefersReducedMotion ? false : { height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{
-              duration: prefersReducedMotion ? 0 : 0.25,
-              ease: 'easeOut',
-            }}
-            className="overflow-hidden"
-          >
-            <div className="border-t border-white/5 px-5 pb-6 pt-4 sm:px-6">
-              <p className="font-sans text-sm sm:text-base leading-relaxed text-[#8A8F9E]">
-                {description}
-              </p>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* CSS grid-rows height transition (no JS animation library) */}
+      <div
+        id={contentId}
+        role="region"
+        aria-labelledby={buttonId}
+        className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none ${
+          isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+        }`}
+      >
+        <div className="overflow-hidden">
+          <div className="border-t border-white/5 px-5 pb-6 pt-4 sm:px-6">
+            <p className="font-sans text-sm sm:text-base leading-relaxed text-[#8A8F9E]">
+              {description}
+            </p>
+          </div>
+        </div>
+      </div>
     </div>
   );
 };

@@ -6,6 +6,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SiteBackground from "@/components/SiteBackground";
 import SmoothScroll from "@/components/SmoothScroll";
+import RevealObserver from "@/components/RevealObserver";
 
 const quicksand = Quicksand({
   subsets: ["latin"],
@@ -114,7 +115,7 @@ export default function RootLayout({
         "@type": "Person",
         "@id": "https://sheikhhaad.vercel.app/#person",
         name: "Haad Sheikh",
-        alternateName: ["Sheikh Haad", "sheikhhaad", "Sheikhhaad"],
+        alternateName: ["Haad Sheikh","Sheikh Haad", "sheikhhaad", "Sheikhhaad"],
         url: "https://sheikhhaad.vercel.app",
         image: "https://sheikhhaad.vercel.app/Images/mypic.webp",
         jobTitle: "Full & MERN Stack Developer",
@@ -173,7 +174,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${quicksand.variable} ${syne.variable} font-sans scroll-smooth`}
+      className={`${quicksand.variable} ${syne.variable} font-sans`}
     >
       <head>
         <link
@@ -192,8 +193,8 @@ export default function RootLayout({
       <body className="antialiased min-h-screen flex flex-col text-[#F4F5F8] selection:bg-[#D4FF24] selection:text-[#030407]">
         {/* ✅ 1. Fixed background — z-0, sits above html canvas but below content */}
       <SmoothScroll>
-
         <SiteBackground />
+        <RevealObserver />
 
         {/* ✅ 2. Navbar — highest layer, always clickable above bg + content */}
         <div className="relative z-30">

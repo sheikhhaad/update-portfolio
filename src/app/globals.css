@@ -28,6 +28,7 @@
   --muted: #8a8f9e;
   --card-bg: #080b14;
   --card-border: rgba(255, 255, 255, 0.08);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 * {
@@ -35,8 +36,9 @@
 }
 
 /* ✅ html = canvas. Base color yahan hi lagta hai. */
+/* Smooth scrolling is handled by Lenis (see SmoothScroll.tsx); native
+   `scroll-behavior: smooth` is intentionally not set so it never fights Lenis. */
 html {
-  scroll-behavior: smooth;
   background-color: #030407;
   color: #f4f5f8;
 }
@@ -46,8 +48,6 @@ body {
   color: #f4f5f8;
   font-family: var(--font-sans), sans-serif;
   overflow-x: hidden;
-  /* ❌ REMOVED: background-color (html handles it) */
-  /* ❌ REMOVED: selection-* (invalid properties) */
 }
 
 ::selection {
@@ -55,69 +55,7 @@ body {
   color: #030407;
 }
 
-/* ── Glass utilities ─────────────────────────────────── */
-.glass {
-  background: rgba(8, 11, 20, 0.65);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.glass-cobalt {
-  background: rgba(21, 88, 201, 0.08);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(21, 88, 201, 0.3);
-}
-
-.glass-lime {
-  background: rgba(212, 255, 36, 0.05);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(212, 255, 36, 0.25);
-}
-
-/* ── Brutalist borders ───────────────────────────────── */
-.brutalist-border {
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  position: relative;
-}
-
-.brutalist-border::before,
-.brutalist-border::after {
-  content: "";
-  position: absolute;
-  width: 6px;
-  height: 6px;
-  pointer-events: none;
-}
-
-.brutalist-border::before {
-  top: -1px;
-  left: -1px;
-  border-top: 2px solid #d4ff24;
-  border-left: 2px solid #d4ff24;
-}
-
-.brutalist-border::after {
-  bottom: -1px;
-  right: -1px;
-  border-bottom: 2px solid #1558c9;
-  border-right: 2px solid #1558c9;
-}
-
-/* ── Dot grids ────────────────────────────────────────── */
-.bg-dot-grid {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-.bg-dot-grid-cobalt {
-  background-image: radial-gradient(rgba(21, 88, 201, 0.2) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-/* ── Gradients ────────────────────────────────────────── */
+/* ── Text gradients ──────────────────────────────────── */
 .text-gradient {
   background: linear-gradient(135deg, #f4f5f8 0%, #d4ff24 100%);
   -webkit-background-clip: text;
@@ -126,29 +64,398 @@ body {
   -webkit-text-fill-color: transparent;
 }
 
-.text-gradient-cobalt {
-  background: linear-gradient(135deg, #f4f5f8 20%, #2d73f5 60%, #1558c9 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
+/* ────────────────────────────────────────────────────────
+   Scroll-reveal primitives (driven by IntersectionObserver
+   toggling data-reveal; zero React re-renders)
+   ──────────────────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 0.55s var(--ease-out-quint) var(--reveal-delay, 0ms),
+    transform 0.55s var(--ease-out-quint) var(--reveal-delay, 0ms);
 }
 
-.text-gradient-lime {
-  background: linear-gradient(135deg, #ffffff 10%, #d4ff24 90%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
+.reveal[data-reveal="visible"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
-/* ── Glows ────────────────────────────────────────────── */
-.glow-cobalt {
-  box-shadow: 0 0 25px rgba(21, 88, 201, 0.35);
+.reveal-stagger .stagger-item {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 0.55s var(--ease-out-quint) var(--stagger-delay, 0ms),
+    transform 0.55s var(--ease-out-quint) var(--stagger-delay, 0ms);
 }
 
-.glow-lime {
-  box-shadow: 0 0 25px rgba(212, 255, 36, 0.35);
+.reveal-stagger[data-reveal="visible"] .stagger-item {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* ── One-shot page-load entrances ────────────────────── */
+@keyframes enter-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes enter-down {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes enter-left {
+  from {
+    opacity: 0;
+    transform: translate3d(-20px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes enter-right {
+  from {
+    opacity: 0;
+    transform: translate3d(20px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes enter-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes enter-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.enter-rise,
+.enter-down,
+.enter-up,
+.enter-left,
+.enter-right,
+.enter-scale,
+.enter-fade {
+  animation-duration: var(--enter-duration, 0.55s);
+  animation-timing-function: var(--ease-out-quint);
+  animation-fill-mode: both;
+  animation-delay: var(--enter-delay, 0ms);
+}
+
+.enter-rise,
+.enter-up {
+  animation-name: enter-rise;
+}
+
+.enter-down {
+  animation-name: enter-down;
+}
+
+.enter-left {
+  animation-name: enter-left;
+}
+
+.enter-right {
+  animation-name: enter-right;
+}
+
+.enter-scale {
+  animation-name: enter-scale;
+}
+
+.enter-fade {
+  animation-name: enter-fade;
+}
+
+/* ── Hero: scan-line + floating portrait card (CSS only) ─ */
+@keyframes hero-scan {
+  0% {
+    transform: translate3d(0, -120%, 0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  38% {
+    transform: translate3d(0, 120%, 0);
+    opacity: 1;
+  }
+  48%,
+  100% {
+    transform: translate3d(0, 120%, 0);
+    opacity: 0;
+  }
+}
+
+.hero-scan {
+  opacity: 0;
+  animation: hero-scan 4.7s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes hero-float {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+.hero-float {
+  animation: hero-float 3s ease-in-out infinite alternate;
+}
+
+/* Lightweight fallback for reduced-motion / mobile / no-WebGL */
+.hero-three-fallback {
+  background:
+    radial-gradient(circle at 50% 45%, rgba(21, 88, 201, 0.28) 0%, rgba(21, 88, 201, 0.08) 38%, transparent 68%),
+    radial-gradient(circle at 60% 60%, rgba(212, 255, 36, 0.1) 0%, transparent 55%),
+    radial-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px);
+  background-size: auto, auto, 22px 22px;
+}
+
+/* ── Site background HUD (CSS scroll + pointer driven) ── */
+.bg-grid-drift {
+  transform: translate3d(0, calc(var(--scroll, 0) * -8%), 0);
+}
+
+.bg-scanline {
+  transform: translate3d(0, calc(-5vh + var(--scroll, 0) * 110vh), 0);
+  will-change: transform;
+}
+
+.bg-progress {
+  transform: scaleY(var(--scroll, 0));
+  transform-origin: top center;
+}
+
+.bg-spotlight {
+  transform: translate3d(calc(var(--mx, 50vw) - 400px), calc(var(--my, 50vh) - 400px), 0);
+  transition: transform 0.7s var(--ease-out-quint);
+  will-change: transform;
+}
+
+.bg-cross-x {
+  transform: translate3d(0, var(--my, 50vh), 0);
+  transition: transform 0.35s var(--ease-out-quint);
+  will-change: transform;
+}
+
+.bg-cross-y {
+  transform: translate3d(var(--mx, 50vw), 0, 0);
+  transition: transform 0.35s var(--ease-out-quint);
+  will-change: transform;
+}
+
+/* Pointer-reactive layers are rendered only for fine pointers (desktop/laptop). */
+.fine-pointer-only {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fine-pointer-only {
+    display: block;
+  }
+}
+
+.hud-radar-spin {
+  animation: hud-radar-spin 8s linear infinite;
+  transform-origin: center center;
+}
+
+@keyframes hud-radar-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hud-pulse-ring {
+  opacity: 0;
+  animation: hud-pulse 3s var(--ease-out-quint) infinite;
+}
+
+@keyframes hud-pulse {
+  0% {
+    transform: scale(0.2);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+/* ── Social buttons (CSS hover instead of JS spring) ──── */
+.social-btn {
+  transition:
+    transform 0.2s var(--ease-out-quint),
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.social-btn:hover {
+  transform: scale(1.08) rotate(var(--hover-rotate, 8deg));
+}
+
+.social-btn:active {
+  transform: scale(0.95);
+}
+
+/* ── Skills marquee CSS backdrop (replaces second WebGL scene) ─ */
+.skills-ambient {
+  background-image:
+    radial-gradient(circle at 12% 30%, rgba(212, 255, 36, 0.55) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 68% 64%, rgba(21, 88, 201, 0.65) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 38% 82%, rgba(212, 255, 36, 0.35) 0 0.8px, transparent 1.4px),
+    radial-gradient(ellipse at 50% 50%, rgba(21, 88, 201, 0.16) 0%, transparent 62%);
+  background-size: 67px 53px, 89px 71px, 47px 61px, 100% 100%;
+  opacity: 0.55;
+  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+}
+
+@keyframes skill-shape-drift {
+  from {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(0, -12px, 0) rotate(18deg);
+  }
+}
+
+.skill-shape {
+  animation: skill-shape-drift 14s ease-in-out infinite alternate;
+}
+
+/* ── Marquee tracks (CSS-driven, no JS loop) ─────────── */
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(var(--marquee-shift, -25%), 0, 0);
+  }
+}
+
+@keyframes sm-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(var(--shift, -25%), 0, 0);
+  }
+}
+
+/* ── Contact section ──────────────────────────────────── */
+.contact-dot-grid {
+  background-image: radial-gradient(rgba(21, 88, 201, 0.16) 1px, transparent 1.6px);
+  background-size: 32px 32px;
+  background-position: 16px 16px;
+}
+
+@keyframes contact-sweep {
+  from {
+    transform: translate3d(-110%, 0, 0);
+  }
+  to {
+    transform: translate3d(110%, 0, 0);
+  }
+}
+
+.contact-sweep {
+  background-image: radial-gradient(rgba(212, 255, 36, 0.55) 1.4px, transparent 1.9px);
+  background-size: 32px 32px;
+  background-position: 16px 16px;
+  mask-image: radial-gradient(ellipse 22% 75% at 50% 50%, black 0%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse 22% 75% at 50% 50%, black 0%, transparent 72%);
+  animation: contact-sweep 6.5s linear infinite;
+}
+
+.contact-glow {
+  transform: translate3d(calc(-50% + var(--gx, 0px)), calc(-50% + var(--gy, 0px)), 0);
+  transition: transform 0.25s ease-out;
+}
+
+/* ── About image parallax (CSS scroll-driven, progressive) ─ */
+@supports (animation-timeline: view()) {
+  .about-parallax {
+    animation: about-parallax linear both;
+    animation-timeline: view();
+    animation-range: cover 0% cover 100%;
+  }
+}
+
+@keyframes about-parallax {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -5%, 0);
+  }
+}
+
+/* ── Project filter cards + timeline tab panel ───────── */
+.filter-card {
+  animation: filter-in 0.35s ease-out both;
+  animation-delay: var(--card-delay, 0ms);
+}
+
+@keyframes filter-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.tab-panel {
+  animation: tab-in 0.25s ease-out both;
+  animation-delay: var(--tab-delay, 0ms);
+}
+
+@keyframes tab-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 /* ── Mobile readability base ───────────────────────────────── */
@@ -177,6 +484,91 @@ body {
 @media (max-width: 640px) {
   .marquee-wrap, .sm-wrap {
     overflow-x: auto !important;
+  }
+}
+
+/* ── Reduced motion: keep content, stop all decorative motion ─ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .reveal-stagger .stagger-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .enter-rise,
+  .enter-down,
+  .enter-up,
+  .enter-left,
+  .enter-right,
+  .enter-scale,
+  .enter-fade,
+  .hero-scan,
+  .hero-float,
+  .hud-radar-spin,
+  .hud-pulse-ring,
+  .skill-shape,
+  .filter-card,
+  .tab-panel,
+  .contact-sweep {
+    animation: none !important;
+  }
+
+  .hero-scan,
+  .hud-pulse-ring {
+    opacity: 0 !important;
+  }
+
+  .bg-grid-drift,
+  .bg-scanline,
+  .bg-progress {
+    transform: none;
+  }
+
+  .bg-spotlight,
+  .bg-cross-x,
+  .bg-cross-y,
+  .contact-glow {
+    transition: none;
+  }
+
+  .about-parallax {
+    animation: none !important;
+  }
+
+  .contact-sweep {
+    display: none;
+  }
+
+  .social-btn:hover,
+  .social-btn:active {
+    transform: none;
+  }
+
+  .marquee-track,
+  .sm-track {
+    animation: none !important;
+  }
+
+  .marquee-wrap,
+  .sm-wrap {
+    overflow-x: auto;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+}
+
+/* ── No-JS fallback: reveal content immediately ─────────────── */
+@media (scripting: none) {
+  .reveal,
+  .reveal-stagger .stagger-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }
 

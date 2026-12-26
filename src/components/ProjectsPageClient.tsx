@@ -1,32 +1,27 @@
-'use client';
+﻿'use client';
 
-import React, { useMemo, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState, type CSSProperties, type FC } from 'react';
 import LeftSec from '@/components/LeftSec';
 import PortfolioCard from '@/components/PortfolioCard';
 import { FILTERS, PROJECTS } from '@/mock/project';
 
 import type { Filter, Project } from '@/types';
 
-const ProjectsPageClient: React.FC = () => {
+const ProjectsPageClient: FC = () => {
   const [filter, setFilter] = useState<Filter>('All');
 
-  const filteredProjects = useMemo(
-    () =>
-      filter === 'All'
-        ? PROJECTS
-        : PROJECTS.filter((p) => p.category === filter),
-    [filter]
-  );
+  const filteredProjects =
+    filter === 'All'
+      ? PROJECTS
+      : PROJECTS.filter((p) => p.category === filter);
 
   return (
     <>
       <div className="relative z-10 mx-auto max-w-7xl px-6 pb-24 pt-32 sm:px-10 lg:px-16">
         {/* ==================== HEADER & CATEGORY FILTERS ==================== */}
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+        <div
+          className="enter-down"
+          style={{ '--enter-duration': '0.6s' } as CSSProperties}
         >
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/10 pb-8">
             <LeftSec
@@ -65,40 +60,37 @@ const ProjectsPageClient: React.FC = () => {
               );
             })}
           </div>
-        </motion.div>
+        </div>
 
         {/* ==================== PROJECT GRID ==================== */}
-        <motion.div
-          className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
+        <div
+          className="enter-fade mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          style={
+            {
+              '--enter-duration': '0.6s',
+              '--enter-delay': '200ms',
+            } as CSSProperties
+          }
         >
-          <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project: Project) => (
-              <motion.div
-                layout
-                key={project.id}
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.35, ease: 'easeOut' }}
-                className="h-full min-h-[380px]"
-              >
-                <PortfolioCard
-                  Img={project.image}
-                  name={project.name}
-                  id={project.id}
-                  slug={project.slug}
-                  link={project.link}
-                  category={project.category}
-                  problem={project.overview}
-                  outcome={project.description}
-                />
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+          {filteredProjects.map((project: Project, i) => (
+            <div
+              key={project.id}
+              className="filter-card h-full min-h-[380px]"
+              style={{ '--card-delay': `${Math.min(i * 35, 210)}ms` } as CSSProperties}
+            >
+              <PortfolioCard
+                Img={project.image}
+                name={project.name}
+                id={project.id}
+                slug={project.slug}
+                link={project.link}
+                category={project.category}
+                problem={project.overview}
+                outcome={project.description}
+              />
+            </div>
+          ))}
+        </div>
       </div>
     </>
   );

@@ -1,60 +1,40 @@
-"use client";
+'use client';
 
-import { ReactNode, useEffect } from "react";
-import Lenis from "lenis";
-import { useReducedMotion } from "framer-motion";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import "lenis/dist/lenis.css";
-import type { SmoothScrollProps } from "@/types";
+import { useEffect, type ReactNode } from 'react';
+import Lenis from 'lenis';
+import 'lenis/dist/lenis.css';
 
-export default function SmoothScroll({ children }: SmoothScrollProps) {
-  const reduce = useReducedMotion() ?? false;
-
+export default function SmoothScroll({ children }: { children: ReactNode }) {
   useEffect(() => {
-    // Respect users who prefer reduced motion — no smoothing, no extra loop
-    if (reduce) return;
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let lenis: Lenis | null = null;
 
-    gsap.registerPlugin(ScrollTrigger);
+    // Lenis runs a single internal RAF loop (autoRaf) and exposes it natively.
+    // No extra GSAP ticker / RAF loop is created.
+    const setup = () => {
+      lenis?.destroy();
+      lenis = null;
+      if (media.matches) return;
 
-    const lenis = new Lenis({
-      duration: 1.2,
-      smoothWheel: true,
-      wheelMultiplier: 1,
-      touchMultiplier: 1,
-      // Let GSAP drive the RAF loop so ScrollTrigger never desyncs
-      autoRaf: false,
-    });
-
-    // Keep ScrollTrigger perfectly in lockstep with Lenis' virtual scroll
-    lenis.on("scroll", ScrollTrigger.update);
-
-    // One shared RAF — GSAP's ticker (ms) → Lenis.raf (needs ms, ticker gives sec)
-    const tick = (time: number) => lenis.raf(time * 1000);
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
-
-    // Smooth in-page anchor navigation (#section)
-    const onAnchorClick = (e: MouseEvent) => {
-      const anchor = (e.target as HTMLElement).closest<HTMLAnchorElement>(
-        'a[href^="#"]',
-      );
-      if (!anchor) return;
-      const id = anchor.getAttribute("href");
-      if (!id || id === "#") return;
-      const target = document.querySelector<HTMLElement>(id);
-      if (!target) return;
-      e.preventDefault();
-      lenis.scrollTo(target, { duration: 1.4 });
+      lenis = new Lenis({
+        duration: 1.2,
+        smoothWheel: true,
+        wheelMultiplier: 1,
+        touchMultiplier: 1,
+        autoRaf: true,
+        anchors: true,
+        respectReducedMotion: true,
+      });
     };
-    document.addEventListener("click", onAnchorClick);
+
+    setup();
+    media.addEventListener('change', setup);
 
     return () => {
-      document.removeEventListener("click", onAnchorClick);
-      gsap.ticker.remove(tick);
-      lenis.destroy();
+      media.removeEventListener('change', setup);
+      lenis?.destroy();
     };
-  }, [reduce]);
+  }, []);
 
   return <>{children}</>;
 }

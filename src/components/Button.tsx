@@ -1,13 +1,10 @@
-'use client';
-
-import React from 'react';
-import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { FaArrowRight } from 'react-icons/fa6';
+import type { FC } from 'react';
 
 import type { AnimatedBtnProps } from '@/types';
 
-const AnimatedBtn: React.FC<AnimatedBtnProps> = ({
+const AnimatedBtn: FC<AnimatedBtnProps> = ({
   title,
   subtitle,
   href,
@@ -22,11 +19,8 @@ const AnimatedBtn: React.FC<AnimatedBtnProps> = ({
     : { href };
 
   return (
-    <motion.div
-      className={`relative inline-block ${className}`}
-      whileHover={{ y: -2 }}
-      whileTap={{ y: 1 }}
-      transition={{ type: 'spring', stiffness: 450, damping: 25 }}
+    <div
+      className={`relative inline-block transition-transform duration-200 ease-out hover:-translate-y-0.5 active:translate-y-px motion-reduce:transform-none ${className}`}
     >
       <Link
         {...linkProps}
@@ -111,7 +105,7 @@ const AnimatedBtn: React.FC<AnimatedBtnProps> = ({
           />
         )}
       </Link>
-    </motion.div>
+    </div>
   );
 };
 
