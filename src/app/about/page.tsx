@@ -2,19 +2,16 @@ import { Metadata } from "next";
 import AboutPageClient from "@/components/AboutPageClient";
 
 export const metadata: Metadata = {
-  title: {
-    template: "%s | Haad Sheikh",
-    default: "About Haad Sheikh | Full Stack Developer",
-  },
+  title: "About",
   description:
-    "Discover Haad Sheikh — Full & MERN Stack Developer at Digitano. Skills, education, experience, projects, and professional journey.",
+    "About Haad Sheikh — how I got into web development, the teams I've worked with, what I'm studying and the tools I reach for.",
   alternates: {
     canonical: "https://sheikhhaad.vercel.app/about",
   },
   openGraph: {
-    title: "About Haad Sheikh | Full Stack Developer",
+    title: "About Haad Sheikh | Full-stack developer in Karachi",
     description:
-      "Explore Haad Sheikh's skills, education, professional experience, and journey as a Full & MERN Stack Developer.",
+      "The short version: how I got into web development, where I've worked, what I'm learning now and the tools I reach for.",
     url: "https://sheikhhaad.vercel.app/about",
     siteName: "Haad Sheikh Portfolio",
     type: "profile",
@@ -23,15 +20,15 @@ export const metadata: Metadata = {
         url: "/Images/mypic.webp",
         width: 1200,
         height: 630,
-        alt: "Haad Sheikh - Full & MERN Stack Developer",
+        alt: "Haad Sheikh, full-stack developer in Karachi",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "About Haad Sheikh | Full Stack Developer",
+    title: "About Haad Sheikh | Full-stack developer in Karachi",
     description:
-      "Explore Haad Sheikh's skills, education, experience, and journey as a Full & MERN Developer.",
+      "How I got into web development, where I've worked and what I'm learning now.",
     images: ["/Images/mypic.webp"],
   },
 };

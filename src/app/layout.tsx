@@ -22,13 +22,22 @@ const syne = Syne({
   display: "swap",
 });
 
+/**
+ * First-visit intro controller. Runs inline before the body paints so the
+ * overlay is hidden for returning visitors (same tab), reduced-motion users
+ * and anyone without JavaScript. It marks the tab as "seen" immediately, keeps
+ * the intro up for at least ~0.7s, and exits after load or at 1.3s — whichever
+ * comes first. The page underneath is server-rendered normally.
+ */
+const PRELOADER_SCRIPT = `(function(){var d=document.documentElement;try{var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;if(reduce){d.dataset.preloader="skip";return;}var seen=false;try{seen=sessionStorage.getItem("haad-intro-seen")==="1";}catch(e){}if(seen){d.dataset.preloader="skip";return;}try{sessionStorage.setItem("haad-intro-seen","1");}catch(e){}d.dataset.preloader="show";var finished=false;var started=Date.now();function finish(){if(finished)return;finished=true;d.dataset.preloader="done";}var cap=window.setTimeout(finish,1300);window.addEventListener("load",function(){var wait=Math.max(0,700-(Date.now()-started));window.setTimeout(function(){window.clearTimeout(cap);finish();},wait);},{once:true});}catch(e){d.dataset.preloader="skip";}})();`;
+
 export const metadata: Metadata = {
   title: {
-    template: "%s | Haad Sheikh — Portfolio",
+    template: "%s | Haad Sheikh",
     default: "Haad Sheikh | Full & MERN Stack Developer",
   },
   description:
-    "Full & MERN Stack Developer at Digitano, Karachi. Building high-performance digital products and scalable web applications.",
+    "Haad Sheikh is a full-stack developer in Karachi. I build web and mobile apps with React, Next.js, React Native and the MERN stack.",
   keywords: [
     "sheikhhaad",
     "Haad Sheikh",
@@ -58,7 +67,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Haad Sheikh | Full & MERN Stack Developer",
     description:
-      "Full & MERN Stack Developer at Digitano, Karachi. Building high-performance digital products and scalable web experiences.",
+      "Portfolio of Haad Sheikh, a full-stack developer in Karachi. Web apps, mobile apps and side projects, with notes on how each one was built.",
     url: "https://sheikhhaad.vercel.app/",
     siteName: "Haad Sheikh Portfolio",
     type: "website",
@@ -76,7 +85,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Haad Sheikh | Full & MERN Stack Developer",
     description:
-      "Full & MERN Stack Developer at Digitano, Karachi. Building high-performance digital products.",
+      "Full-stack developer in Karachi. I build web and mobile apps with React, Next.js and the MERN stack.",
     images: ["/Images/mypic.webp"],
     creator: "@_sheikhhaad",
   },
@@ -115,7 +124,7 @@ export default function RootLayout({
         "@type": "Person",
         "@id": "https://sheikhhaad.vercel.app/#person",
         name: "Haad Sheikh",
-        alternateName: ["Haad Sheikh","Sheikh Haad", "sheikhhaad", "Sheikhhaad"],
+        alternateName: ["Haad Sheikh", "Sheikh Haad", "sheikhhaad", "Sheikhhaad"],
         url: "https://sheikhhaad.vercel.app",
         image: "https://sheikhhaad.vercel.app/Images/mypic.webp",
         jobTitle: "Full & MERN Stack Developer",
@@ -150,10 +159,11 @@ export default function RootLayout({
           "Express.js",
           "MongoDB",
           "Tailwind CSS",
-          "Three.js",
           "TypeScript",
           "JavaScript",
           "React Native",
+          "Firebase",
+          "Socket.IO",
         ],
       },
       {
@@ -161,8 +171,7 @@ export default function RootLayout({
         "@id": "https://sheikhhaad.vercel.app/#website",
         url: "https://sheikhhaad.vercel.app",
         name: "Sheikhhaad Portfolio",
-        description:
-          "Portfolio of Haad Sheikh — Full & MERN Stack Developer.",
+        description: "Portfolio of Haad Sheikh — Full & MERN Stack Developer.",
         publisher: {
           "@id": "https://sheikhhaad.vercel.app/#person",
         },
@@ -170,10 +179,10 @@ export default function RootLayout({
     ],
   };
 
-
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${quicksand.variable} ${syne.variable} font-sans`}
     >
       <head>
@@ -183,32 +192,46 @@ export default function RootLayout({
           href="/llms.txt"
           title="LLM Context"
         />
+        <script dangerouslySetInnerHTML={{ __html: PRELOADER_SCRIPT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
 
-      {/* ✅ NO bg-[#030407] here — html + SiteBackground handle it */}
       <body className="antialiased min-h-screen flex flex-col text-[#F4F5F8] selection:bg-[#D4FF24] selection:text-[#030407]">
-        {/* ✅ 1. Fixed background — z-0, sits above html canvas but below content */}
-      <SmoothScroll>
-        <SiteBackground />
-        <RevealObserver />
-
-        {/* ✅ 2. Navbar — highest layer, always clickable above bg + content */}
-        <div className="relative z-30">
-          <Navbar />
+        {/* First-visit intro — hidden by default, shown by the inline script above */}
+        <div id="site-preloader" aria-hidden="true">
+          <div className="site-preloader__inner">
+            <div className="site-preloader__mark">
+              <span className="site-preloader__initials">HS</span>
+              <span className="site-preloader__dot" />
+            </div>
+            <p className="site-preloader__name">HAAD SHEIKH</p>
+            <p className="site-preloader__note">Karachi · full-stack developer</p>
+            <div className="site-preloader__track">
+              <span className="site-preloader__bar" />
+            </div>
+          </div>
         </div>
 
-        {/* ✅ 3. Page content */}
-        <main className="relative z-10 flex-grow">{children}</main>
+        <SmoothScroll>
+          <SiteBackground />
+          <RevealObserver />
 
-        {/* ✅ 4. Footer — above bg, below navbar */}
-        <div className="relative z-20">
-          <Footer />
-        </div>
-      </SmoothScroll>
+          {/* Navbar — highest layer, always clickable above background + content */}
+          <div className="relative z-30">
+            <Navbar />
+          </div>
+
+          {/* Page content */}
+          <main className="relative z-10 flex-grow overflow-x-clip">{children}</main>
+
+          {/* Footer — above background, below navbar */}
+          <div className="relative z-20">
+            <Footer />
+          </div>
+        </SmoothScroll>
       </body>
     </html>
   );

@@ -6,11 +6,9 @@ import BackToTop from '@/components/BackToTop';
 import SocialBtn from '@/components/SocialBtn';
 import { SOCIALS, LINKS, CONTACT_EMAIL, CONTACT_PHONE, LOCATION } from '@/mock/footer';
 
-import type { Social, NavLink } from '@/types';
-
 const Footer: FC = () => {
   return (
-    <footer className="relative z-20 overflow-hidden border-t border-white/10 bg-[#030407] pb-28 pt-20 font-sans md:pb-12">
+    <footer className="relative z-20 overflow-hidden border-t border-white/10 bg-[#030407] pb-28 pt-20 font-sans lg:pb-12">
       {/* Subtle Electric Cobalt ambient glow */}
       <div
         aria-hidden="true"
@@ -36,8 +34,8 @@ const Footer: FC = () => {
             </Link>
 
             <p className="max-w-md font-sans text-base leading-relaxed text-[#8A8F9E] sm:text-lg">
-              Full &amp; MERN Stack Developer engineering high-performance web
-              applications, interactive systems, and scalable digital architectures.
+              I&apos;m Haad Sheikh, a full-stack developer in Karachi. I build
+              web and mobile apps with React, Next.js and React Native.
             </p>
 
             {/* Quick Contact Info */}
@@ -74,10 +72,10 @@ const Footer: FC = () => {
           {/* Quick Links */}
           <nav aria-label="Footer Navigation" className="space-y-5 lg:col-span-3">
             <h3 className="font-mono text-sm font-bold uppercase tracking-widest text-[#D4FF24]">
-              {"//"} Navigation
+              Pages
             </h3>
             <ul className="space-y-3">
-              {(LINKS as NavLink[]).map((link) => (
+              {LINKS.map((link) => (
                 <li key={link.name}>
                   <Link
                     href={link.path}
@@ -90,14 +88,13 @@ const Footer: FC = () => {
             </ul>
           </nav>
 
-          {/* System & Social Information */}
           <div className="space-y-6 lg:col-span-4">
             <div>
               <h3 className="mb-3 font-mono text-sm font-bold uppercase tracking-widest text-[#D4FF24]">
-                {"//"} Connect
+                Find me online
               </h3>
               <div className="flex flex-wrap gap-3" aria-label="Social Profiles">
-                {(SOCIALS as Social[]).map((social) => (
+                {SOCIALS.map((social) => (
                   <SocialBtn
                     key={social.label}
                     path={social.url}

@@ -2,19 +2,16 @@ import { Metadata } from "next";
 import Homepage from "@/components/Homepage";
 
 export const metadata: Metadata = {
-  title: {
-    template: "%s | Haad Sheikh — Full & MERN Stack Developer",
-    default: "Haad Sheikh | Full & MERN Stack Developer",
-  },
+  title: "Haad Sheikh | Full & MERN Stack Developer",
   description:
-    "Official portfolio of Haad Sheikh — Full & MERN Stack Developer building high-performance web products and digital experiences.",
+    "Portfolio of Haad Sheikh, a full-stack developer in Karachi. Web apps, mobile apps and side projects, with notes on how each one was built.",
   alternates: {
     canonical: "https://sheikhhaad.vercel.app/",
   },
   openGraph: {
     title: "Haad Sheikh | Full & MERN Stack Developer",
     description:
-      "Full & MERN Stack Developer building high-performance digital products and scalable web experiences.",
+      "Portfolio of Haad Sheikh, a full-stack developer in Karachi. Web apps, mobile apps and side projects, with notes on how each one was built.",
     url: "https://sheikhhaad.vercel.app/",
     siteName: "Haad Sheikh Portfolio",
     type: "website",
@@ -31,13 +28,12 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Haad Sheikh | Full & MERN Stack Developer",
     description:
-      "Full & MERN Stack Developer building high-performance digital products.",
+      "Full-stack developer in Karachi. I build web and mobile apps with React, Next.js and the MERN stack.",
     images: ["/Images/mypic.webp"],
   },
 };
 
 const page = () => {
-  
   return <Homepage />;
 };
 

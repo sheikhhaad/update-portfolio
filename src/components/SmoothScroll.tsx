@@ -10,7 +10,7 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     let lenis: Lenis | null = null;
 
     // Lenis runs a single internal RAF loop (autoRaf) and exposes it natively.
-    // No extra GSAP ticker / RAF loop is created.
+    // No extra ticker or animation loop is created.
     const setup = () => {
       lenis?.destroy();
       lenis = null;

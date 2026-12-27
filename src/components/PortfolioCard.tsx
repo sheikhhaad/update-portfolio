@@ -8,13 +8,12 @@ import type { PortfolioCardProps } from '@/types';
 const PortfolioCard: FC<PortfolioCardProps> = ({
   name,
   Img,
-  id,
   slug,
   link,
   category = 'Web App',
   problem,
   outcome,
-  className = '',
+  year,
 }) => {
   // Internal detail route: /collection/<slug>
   const detailHref = `/collection/${slug}`;
@@ -22,25 +21,24 @@ const PortfolioCard: FC<PortfolioCardProps> = ({
 
   return (
     <div
-      className={`
+      className="
         group relative flex h-full flex-col overflow-hidden
         rounded-2xl border border-white/10 bg-[#080B14]/95
         transition-all duration-300 hover:-translate-y-1 hover:border-[#1558C9]
         hover:shadow-[0_12px_32px_rgba(0,0,0,0.8),0_0_20px_rgba(21,88,201,0.25)]
         motion-reduce:hover:translate-y-0
-        ${className}
-      `}
+      "
     >
-      {/* Brutalist Window Header */}
-      <div className="flex items-center justify-between border-b border-white/10 bg-white/[0.02] px-4 py-2.5">
-        <div className="flex items-center gap-1.5">
-          <span className="h-2 w-2 rounded-full bg-[#1558C9]" aria-hidden="true" />
-          <span className="h-2 w-2 rounded-full bg-[#D4FF24]" aria-hidden="true" />
-          <span className="h-2 w-2 rounded-full bg-white/20" aria-hidden="true" />
-        </div>
-        <div className="flex items-center gap-2 font-mono text-[11px] text-[#8A8F9E]">
-          <span>{"//"} {slug}</span>
-        </div>
+      {/* Card header */}
+      <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-white/[0.02] px-4 py-2.5">
+        <span className="truncate font-mono text-[11px] text-[#8A8F9E]">
+          {slug}
+        </span>
+        {year && (
+          <span className="shrink-0 font-mono text-[11px] text-[#8A8F9E]">
+            {year}
+          </span>
+        )}
       </div>
 
       {/* Image Container with Hover Details */}
@@ -53,12 +51,12 @@ const PortfolioCard: FC<PortfolioCardProps> = ({
           className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
         />
 
-        {/* Tactical Hover Overlay */}
+        {/* Hover Overlay */}
         <div className="pointer-events-none absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-[#030407] via-[#030407]/90 to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
           {problem && (
             <div className="mb-2">
-              <span className="font-mono text-[10px] font-bold tracking-widest text-[#D4FF24] uppercase block">
-                PROBLEM
+              <span className="mb-0.5 block font-mono text-[10px] font-bold uppercase tracking-widest text-[#D4FF24]">
+                What it is
               </span>
               <p className="font-sans text-sm text-[#F4F5F8] line-clamp-2">
                 {problem}
@@ -68,8 +66,8 @@ const PortfolioCard: FC<PortfolioCardProps> = ({
 
           {outcome && (
             <div>
-              <span className="font-mono text-[10px] font-bold tracking-widest text-[#1558C9] uppercase block">
-                SOLUTION &amp; IMPACT
+              <span className="mb-0.5 block font-mono text-[10px] font-bold uppercase tracking-widest text-[#F4F5F8]/70">
+                How it&apos;s built
               </span>
               <p className="font-sans text-sm text-[#8A8F9E] line-clamp-2">
                 {outcome}
@@ -82,11 +80,11 @@ const PortfolioCard: FC<PortfolioCardProps> = ({
       {/* Footer Info */}
       <div className="flex shrink-0 items-center justify-between border-t border-white/10 bg-[#080B14] p-4">
         <div>
-          <h4 className="font-display font-bold text-[#F4F5F8] group-hover:text-white transition-colors">
+          <h4 className="font-display font-bold text-[#F4F5F8] transition-colors group-hover:text-white">
             {name}
           </h4>
-          <span className="font-mono text-[10px] text-[#8A8F9E]">
-            ID: #{String(id).padStart(2, '0')}
+          <span className="mt-0.5 inline-block font-mono text-[10px] text-[#8A8F9E] transition-colors group-hover:text-[#D4FF24]">
+            View write-up →
           </span>
         </div>
 
@@ -98,7 +96,7 @@ const PortfolioCard: FC<PortfolioCardProps> = ({
       {/* Full-card internal detail link (accessible, keyboard focusable) */}
       <Link
         href={detailHref}
-        aria-label={`${name} — ${category}`}
+        aria-label={`${name} — read write-up`}
         className="absolute inset-0 z-10 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4FF24] focus-visible:ring-inset"
       />
 

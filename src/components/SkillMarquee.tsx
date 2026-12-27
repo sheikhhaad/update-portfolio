@@ -1,8 +1,9 @@
 import { Fragment, type CSSProperties, type FC } from 'react';
 import { DEFAULT_SKILLS } from '@/mock/skills';
-import type { Skill, SkillMarqueeProps } from '@/types';
+import type { Skill } from '@/types';
 
 const COPIES = 4;
+const SPEED = 36;
 
 /* ──────────────────────────────────────────────
    Skill pill
@@ -42,16 +43,10 @@ const SkillItem: FC<{ skill: Skill }> = ({ skill }) => {
 /* ──────────────────────────────────────────────
    Marquee (CSS marquee + CSS ambient backdrop)
 ────────────────────────────────────────────── */
-export default function SkillMarquee({
-  skills = DEFAULT_SKILLS,
-  speed = 36,
-  className = '',
-}: SkillMarqueeProps) {
-  if (!skills?.length) return null;
-
+export default function SkillMarquee() {
   const renderGroup = (hidden: boolean) => (
     <div className="flex shrink-0" aria-hidden={hidden || undefined}>
-      {skills.map((skill, i) => (
+      {DEFAULT_SKILLS.map((skill, i) => (
         <SkillItem key={`${skill.name}-${i}`} skill={skill} />
       ))}
     </div>
@@ -59,10 +54,10 @@ export default function SkillMarquee({
 
   return (
     <section
-      className={`group/sm reveal relative overflow-hidden py-7 ${className}`}
+      className="group/sm reveal relative overflow-hidden py-7"
       aria-label="Technologies and frameworks"
     >
-      {/* Lightweight CSS ambient backdrop (replaces the extra WebGL scene) */}
+      {/* Lightweight CSS ambient backdrop */}
       <div aria-hidden="true" className="skills-ambient pointer-events-none absolute inset-0 z-0" />
 
       {/* Faint drifting wireframe accents */}
@@ -100,7 +95,7 @@ export default function SkillMarquee({
           className="sm-track flex w-max"
           style={{
             animationName: 'sm-scroll',
-            animationDuration: `${speed}s`,
+            animationDuration: `${SPEED}s`,
             animationTimingFunction: 'linear',
             animationIterationCount: 'infinite',
             '--shift': `-${100 / COPIES}%`,

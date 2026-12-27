@@ -9,7 +9,7 @@ const Logo: FC<LogoProps> = ({ isScrolled }) => {
     <Link
       href="/"
       aria-label="Haad Sheikh — Home"
-      className="group flex items-center gap-3 no-underline outline-none focus-visible:ring-2 focus-visible:ring-[#D4FF24] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030407] rounded-lg"
+      className="group flex shrink-0 items-center gap-3 no-underline outline-none focus-visible:ring-2 focus-visible:ring-[#D4FF24] focus-visible:ring-offset-2 focus-visible:ring-offset-[#030407] rounded-lg"
     >
       {/* Avatar with Futuristic Frame */}
       <div className="relative">
@@ -33,7 +33,7 @@ const Logo: FC<LogoProps> = ({ isScrolled }) => {
       {/* Brand Monogram & Name */}
       <div className="flex flex-col">
         <div className="flex items-center gap-1.5 font-display font-extrabold tracking-tight">
-          <span className="text-base text-[#F4F5F8] transition-colors group-hover:text-white sm:text-lg">
+          <span className="whitespace-nowrap text-base text-[#F4F5F8] transition-colors group-hover:text-white sm:text-lg">
             {isScrolled ? 'HAAD' : 'HAAD SHEIKH'}
           </span>
           <span className="font-mono text-sm font-bold text-[#D4FF24]">.</span>

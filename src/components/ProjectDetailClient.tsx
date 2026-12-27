@@ -52,9 +52,9 @@ export default function ProjectDetailClient({
             className="absolute inset-0 bg-gradient-to-t from-[#030407] via-[#030407]/40 to-transparent"
           />
           <div className="absolute bottom-3 left-3 right-3 flex items-center gap-2 p-2 font-mono text-[10px] text-[#8A8F9E] sm:bottom-4 sm:left-4 sm:right-4 sm:p-4">
-            <span>ID: #{String(project.id).padStart(2, "0")}</span>
-            <span className="h-1 w-1 rounded-full bg-[#D4FF24]" aria-hidden="true" />
             <span>{project.year}</span>
+            <span className="h-1 w-1 rounded-full bg-[#D4FF24]" aria-hidden="true" />
+            <span>{project.category}</span>
           </div>
         </div>
 
@@ -65,12 +65,12 @@ export default function ProjectDetailClient({
             style={enter(50)}
           >
             <div className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-widest text-[#D4FF24]">
-              <span>{'// Case Study'}</span>
+              <span>A closer look</span>
             </div>
-            <h1 className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-extrabold tracking-tight text-[#F4F5F8] leading-[1.1] text-balance">
+            <h1 className="text-balance font-display text-2xl font-extrabold leading-[1.1] tracking-tight text-[#F4F5F8] sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl">
               {project.name}
             </h1>
-            <p className="font-mono text-sm font-bold uppercase tracking-wider text-[#D4FF24]">
+            <p className="font-sans text-base font-semibold text-[#F4F5F8] sm:text-lg">
               {project.overview}
             </p>
             <p className="font-sans text-base sm:text-lg md:text-xl leading-relaxed text-[#8A8F9E] whitespace-pre-line text-pretty">
@@ -106,7 +106,7 @@ export default function ProjectDetailClient({
                 rel="noopener noreferrer"
                 className={`${btnBase} border border-[#D4FF24] bg-[#D4FF24] text-[#030407] hover:scale-[1.02] hover:bg-white`}
               >
-                <span>Launch Live Project</span>
+                <span>Open live app</span>
                 <span aria-hidden="true">→</span>
               </a>
             ) : (
@@ -114,7 +114,7 @@ export default function ProjectDetailClient({
                 href={project.link}
                 className={`${btnBase} border border-white/10 bg-white/[0.03] text-[#F4F5F8] hover:border-[#1558C9] hover:bg-[#1558C9]/15`}
               >
-                <span>View Project</span>
+                <span>Open project</span>
                 <span aria-hidden="true">→</span>
               </Link>
             )}
@@ -125,7 +125,7 @@ export default function ProjectDetailClient({
                 rel="noopener noreferrer"
                 className={`${btnBase} border border-white/10 bg-white/[0.03] text-[#F4F5F8] hover:border-[#D4FF24] hover:bg-[#D4FF24]/10 hover:text-[#030407]`}
               >
-                <span>View Source Code</span>
+                <span>View source</span>
                 <span aria-hidden="true">→</span>
               </a>
             )}
@@ -133,7 +133,7 @@ export default function ProjectDetailClient({
               href="/contact"
               className={`${btnBase} border border-white/10 bg-white/[0.03] text-[#F4F5F8] hover:border-[#D4FF24] hover:bg-[#D4FF24]/10`}
             >
-              <span>Hire Me</span>
+              <span>Talk to me</span>
               <span aria-hidden="true">→</span>
             </Link>
           </div>
@@ -148,10 +148,10 @@ export default function ProjectDetailClient({
               id="features-heading"
               className="flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-widest text-[#D4FF24]"
             >
-              <span>{'// Key Features'}</span>
+              <span>What it does</span>
             </h2>
             <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-xs font-semibold text-[#D4FF24]">
-              {project.features.length} Features
+              {project.features.length} features
             </span>
           </div>
           <div className="reveal-stagger grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
@@ -178,16 +178,16 @@ export default function ProjectDetailClient({
       {/* ── Related Work ─────────────────────────────────────────── */}
       <section className="reveal mt-20 sm:mt-24">
         <LeftSec
-          heading="✧ Related Work"
-          title="Explore More Projects"
-          subheading="Browse other featured projects in the collection."
+          heading="More work"
+          title="Other things I've built"
+          subheading="A few more projects from the collection, each with its own short write-up."
           withAccentBar
         />
         <Link
           href="/collection"
           className="mt-4 inline-flex items-center gap-2 rounded font-mono text-xs font-bold uppercase tracking-wider text-[#D4FF24] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4FF24]"
         >
-          <span>View All Projects</span>
+          <span>See all projects</span>
           <span aria-hidden="true">→</span>
         </Link>
       </section>

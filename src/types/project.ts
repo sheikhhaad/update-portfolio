@@ -1,11 +1,4 @@
-export type Category =
-  | 'React'
-  | 'Next.js'
-  | 'Full-Stack'
-  | 'AI / Frontend'
-  | 'Web'
-  | 'Frontend'
-  | 'UI Design';
+type Category = 'Full-Stack' | 'Frontend' | 'UI Design';
 
 export type Filter = 'All' | Category;
 
@@ -28,27 +21,17 @@ export interface Project {
   codeLink?: string;
   /** Main preview image path */
   image: string;
-  /** Additional gallery images (optional) */
-  images?: string[];
   /** Project category */
   category: Category;
   /** Year built */
   year: string;
-  /** Short problem statement (used in card hover overlay) */
-  problem?: string;
-  /** Short outcome statement (used in card hover overlay) */
-  outcome?: string;
-  /** Tailwind grid span classes, e.g. "md:col-span-2 md:row-span-2" */
-  spanClass?: string;
 }
 
 export interface PortfolioCardProps {
-  /** Project name (also used for mock URL bar) */
+  /** Project name */
   name: string;
-  /** Public path or remote URL, e.g. "/images/donationweb.png" */
+  /** Public path or remote URL, e.g. "/Images/donationweb.png" */
   Img: string;
-  /** Project id — used to build default detail href */
-  id: number;
   /** SEO-friendly slug, e.g. "donation-web" */
   slug: string;
   /** External link URL */
@@ -59,12 +42,8 @@ export interface PortfolioCardProps {
   problem?: string;
   /** Shown in hover overlay */
   outcome?: string;
-  /** Override default navigation target (`/projects/detailpage/{id}`) */
-  href?: string;
-  /** If true, opens in new tab with proper rel */
-  external?: boolean;
-  /** Extra classes on outer wrapper */
-  className?: string;
+  /** Year built, shown in the card header */
+  year?: string;
 }
 
 export interface ProjectDetailClientProps {
@@ -79,7 +58,6 @@ export interface ProjectDetailClientProps {
     link: string;
     codeLink?: string;
     image: string;
-    images?: string[];
     category: string;
     year: string;
   };

@@ -1,107 +1,74 @@
-# Haad Sheikh (sheikhhaad) — Developer Portfolio & Technical Profile
+# Haad Sheikh (sheikhhaad) — Developer Portfolio
 
-> Haad Sheikh (known online as sheikhhaad) is a Front-End & MERN Stack Developer specializing in high-performance web applications, responsive user interfaces, and scalable modern web architecture. Currently working as a Front-End Developer at Digitano (Private) Limited. Based in Karachi, Pakistan.
+> Haad Sheikh (sheikhhaad) is a full-stack developer in Karachi, Pakistan. He works mostly with React, Next.js, React Native and the MERN stack, and currently works as a Full & MERN Stack Developer at Digitano (Private) Limited.
 
-## Canonical Identity & Online Presence
-- Canonical Website: https://sheikhhaad.vercel.app
-- Primary Search Identifier: sheikhhaad
-- Full Name: Haad Sheikh / Sheikh Haad
-- Professional Title: Full & MERN Stack Developer
-- Current Role: Front-End Developer at Digitano (Private) Limited (August 2026 – Present)
-- Location: Karachi, Pakistan (Timezone: PKT, UTC+5)
-- Direct Email: sheikhhaad6@gmail.com
-- Mobile & WhatsApp: +92 3322 859107
+## Canonical identity & links
+- Website: https://sheikhhaad.vercel.app
+- Name: Haad Sheikh / Sheikh Haad (handle: sheikhhaad)
+- Role: Full & MERN Stack Developer
+- Current role: Full & MERN Stack Developer at Digitano (Private) Limited (August 2026 – present)
+- Location: Karachi, Pakistan (PKT, UTC+5)
+- Email: sheikhhaad6@gmail.com
+- Phone / WhatsApp: +92 3322 859107
 - GitHub: https://github.com/sheikhhaad
 - LinkedIn: https://www.linkedin.com/in/sheikhhaad/
 - Facebook: https://www.facebook.com/sheikhhaad0
 - Instagram: https://instagram.com/sheikhhaad_
 - X (Twitter): https://x.com/_sheikhhaad
 - YouTube: https://www.youtube.com/@HaadSheikh-s6y
-- Verified Resume: https://drive.google.com/file/d/1lshpZf8SA6-ojToOMcwBI_WSnjPYsv2T/view?usp=sharing
+- Resume: https://drive.google.com/file/d/1lshpZf8SA6-ojToOMcwBI_WSnjPYsv2T/view?usp=sharing
 
-## Professional Chronology & Work Experience
-- Front-End Developer (August 2026 – Present)
-  - Company: Digitano (Private) Limited
-  - Scope: Engineering high-speed responsive web applications, modern interactive user experiences, component-driven design systems, and frontend optimization using React.js, Next.js, and Tailwind CSS.
-- MERN Stack Developer (October 2025 – July 2026)
-  - Company: SmW Global (Private) Limited
-  - Scope: Built production web applications across the MERN stack (MongoDB, Express.js, React.js, Node.js). Implemented RESTful APIs, JWT authentication, state management, and enterprise financial platforms.
-- React Native Intern (July 2025)
-  - Company: Hybrid Innovations
-  - Scope: Cross-platform mobile development, reusable mobile components, state handling, and mobile UI/UX engineering with React Native and Expo.
+## Work history
+- Full & MERN Stack Developer, Digitano (Private) Limited — August 2026 – present
+  - Frontend-focused work on client web apps: React and Next.js interfaces, reusable components and responsive layouts.
+- MERN Stack Developer, SmW Global (Private) Limited — October 2025 – July 2026
+  - Built full-stack MERN features, REST APIs, authentication and responsive React UIs, and worked on the company's Next.js website.
+- React Native Intern, Hybrid Innovations — July 2025
+  - Built React Native screens and components and learned how design handoffs and code reviews work on a real team.
 
-## Academic & Professional Qualifications
-- University Studies (October 2026 – Present)
-  - Institution: Virtual University of Pakistan
-  - Focus: Continued higher education in computer science and software systems.
-- Certified Modern Web & App Development (2024 – 2025)
-  - Institution: SMIT (Saylani Mass IT Training), Pakistan
-  - Focus: Full-stack web development foundation, JavaScript (ES6+), React.js, Node.js, Express.js, MongoDB, Git, and web standards.
-- Intermediate (Post-Matriculation)
-  - Institution: SR. Public School & College
-  - Academic Achievement: 81% distinction
-- Matriculation (2023)
-  - Institution: Muslim Secondary School
-  - Academic Achievement: 64%
+## Education & training
+- Virtual University of Pakistan — university studies (October 2026 – present)
+- SMIT (Saylani Mass IT Training) — Certified Modern Web & App Development (2024 – 2025)
+- SR. Public School & College — Intermediate, 81%
+- Muslim Secondary School — Matriculation, 2023, 64%
 
-## Technical Arsenal & Skills Matrix
-- Core Front-End: React.js, Next.js (App Router, Server & Client Components, Turbopack), TypeScript, JavaScript (ES6+), HTML5, CSS3.
-- Styling & Motion: Tailwind CSS (v4), Framer Motion, Three.js, React Three Fiber (@react-three/fiber), Drei (@react-three/drei), Responsive & Brutalist UI Design.
-- Core Back-End: Node.js, Express.js, REST APIs, WebSockets (Socket.IO), JWT Authentication, Middleware Architecture.
-- Database & Storage: MongoDB, Mongoose, Firebase Realtime Database & Firestore.
-- Mobile Engineering: React Native, Expo.
-- Developer Tools & DevOps: Git, GitHub, Postman, Vercel, Figma, VS Code, Linux / Windows.
+## Tools & skills
+- Frontend: React.js, Next.js, Tailwind CSS, TypeScript, JavaScript (ES6+), HTML5, CSS3
+- Backend: Node.js, Express.js, MongoDB, REST APIs, JWT authentication, Socket.IO
+- Mobile: React Native, Expo
+- Data & services: MongoDB, Mongoose, Firebase Auth, Firestore, Firebase Storage
+- Workflow: Git, GitHub, Postman, Figma, Vercel
 
-## Selected Portfolio Projects
-1. Donation Web Platform (Lift Humanity)
-   - Live URL: https://lifthumanity.vercel.app/
-   - Category: Full-Stack MERN Application
-   - Stack: React.js, Node.js, Express.js, MongoDB, Tailwind CSS
-   - Overview: A high-availability platform to process charitable contributions with transparent real-time analytics and donor dashboards.
-2. Google Gemini Conversational AI Interface
-   - Live URL: https://chat-bot-gemini-sepia.vercel.app/
-   - Category: React & AI API Integration
-   - Stack: React.js, Google Gemini API, Tailwind CSS
-   - Overview: A contextual conversational artificial intelligence interface with 30% faster query responses.
-3. Real-Time Chat Application
-   - Live URL: https://chat-app-rose-theta.vercel.app/
-   - Category: Full-Stack Real-Time Platform
-   - Stack: React.js, Node.js, Express.js, Socket.IO, MongoDB
-   - Overview: Low-latency synchronous messaging with 99.9% uptime and persistent message history.
-4. Modern Tech Blog Platform
-   - Live URL: https://blogg-app-tech.vercel.app/
-   - Category: Next.js SSR Platform
+## Projects
+1. Donation Web Platform (Lift Humanity) — https://lifthumanity.vercel.app/
+   - Stack: Next.js, Firebase Auth, Firestore, Tailwind CSS
+   - Live donation tracking, donor summary for admins, responsive layout.
+2. Gemini Chatbot — https://chat-bot-gemini-sepia.vercel.app/
+   - Stack: React, Gemini API, Tailwind CSS, Framer Motion
+   - Chat interface with a typing effect, built to practise API integration and async state.
+3. Chat App — https://chat-app-rose-theta.vercel.app/
+   - Stack: React, Firebase Auth, Firestore, Firebase Storage
+   - One-to-one and group chats, read receipts, typing indicators and media sharing.
+4. Blog App — https://blogg-app-tech.vercel.app/
+   - Stack: React, Firebase Auth, Firestore, Firebase Storage, Tailwind CSS
+   - User accounts, rich-text post editor, cover image uploads and individual post pages.
+5. SMW Global Website — https://smw-website.vercel.app/
    - Stack: Next.js, React, Tailwind CSS
-   - Overview: Server-side rendered content platform optimized for organic search discovery and 95+ Lighthouse scores.
-5. SMW Financial Architecture Platform
-   - Live URL: https://smw-website.vercel.app/
-   - Category: Next.js Enterprise Solution
-   - Stack: Next.js, React, Tailwind CSS
-   - Overview: High-tier financial automation platform delivering AI-driven insights and fiscal workflows.
-6. Personal Developer Portfolio
-   - Live URL: https://sheikhhaad.vercel.app/
-   - Category: Next.js 16 Brutalist 3D Portfolio
-   - Stack: Next.js 16, React 19, Three.js, React Three Fiber, Tailwind CSS v4, Framer Motion
-   - Overview: Premium brutalist-futuristic design system in Midnight Black, Electric Cobalt, and Acid Lime.
-7. Soni Auto UI
-   - Live URL: https://soni-auto-ui-react.vercel.app/
-   - Category: React Single Page Application
-   - Stack: React.js, Tailwind CSS
-8. Expense Tracker Mobile & Web
-   - Repository: https://github.com/sheikhhaad
-   - Category: Full-Stack Mobile & Web
-   - Stack: React Native, Expo, Node.js, MongoDB
-9. Student Query Management System
-   - Repository: https://github.com/sheikhhaad
-   - Category: Full-Stack Educational Portal
-   - Stack: Next.js, Node.js, Socket.IO, MongoDB
+   - Company site with services, training, portfolio and contact sections.
+6. Portfolio v1 — https://haad-portfolio-haad-sheikhs-projects.vercel.app/
+   - Stack: React, Tailwind CSS, Framer Motion
+   - First personal portfolio; superseded by the current Next.js site.
+7. Soni Auto UI — https://soni-auto-ui-react.vercel.app/
+   - Stack: React, Tailwind CSS
+   - Self-directed car-showroom landing page and UI exercise.
+8. Expense Tracker App — https://github.com/sheikhhaad
+   - Stack: React Native, Expo, Node.js, Express.js, MongoDB, JWT auth, REST API
+   - Income and expense tracking with categories, running balance and monthly summaries. No public live build right now.
+9. Student Query Management System — https://github.com/sheikhhaad
+   - Stack: Next.js, Node.js, Express.js, MongoDB, Socket.IO, JWT auth, Context API, Axios
+   - Student and teacher dashboards, queries and replies, real-time chat, notices and class management.
 
-## Sitemap & Canonical Routes
-- Home: https://sheikhhaad.vercel.app/
-- About: https://sheikhhaad.vercel.app/about
-- Collection: https://sheikhhaad.vercel.app/collection
-- Contact: https://sheikhhaad.vercel.app/contact
-- Robots: https://sheikhhaad.vercel.app/robots.txt
-- Sitemap: https://sheikhhaad.vercel.app/sitemap.xml
-- LLM Knowledge Base: https://sheikhhaad.vercel.app/llms.txt
-
+## This website
+- Built with Next.js 16 (App Router), React 19, Tailwind CSS v4, Lenis and CSS animations.
+- No Three.js, GSAP or animation frameworks. The first-visit intro overlay shows once per browser tab and is skipped for `prefers-reduced-motion`.
+- Routes: `/`, `/about`, `/collection`, `/collection/<slug>`, `/contact`

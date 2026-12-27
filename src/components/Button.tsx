@@ -4,26 +4,11 @@ import type { FC } from 'react';
 
 import type { AnimatedBtnProps } from '@/types';
 
-const AnimatedBtn: FC<AnimatedBtnProps> = ({
-  title,
-  subtitle,
-  href,
-  withArrow = true,
-  external = false,
-  className = '',
-}) => {
-  const isExternal = external || /^https?:\/\//.test(href);
-
-  const linkProps = isExternal
-    ? { href, target: '_blank' as const, rel: 'noopener noreferrer' as const }
-    : { href };
-
+const AnimatedBtn: FC<AnimatedBtnProps> = ({ title, subtitle, href }) => {
   return (
-    <div
-      className={`relative inline-block transition-transform duration-200 ease-out hover:-translate-y-0.5 active:translate-y-px motion-reduce:transform-none ${className}`}
-    >
+    <div className="relative inline-block transition-transform duration-200 ease-out hover:-translate-y-0.5 active:translate-y-px motion-reduce:transform-none">
       <Link
-        {...linkProps}
+        href={href}
         aria-label={subtitle ? `${title} — ${subtitle}` : title}
         className="
           group relative inline-flex items-center justify-center gap-2.5
@@ -94,16 +79,14 @@ const AnimatedBtn: FC<AnimatedBtnProps> = ({
         </span>
 
         {/* Arrow icon */}
-        {withArrow && (
-          <FaArrowRight
-            aria-hidden="true"
-            className="
-              text-xs
-              transition-transform duration-200 ease-out
-              group-hover:translate-x-1
-            "
-          />
-        )}
+        <FaArrowRight
+          aria-hidden="true"
+          className="
+            text-xs
+            transition-transform duration-200 ease-out
+            group-hover:translate-x-1
+          "
+        />
       </Link>
     </div>
   );

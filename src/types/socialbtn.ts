@@ -13,6 +13,4 @@ export interface SocialBtnProps {
   size?: number | string;
   /** Show tooltip on hover (default: true) */
   showTooltip?: boolean;
-  /** Rotate degrees on hover (default: 10) */
-  hoverRotate?: number;
 }

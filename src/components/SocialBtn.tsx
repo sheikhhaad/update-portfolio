@@ -1,4 +1,4 @@
-import type { CSSProperties, FC } from 'react';
+import type { FC } from 'react';
 
 import type { SocialBtnProps } from '@/types';
 
@@ -9,7 +9,6 @@ const SocialBtn: FC<SocialBtnProps> = ({
   styling = '',
   size = 18,
   showTooltip = true,
-  hoverRotate = 8,
 }) => {
   return (
     <a
@@ -28,7 +27,6 @@ const SocialBtn: FC<SocialBtnProps> = ({
         rounded-xl
         ${styling}
       `}
-      style={{ '--hover-rotate': `${hoverRotate}deg` } as CSSProperties}
     >
       <Icon size={size} aria-hidden="true" />
 

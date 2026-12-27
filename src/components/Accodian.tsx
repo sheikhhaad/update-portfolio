@@ -8,10 +8,8 @@ import type { AccordionProps } from '@/types';
 const Accordion: FC<AccordionProps> = ({
   title,
   description,
-  icon,
   isOpen,
   onToggle,
-  className = '',
 }) => {
   const uid = useId();
   const contentId = `accordion-content-${uid}`;
@@ -23,7 +21,7 @@ const Accordion: FC<AccordionProps> = ({
         isOpen
           ? 'border-[#D4FF24]/40 bg-[#080B14]/95 shadow-[0_0_20px_rgba(212,255,36,0.06)]'
           : 'border-white/10 bg-[#080B14]/80 hover:border-white/20 hover:bg-[#080B14]/95'
-      } ${className}`}
+      }`}
     >
       {/* Trigger */}
       <button
@@ -40,16 +38,9 @@ const Accordion: FC<AccordionProps> = ({
           sm:p-6
         "
       >
-        <div className="flex items-center gap-3">
-          {icon && (
-            <span className="text-lg text-[#1558C9]" aria-hidden="true">
-              {icon}
-            </span>
-          )}
-          <span className="font-display text-base font-bold sm:text-lg md:text-xl">
-            {title}
-          </span>
-        </div>
+        <span className="font-display text-base font-bold sm:text-lg md:text-xl">
+          {title}
+        </span>
 
         <span
           className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-all duration-200 ${
@@ -63,7 +54,7 @@ const Accordion: FC<AccordionProps> = ({
         </span>
       </button>
 
-      {/* CSS grid-rows height transition (no JS animation library) */}
+      {/* CSS grid-rows height transition */}
       <div
         id={contentId}
         role="region"

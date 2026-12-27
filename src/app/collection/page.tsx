@@ -2,19 +2,16 @@ import { Metadata } from "next";
 import ProjectsPageClient from "@/components/ProjectsPageClient";
 
 export const metadata: Metadata = {
-  title: {
-    template: "%s | Haad Sheikh — Full & MERN Stack Developer",
-    default: "Project Collection | Haad Sheikh — Full Stack",
-  },
+  title: "Projects",
   description:
-    "Explore Haad Sheikh's featured projects — Donation Web, Gemini Chatbot, Chat App, Blog App. Full & MERN Stack Developer portfolio.",
+    "Projects by Haad Sheikh — web apps, mobile apps and UI experiments, with a short write-up on what each one does and how it's built.",
   alternates: {
     canonical: "https://sheikhhaad.vercel.app/collection",
   },
   openGraph: {
-    title: "Project Collection | Haad Sheikh — Full Stack",
+    title: "Projects | Haad Sheikh",
     description:
-      "Browse Haad Sheikh's featured production projects — Donation Web, Gemini Chatbot, Chat App, Blog App. Full & MERN Stack portfolio.",
+      "A collection of things I've built: web apps, mobile apps and UI experiments, with notes on how each one works.",
     url: "https://sheikhhaad.vercel.app/collection",
     siteName: "Haad Sheikh Portfolio",
     type: "website",
@@ -23,15 +20,15 @@ export const metadata: Metadata = {
         url: "/Images/donationweb.png",
         width: 1200,
         height: 630,
-        alt: "Haad Sheikh Featured Projects Collection",
+        alt: "Projects by Haad Sheikh",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Project Collection | Haad Sheikh — Full Stack",
+    title: "Projects | Haad Sheikh",
     description:
-      "Explore Haad Sheikh's featured production projects — Donation Web, Gemini Chatbot, Chat App, Blog App.",
+      "Web apps, mobile apps and UI experiments by Haad Sheikh, with notes on how each one is built.",
     images: ["/Images/donationweb.png"],
   },
 };

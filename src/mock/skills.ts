@@ -31,8 +31,10 @@ export const DEFAULT_SKILLS: Skill[] = [
 ];
 
 export const DEFAULT_ITEMS: string[] = [
-  'Software Architect',
-  'AI Engineer',
-  'Mobile Developer',
-  'Full-Stack Engineer',
+  'Frontend Development',
+  'MERN Stack Apps',
+  'React Native',
+  'Next.js',
+  'REST APIs',
+  'UI That Makes Sense',
 ];

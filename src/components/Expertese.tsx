@@ -18,14 +18,6 @@ const ServiceCard: FC<{ service: Service; index: number }> = ({ service, index }
         hover:-translate-y-1.5 hover:border-[#1558C9] hover:shadow-[0_10px_30px_rgba(0,0,0,0.7),0_0_25px_rgba(21,88,201,0.25)]
       "
     >
-      {/* Corner indicator */}
-      <span
-        aria-hidden="true"
-        className="absolute right-4 top-4 font-mono text-[10px] text-[#8A8F9E] opacity-40 group-hover:opacity-100 group-hover:text-[#D4FF24] transition-all"
-      >
-        [0{service.id}]
-      </span>
-
       <div>
         <div
           className="
@@ -49,8 +41,8 @@ const ServiceCard: FC<{ service: Service; index: number }> = ({ service, index }
       </div>
 
       <div className="mt-8 flex items-center gap-2 border-t border-white/5 pt-4 font-mono text-xs text-[#8A8F9E] group-hover:text-[#F4F5F8] transition-colors">
-        <span className="h-1.5 w-1.5 rounded-full bg-[#1558C9] group-hover:bg-[#D4FF24] transition-colors" />
-        <span>PRODUCTION READY</span>
+        <span className="h-1.5 w-1.5 rounded-full bg-[#1558C9] transition-colors group-hover:bg-[#D4FF24]" />
+        <span>Built for the long run</span>
       </div>
     </div>
   );
@@ -100,9 +92,9 @@ const ExpertiseSec: FC = () => {
         <div className="reveal mb-14 text-center">
           <LeftSec
             align="center"
-            heading="// VALUE ADDITION"
-            title="ENGINEERING CAPABILITIES"
-            subheading="Delivering resilient, ultra-scalable digital products engineered with modern architectural paradigms."
+            heading="Services"
+            title="What I can help with"
+            subheading="Three things I get asked to do most often. If your project needs something in between, tell me about it."
             withAccentBar
           />
         </div>
@@ -118,10 +110,10 @@ const ExpertiseSec: FC = () => {
         <div className="reveal mt-28">
           <div className="mb-16 text-center">
             <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#D4FF24]">
-              {"//"} METHODOLOGY
+              How we&apos;d work together
             </span>
-            <h2 className="mt-2 font-display text-3xl font-extrabold text-[#F4F5F8] sm:text-4xl">
-              SYSTEMATIC EXECUTION
+            <h2 className="mt-2 text-balance font-display text-3xl font-extrabold text-[#F4F5F8] sm:text-4xl">
+              A simple process, no mystery
             </h2>
             <div
               aria-hidden="true"
@@ -147,7 +139,7 @@ const ExpertiseSec: FC = () => {
           className="reveal mt-20 text-center"
           style={{ '--reveal-delay': '200ms' } as CSSProperties}
         >
-          <AnimatedBtn title="Initiate Project" subtitle="Let's build" href="/contact" />
+          <AnimatedBtn title="Start a project" subtitle="Tell me what you need" href="/contact" />
         </div>
       </div>
     </section>

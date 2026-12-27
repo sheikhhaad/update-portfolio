@@ -1,25 +1,19 @@
 import { Fragment, type CSSProperties, type FC } from 'react';
 import { DEFAULT_ITEMS } from '@/mock/skills';
-import type { MarqueeProps } from '@/types';
 
-/** 4 copies → guaranteed seamless even if group width < viewport */
+/** 4 copies keep the marquee continuous even if group width < viewport */
 const COPIES = 4;
 const SHIFT_PERCENT = -(100 / COPIES); // -25%
+const SPEED = 24;
 
-const Marquee: FC<MarqueeProps> = ({
-  items = DEFAULT_ITEMS,
-  speed = 24,
-  className = '',
-}) => {
-  if (!items?.length) return null;
-
+const Marquee: FC = () => {
   const renderGroup = (hidden: boolean) => (
     <div
       className="flex shrink-0 items-center"
       aria-hidden={hidden || undefined}
     >
-      {items.map((item, i) => (
-        <Fragment key={`${i}-${String(item)}`}>
+      {DEFAULT_ITEMS.map((item, i) => (
+        <Fragment key={`${i}-${item}`}>
           <span className="whitespace-nowrap px-5 font-display text-[clamp(1rem,1.8vw,1.4rem)] font-extrabold uppercase tracking-[0.12em] text-[#f4f5f8] transition-colors duration-200 hover:text-[#d4ff24]">
             {item}
           </span>
@@ -36,7 +30,7 @@ const Marquee: FC<MarqueeProps> = ({
 
   return (
     <section
-      className={`reveal group relative w-full overflow-hidden border-y border-white/10 bg-[#030407] py-4 select-none ${className}`}
+      className="reveal group relative w-full overflow-hidden border-y border-white/10 bg-[#030407] py-4 select-none"
       aria-label="Capabilities ticker"
     >
       {/* mask on WRAP (not section) → borders stay crisp */}
@@ -45,7 +39,7 @@ const Marquee: FC<MarqueeProps> = ({
           className="marquee-track flex w-max group-focus-within:[animation-play-state:paused]"
           style={{
             animationName: 'marquee-scroll',
-            animationDuration: `${speed}s`,
+            animationDuration: `${SPEED}s`,
             animationTimingFunction: 'linear',
             animationIterationCount: 'infinite',
             '--marquee-shift': `${SHIFT_PERCENT}%`,

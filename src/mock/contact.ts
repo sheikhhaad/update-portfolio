@@ -4,58 +4,33 @@ import { FaqItem, SocialItem } from '@/types';
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    question: 'What is your current role?',
+    question: 'What do you do right now?',
     answer:
-      'I work as a full-stack developer, mainly focused on frontend, UI/UX, and clean performance-driven web apps.',
+      "I'm a full-stack developer at Digitano in Karachi. Most of my day is frontend work in React and Next.js, with MERN and React Native projects alongside it.",
   },
   {
-    question: 'How much does it cost for a high performing website?',
+    question: 'How much does a website cost?',
     answer:
-      'Cost depends on features, design, and complexity. Simple sites are more affordable, while advanced custom builds cost more. I usually discuss requirements first, then share a clear estimate.',
+      "It depends on scope: how many pages you need, the custom features, any integrations and how much content you already have. Tell me what you have in mind and I'll give you a clear estimate before any work starts.",
   },
   {
-    question: 'How long will the work take from start to finish?',
+    question: 'How long will my project take?',
     answer:
-      'Timelines vary by project scope. A basic site can take 1–2 weeks, while larger projects may take a month or more. After requirements, I provide a proper delivery plan.',
+      "That depends on scope — how many pages, how custom the features are and how quickly decisions get made. After we talk I'll share a plan with milestones and a realistic timeline so you know what to expect at each stage.",
   },
   {
-    question: 'Are you available to join as full time?',
+    question: 'Are you open to full-time roles?',
     answer:
-      'I am open to discussing full-time opportunities, depending on the role and project requirements.',
+      "Yes — I'm happy to talk about the right full-time role, especially frontend or full-stack work with React and Next.js. Freelance and contract projects are welcome too.",
   },
 ];
 
 export const SOCIALS: SocialItem[] = [
-  {
-    url: 'https://linkedin.com/in/sheikhhaad',
-    label: 'LinkedIn',
-    Icon: FaLinkedin,
-    hoverClass: 'hover:bg-[#0077b5] hover:text-white',
-  },
-  {
-    url: 'https://github.com/sheikhhaad',
-    label: 'GitHub',
-    Icon: FaGithub,
-    hoverClass: 'hover:bg-white/20 hover:text-white',
-  },
-  {
-    url: 'https://instagram.com/sheikhhaad_',
-    label: 'Instagram',
-    Icon: FaInstagram,
-    hoverClass: 'hover:bg-[#E1306C] hover:text-white',
-  },
-  {
-    url: 'https://www.facebook.com/sheikhhaad0',
-    label: 'Facebook',
-    Icon: FaFacebook,
-    hoverClass: 'hover:bg-[#1877F2] hover:text-white',
-  },
-  {
-    url: 'https://www.x.com/_sheikhhaad',
-    label: 'X (Twitter)',
-    Icon: FaXTwitter,
-    hoverClass: 'hover:bg-white hover:text-black',
-  },
+  { url: 'https://linkedin.com/in/sheikhhaad', label: 'LinkedIn', Icon: FaLinkedin },
+  { url: 'https://github.com/sheikhhaad', label: 'GitHub', Icon: FaGithub },
+  { url: 'https://instagram.com/sheikhhaad_', label: 'Instagram', Icon: FaInstagram },
+  { url: 'https://www.facebook.com/sheikhhaad0', label: 'Facebook', Icon: FaFacebook },
+  { url: 'https://www.x.com/_sheikhhaad', label: 'X (Twitter)', Icon: FaXTwitter },
 ];
 
 export const CONTACT = {

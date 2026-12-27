@@ -6,9 +6,10 @@ import {
   FaUser,
   FaEnvelope,
   FaImage,
+  FaInstagram,
 } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
-import { MenuItem, SocialLink, ContactInfo } from '@/types';
+import { MenuItem, SocialLink } from '@/types';
 
 export const menuItems: MenuItem[] = [
   { name: 'Home', path: '/', icon: FaHome },
@@ -18,34 +19,10 @@ export const menuItems: MenuItem[] = [
 ];
 
 export const socialLinks: SocialLink[] = [
-  {
-    name: 'GitHub',
-    url: 'https://github.com/sheikhhaad',
-    icon: FaGithub,
-    hoverColor: 'hover:text-white',
-  },
-  {
-    name: 'LinkedIn',
-    url: 'https://www.linkedin.com/in/sheikhhaad/',
-    icon: FaLinkedin,
-    hoverColor: 'hover:text-[#0077b5]',
-  },
-  {
-    name: 'Facebook',
-    url: 'https://www.facebook.com/sheikhhaad0',
-    icon: FaFacebook,
-    hoverColor: 'hover:text-[#1877F2]',
-  },
-  {
-    name: 'X',
-    url: 'https://www.x.com/_sheikhhaad',
-    icon: FaXTwitter,
-    hoverColor: 'hover:text-white',
-  },
-];
+  { name: 'GitHub', url: 'https://github.com/sheikhhaad', icon: FaGithub },
+  { name: 'LinkedIn', url: 'https://www.linkedin.com/in/sheikhhaad/', icon: FaLinkedin },
+  { name: 'Facebook', url: 'https://www.facebook.com/sheikhhaad0', icon: FaFacebook },
+  { name: 'Instagram', url: 'https://www.instagram.com/sheikhhaad_', icon: FaInstagram },
+  { name: 'X', url: 'https://www.x.com/_sheikhhaad', icon: FaXTwitter },
 
-export const contactInfo: ContactInfo = {
-  email: 'sheikhhaad@example.com',
-  phone: '+92 3XX XXXXXXX',
-  location: 'Pakistan',
-};
+];

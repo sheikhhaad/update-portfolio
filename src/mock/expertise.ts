@@ -12,23 +12,23 @@ import { Service, ProcessStep } from '@/types';
 export const SERVICES: Service[] = [
   {
     id: 1,
-    title: 'Web App Development',
+    title: 'Web apps',
     description:
-      'Focusing on extreme scalability and ironclad security. I build full-stack architecture that grows with your business needs.',
+      'Full-stack apps built with React, Next.js, Node and MongoDB. I focus on the parts people actually notice: fast pages, clear flows and APIs that stay predictable as the product grows.',
     Icon: FiCode,
   },
   {
     id: 2,
-    title: 'UI/UX Implementation',
+    title: 'Frontend & UI',
     description:
-      'Turning Figma designs into pixel-perfect, interactive code. Every animation and micro-interaction is carefully crafted.',
+      'Turning designs into responsive, accessible interfaces. I care about spacing, loading and empty states, and the small interactions that make a product feel finished.',
     Icon: FiLayout,
   },
   {
     id: 3,
-    title: 'API Architecture',
+    title: 'APIs & backends',
     description:
-      "Building robust, RESTful and GraphQL backends that don't break. Optimized for fast data delivery and seamless front-end integration.",
+      'REST APIs, authentication and data models that are easy to work with. Built with Node.js, Express and MongoDB — and kept simple enough that the next developer can follow along.',
     Icon: FiDatabase,
   },
 ];
@@ -36,30 +36,30 @@ export const SERVICES: Service[] = [
 export const PROCESS_STEPS: ProcessStep[] = [
   {
     num: '01',
-    title: 'Discovery',
+    title: 'We talk',
     description:
-      'Understanding your goals, target audience, and technical requirements.',
+      "You tell me what you're building, who it's for and what's already decided. I ask questions and take notes.",
     Icon: FiSearch,
   },
   {
     num: '02',
-    title: 'Design',
+    title: 'We plan',
     description:
-      'Creating wireframes, UI/UX mockups, and planning the system architecture.',
+      'I map out the pages, data and flow, then come back with a clear scope, timeline and price.',
     Icon: FiPenTool,
   },
   {
     num: '03',
-    title: 'Development',
+    title: 'I build',
     description:
-      'Writing clean, scalable code in rapid iteration cycles with constant feedback.',
+      'You see working versions early. We review them together and adjust before small issues turn into big ones.',
     Icon: FiTool,
   },
   {
     num: '04',
-    title: 'Deployment',
+    title: 'Handover',
     description:
-      'Rigorous testing, optimization, and finally launching the product globally.',
+      "I test, tidy up and deploy, then walk you through the code so your team isn't left guessing.",
     Icon: FiSend,
   },
 ];

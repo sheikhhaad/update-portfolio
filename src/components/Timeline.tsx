@@ -2,6 +2,8 @@
 
 import { useState, type CSSProperties, type FC, type ReactNode } from 'react';
 import {
+  Briefcase,
+  GraduationCap,
   Calendar,
   Building2,
   Sparkles,
@@ -10,7 +12,6 @@ import {
   EXPERIENCE_DATA,
   EDUCATION_DATA,
   TABS,
-  TIMELINE_ICONS,
 } from '@/mock/timeline';
 
 import type {
@@ -20,9 +21,6 @@ import type {
   FilterTab,
   TimelineSectionProps,
 } from '@/types';
-
-const { Briefcase: BriefcaseIcon, GraduationCap: GraduationCapIcon } =
-  TIMELINE_ICONS;
 
 const TimelineDot: FC<{ isCurrent: boolean }> = ({ isCurrent }) => (
   <div
@@ -63,7 +61,7 @@ const CardMeta: FC<{ period: string; extra?: ReactNode }> = ({
     </span>
     {extra && (
       <>
-        <span className="text-xs text-[#8A8F9E]">â€¢</span>
+        <span className="text-xs text-[#8A8F9E]">•</span>
         {extra}
       </>
     )}
@@ -108,7 +106,7 @@ const ExperienceCard: FC<{ item: ExperienceItem }> = ({ item }) => (
   <div className="group relative">
     <TimelineDot isCurrent={item.isCurrent} />
     <CardShell isCurrent={item.isCurrent}>
-      {item.isCurrent && <CardBadge label="Current Role" isCurrent />}
+      {item.isCurrent && <CardBadge label="Current role" isCurrent />}
       <CardMeta
         period={item.period}
         extra={<span className="font-mono text-xs text-[#8A8F9E]">{item.type}</span>}
@@ -192,22 +190,23 @@ const Timeline: FC = () => {
       <div className="mb-12 flex flex-col items-start justify-between gap-6 border-b border-white/10 pb-6 sm:flex-row sm:items-center">
         <div>
           <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#D4FF24]">
-            {"//"} TRAJECTORY
+            My path so far
           </span>
-          <h2 className="mt-1 flex items-center gap-3 font-display text-xl sm:text-2xl md:text-3xl font-extrabold text-[#F4F5F8]">
+          <h2 className="mt-1 flex items-center gap-3 font-display text-xl font-extrabold text-[#F4F5F8] sm:text-2xl md:text-3xl">
             <span className="rounded-xl border border-[#1558C9]/30 bg-[#1558C9]/10 p-2 text-[#1558C9]">
               <Sparkles className="h-5 w-5" />
             </span>
-            CAREER &amp; ACADEMIC EVOLUTION
+            Experience &amp; education
           </h2>
           <p className="mt-1 font-sans text-sm text-[#8A8F9E]">
-            Verified milestones, software engineering roles, and academic foundations.
+            The short version: I started at SMIT in 2024, worked across mobile and
+            full-stack roles, and I&apos;m still learning.
           </p>
         </div>
 
         {/* Tab switcher */}
         <div
-          role="tablist"
+          role="group"
           aria-label="Filter timeline"
           className="flex items-center rounded-xl border border-white/10 bg-[#080B14] p-1 shadow-inner"
         >
@@ -216,8 +215,8 @@ const Timeline: FC = () => {
             return (
               <button
                 key={tab.id}
-                role="tab"
-                aria-selected={active}
+                type="button"
+                aria-pressed={active}
                 onClick={() => setActiveTab(tab.id)}
                 className={`cursor-pointer rounded-lg px-4 py-1.5 font-mono text-xs font-bold uppercase tracking-wider transition-all sm:text-xs ${
                   active
@@ -232,15 +231,15 @@ const Timeline: FC = () => {
         </div>
       </div>
 
-      {/* Columns â€” remount on tab change so the CSS panel animation replays */}
+      {/* Columns — remount on tab change so the CSS panel animation replays */}
       <div
         key={activeTab}
         className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-14"
       >
         {showExperience && (
           <TimelineSection
-            icon={<BriefcaseIcon className="h-5 w-5" />}
-            title="Professional Experience"
+            icon={<Briefcase className="h-5 w-5" />}
+            title="Work experience"
             className={activeTab === 'experience' ? 'lg:col-span-2' : ''}
           >
             {EXPERIENCE_DATA.map((item: ExperienceItem) => (
@@ -251,8 +250,8 @@ const Timeline: FC = () => {
 
         {showEducation && (
           <TimelineSection
-            icon={<GraduationCapIcon className="h-5 w-5" />}
-            title="Education & Training"
+            icon={<GraduationCap className="h-5 w-5" />}
+            title="Education & training"
             className={activeTab === 'education' ? 'lg:col-span-2' : ''}
             delay={0.1}
           >

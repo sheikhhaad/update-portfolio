@@ -6,8 +6,6 @@ import { usePathname } from 'next/navigation';
 import Logo from './logo';
 import { menuItems, socialLinks } from '@/mock/menu';
 
-import type { MenuItem, SocialLink } from '@/types';
-
 const Navbar: FC = () => {
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
   const pathname = usePathname();
@@ -41,7 +39,7 @@ const Navbar: FC = () => {
       {/* Top Navbar for desktop */}
       <header
         style={{ '--enter-duration': '0.5s' } as CSSProperties}
-        className="enter-down fixed top-4 left-0 right-0 z-50 hidden md:flex justify-center px-6"
+        className="enter-down fixed top-4 left-0 right-0 z-50 hidden lg:flex justify-center px-6"
       >
         <nav
           aria-label="Main Navigation"
@@ -56,7 +54,7 @@ const Navbar: FC = () => {
 
           {/* Navigation Links */}
           <div className="flex items-center gap-2 p-1 rounded-full bg-white/[0.03] border border-white/5">
-            {(menuItems as MenuItem[]).map((link) => {
+            {menuItems.map((link) => {
               const isActive = pathname === link.path;
               return (
                 <Link
@@ -74,10 +72,10 @@ const Navbar: FC = () => {
             })}
           </div>
 
-          {/* Right Action: Verified Socials + Contact CTA */}
+          {/* Right Action: social icons + contact CTA */}
           <div className="flex items-center gap-4">
-            <div className="flex items-center gap-3">
-              {(socialLinks as SocialLink[]).slice(0, 3).map((social) => {
+            <div className="hidden items-center gap-3 lg:flex">
+              {socialLinks.slice(0, 4).map((social) => {
                 const Icon = social.icon;
                 return (
                   <a
@@ -109,10 +107,10 @@ const Navbar: FC = () => {
       <nav
         style={{ '--enter-duration': '0.4s' } as CSSProperties}
         aria-label="Mobile Navigation"
-        className="enter-rise fixed bottom-4 left-4 right-4 z-50 md:hidden rounded-2xl bg-[#080B14]/95 border border-white/10 p-2 shadow-[0_10px_30px_rgba(0,0,0,0.8),0_0_25px_rgba(21,88,201,0.2)]"
+        className="enter-rise fixed bottom-4 left-4 right-4 z-50 lg:hidden rounded-2xl bg-[#080B14]/95 border border-white/10 p-2 shadow-[0_10px_30px_rgba(0,0,0,0.8),0_0_25px_rgba(21,88,201,0.2)]"
       >
         <div className="flex justify-around items-center">
-          {(menuItems as MenuItem[]).map((link) => {
+          {menuItems.map((link) => {
             const Icon = link.icon;
             const isActive = pathname === link.path;
             return (

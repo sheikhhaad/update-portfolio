@@ -1,10 +1,3 @@
-import {
-  Briefcase,
-  GraduationCap,
-  Calendar,
-  Building2,
-  Sparkles,
-} from 'lucide-react';
 import { ExperienceItem, EducationItem, TabConfig } from '@/types';
 
 export const EXPERIENCE_DATA: ExperienceItem[] = [
@@ -14,7 +7,7 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     period: 'August 2026 - Present',
     isCurrent: true,
     description:
-      'Focusing on frontend development, crafting modern, high-performance web interfaces and responsive user experiences.',
+      'Frontend-focused work on client web apps: responsive React and Next.js interfaces, reusable components and the performance details that are easy to skip.',
     type: 'Professional Experience',
     skills: ['React.js', 'Next.js', 'Tailwind CSS', 'UI/UX', 'Modern Web'],
   },
@@ -24,7 +17,7 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     period: 'October 2025 - July 2026',
     isCurrent: false,
     description:
-      'Built real-world web applications using the MERN stack. Developed responsive UIs, implemented authentication, and integrated REST APIs.',
+      "Built full-stack MERN features — REST APIs, authentication and responsive React UIs — and worked on the company's Next.js website.",
     type: 'Professional Experience',
     skills: ['React.js', 'Next.js', 'Node.js', 'Express.js', 'MongoDB', 'REST APIs'],
   },
@@ -34,7 +27,7 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     period: 'July 2025',
     isCurrent: false,
     description:
-      'Gained practical mobile app development experience building cross-platform components with React Native.',
+      'Built React Native components and mobile screens, and learned how design handoffs and code reviews work on a real team.',
     type: 'Internship',
     skills: ['React Native', 'Mobile UI', 'JavaScript'],
   },
@@ -47,8 +40,8 @@ export const EDUCATION_DATA: EducationItem[] = [
     period: 'October 2026 - Present',
     isCurrent: true,
     description:
-      'Currently pursuing university education to support ongoing academic and technical growth.',
-    badge: 'Ongoing / Current',
+      'Studying alongside work, to fill in the gaps in how I understand software and computer science.',
+    badge: 'In progress',
   },
   {
     title: 'Certified Modern Web & App Development',
@@ -56,8 +49,8 @@ export const EDUCATION_DATA: EducationItem[] = [
     period: '2024 - 2025',
     isCurrent: false,
     description:
-      'Comprehensive professional training program where my web development journey began. Focused on modern web and application development.',
-    badge: 'Professional Training',
+      'Where my web development properly started. Full-stack JavaScript, React, Node, Express and MongoDB, learned through hands-on projects.',
+    badge: 'Certification',
   },
   {
     title: 'Intermediate',
@@ -65,7 +58,8 @@ export const EDUCATION_DATA: EducationItem[] = [
     period: 'Post-Matriculation',
     score: '81%',
     isCurrent: false,
-    description: 'Completed Intermediate education with high academic achievement.',
+    description:
+      'Completed Intermediate at SR. Public School & College with 81%.',
     badge: 'Academic',
   },
   {
@@ -75,22 +69,13 @@ export const EDUCATION_DATA: EducationItem[] = [
     score: '64%',
     isCurrent: false,
     description:
-      'Completed secondary school education establishing the initial academic foundation.',
+      'Completed Matriculation at Muslim Secondary School in 2023 with 64%.',
     badge: 'Academic',
   },
 ];
 
 export const TABS: TabConfig[] = [
   { id: 'all', label: 'All' },
-  { id: 'experience', label: 'Experience' },
+  { id: 'experience', label: 'Work' },
   { id: 'education', label: 'Education' },
 ];
-
-// Icon mappings for timeline sections (imported in Timeline.tsx)
-export const TIMELINE_ICONS = {
-  Briefcase,
-  GraduationCap,
-  Calendar,
-  Building2,
-  Sparkles,
-};

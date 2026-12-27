@@ -23,12 +23,13 @@ export async function generateMetadata({
 
   if (!project) {
     return {
-      title: "Project Not Found | Haad Sheikh",
+      title: { absolute: "Project Not Found | Haad Sheikh" },
       description: "The requested project was not found.",
     };
   }
 
-  const title = `${project.name} | Haad Sheikh`;
+  const title = project.name;
+  const ogTitle = `${project.name} | Haad Sheikh`;
   const desc = truncate(`${project.overview} — ${project.description}`);
 
   return {
@@ -38,7 +39,7 @@ export async function generateMetadata({
       canonical: `${BASE_URL}/collection/${slug}`,
     },
     openGraph: {
-      title,
+      title: ogTitle,
       description: desc,
       url: `${BASE_URL}/collection/${slug}`,
       siteName: "Haad Sheikh Portfolio",
@@ -54,7 +55,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: ogTitle,
       description: desc,
       images: [project.image],
     },

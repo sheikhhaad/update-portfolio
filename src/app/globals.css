@@ -1,33 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  --color-midnight: #030407;
-  --color-cobalt: #1558c9;
-  --color-cobalt-light: #2d73f5;
-  --color-cobalt-dark: #0c3a88;
-  --color-lime: #d4ff24;
-  --color-accent: #d4ff24;
-  --color-offwhite: #f4f5f8;
-  --color-muted: #8a8f9e;
-  --color-card: #080b14;
-  --color-surface: #0e1424;
-
   --font-sans: var(--font-quicksand-local), system-ui, -apple-system, sans-serif;
   --font-display: var(--font-syne-local), system-ui, sans-serif;
-  --font-syne: var(--font-syne-local), system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
 :root {
-  --midnight: #030407;
-  --cobalt: #1558c9;
-  --cobalt-light: #2d73f5;
-  --lime: #d4ff24;
-  --accent: #d4ff24;
-  --offwhite: #f4f5f8;
-  --muted: #8a8f9e;
-  --card-bg: #080b14;
-  --card-border: rgba(255, 255, 255, 0.08);
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -161,7 +140,6 @@ body {
 
 .enter-rise,
 .enter-down,
-.enter-up,
 .enter-left,
 .enter-right,
 .enter-scale,
@@ -172,8 +150,7 @@ body {
   animation-delay: var(--enter-delay, 0ms);
 }
 
-.enter-rise,
-.enter-up {
+.enter-rise {
   animation-name: enter-rise;
 }
 
@@ -197,125 +174,140 @@ body {
   animation-name: enter-fade;
 }
 
-/* ── Hero: scan-line + floating portrait card (CSS only) ─ */
-@keyframes hero-scan {
-  0% {
-    transform: translate3d(0, -120%, 0);
-    opacity: 0;
-  }
-  8% {
-    opacity: 1;
-  }
-  38% {
-    transform: translate3d(0, 120%, 0);
-    opacity: 1;
-  }
-  48%,
-  100% {
-    transform: translate3d(0, 120%, 0);
-    opacity: 0;
-  }
-}
-
-.hero-scan {
-  opacity: 0;
-  animation: hero-scan 4.7s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-}
-
-@keyframes hero-float {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(0, -8px, 0);
-  }
-}
-
-.hero-float {
-  animation: hero-float 3s ease-in-out infinite alternate;
-}
-
-/* Lightweight fallback for reduced-motion / mobile / no-WebGL */
-.hero-three-fallback {
-  background:
-    radial-gradient(circle at 50% 45%, rgba(21, 88, 201, 0.28) 0%, rgba(21, 88, 201, 0.08) 38%, transparent 68%),
-    radial-gradient(circle at 60% 60%, rgba(212, 255, 36, 0.1) 0%, transparent 55%),
-    radial-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px);
-  background-size: auto, auto, 22px 22px;
-}
-
-/* ── Site background HUD (CSS scroll + pointer driven) ── */
-.bg-grid-drift {
-  transform: translate3d(0, calc(var(--scroll, 0) * -8%), 0);
-}
-
-.bg-scanline {
-  transform: translate3d(0, calc(-5vh + var(--scroll, 0) * 110vh), 0);
-  will-change: transform;
-}
-
-.bg-progress {
-  transform: scaleY(var(--scroll, 0));
-  transform-origin: top center;
-}
-
-.bg-spotlight {
-  transform: translate3d(calc(var(--mx, 50vw) - 400px), calc(var(--my, 50vh) - 400px), 0);
-  transition: transform 0.7s var(--ease-out-quint);
-  will-change: transform;
-}
-
-.bg-cross-x {
-  transform: translate3d(0, var(--my, 50vh), 0);
-  transition: transform 0.35s var(--ease-out-quint);
-  will-change: transform;
-}
-
-.bg-cross-y {
-  transform: translate3d(var(--mx, 50vw), 0, 0);
-  transition: transform 0.35s var(--ease-out-quint);
-  will-change: transform;
-}
-
-/* Pointer-reactive layers are rendered only for fine pointers (desktop/laptop). */
-.fine-pointer-only {
+/* ── First-visit intro overlay (shown once per tab via inline script) ── */
+#site-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
   display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background-color: #030407;
+  background-image:
+    radial-gradient(circle at 50% 42%, rgba(21, 88, 201, 0.28) 0%, transparent 58%),
+    radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: auto, 28px 28px;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.35s var(--ease-out-quint),
+    visibility 0s linear 0.35s;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .fine-pointer-only {
-    display: block;
-  }
+/* Flex is kept for "done" too, so the opacity fade can play before it hides. */
+html[data-preloader="show"] #site-preloader,
+html[data-preloader="done"] #site-preloader {
+  display: flex;
 }
 
-.hud-radar-spin {
-  animation: hud-radar-spin 8s linear infinite;
-  transform-origin: center center;
+html[data-preloader="show"] {
+  overflow: hidden;
 }
 
-@keyframes hud-radar-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.hud-pulse-ring {
+html[data-preloader="done"] #site-preloader {
   opacity: 0;
-  animation: hud-pulse 3s var(--ease-out-quint) infinite;
+  visibility: hidden;
+  pointer-events: none;
 }
 
-@keyframes hud-pulse {
-  0% {
-    transform: scale(0.2);
-    opacity: 0.5;
-  }
-  100% {
-    transform: scale(3);
+.site-preloader__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: preloader-in 0.5s var(--ease-out-quint) both;
+}
+
+.site-preloader__mark {
+  position: relative;
+  display: flex;
+  width: 3.5rem;
+  height: 3.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1rem;
+  border: 1px solid rgba(244, 245, 248, 0.14);
+  background: linear-gradient(145deg, rgba(21, 88, 201, 0.28), rgba(8, 11, 20, 0.9));
+  box-shadow: 0 0 28px rgba(21, 88, 201, 0.28);
+}
+
+.site-preloader__initials {
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #f4f5f8;
+}
+
+.site-preloader__dot {
+  position: absolute;
+  right: 0.55rem;
+  bottom: 0.55rem;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: #d4ff24;
+  box-shadow: 0 0 10px #d4ff24;
+}
+
+.site-preloader__name {
+  margin-top: 1.15rem;
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #f4f5f8;
+}
+
+.site-preloader__note {
+  margin-top: 0.35rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8a8f9e;
+}
+
+.site-preloader__track {
+  margin-top: 1.4rem;
+  width: 10rem;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(244, 245, 248, 0.1);
+}
+
+.site-preloader__bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #1558c9, #d4ff24);
+  animation: preloader-bar 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes preloader-in {
+  from {
     opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
-/* ── Social buttons (CSS hover instead of JS spring) ──── */
+@keyframes preloader-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ── Social buttons ──────────────────────────────────── */
 .social-btn {
   transition:
     transform 0.2s var(--ease-out-quint),
@@ -325,14 +317,14 @@ body {
 }
 
 .social-btn:hover {
-  transform: scale(1.08) rotate(var(--hover-rotate, 8deg));
+  transform: scale(1.08) rotate(8deg);
 }
 
 .social-btn:active {
   transform: scale(0.95);
 }
 
-/* ── Skills marquee CSS backdrop (replaces second WebGL scene) ─ */
+/* ── Skills marquee CSS backdrop ────────────────────────── */
 .skills-ambient {
   background-image:
     radial-gradient(circle at 12% 30%, rgba(212, 255, 36, 0.55) 0 1px, transparent 1.6px),
@@ -382,29 +374,6 @@ body {
   background-image: radial-gradient(rgba(21, 88, 201, 0.16) 1px, transparent 1.6px);
   background-size: 32px 32px;
   background-position: 16px 16px;
-}
-
-@keyframes contact-sweep {
-  from {
-    transform: translate3d(-110%, 0, 0);
-  }
-  to {
-    transform: translate3d(110%, 0, 0);
-  }
-}
-
-.contact-sweep {
-  background-image: radial-gradient(rgba(212, 255, 36, 0.55) 1.4px, transparent 1.9px);
-  background-size: 32px 32px;
-  background-position: 16px 16px;
-  mask-image: radial-gradient(ellipse 22% 75% at 50% 50%, black 0%, transparent 72%);
-  -webkit-mask-image: radial-gradient(ellipse 22% 75% at 50% 50%, black 0%, transparent 72%);
-  animation: contact-sweep 6.5s linear infinite;
-}
-
-.contact-glow {
-  transform: translate3d(calc(-50% + var(--gx, 0px)), calc(-50% + var(--gy, 0px)), 0);
-  transition: transform 0.25s ease-out;
 }
 
 /* ── About image parallax (CSS scroll-driven, progressive) ─ */
@@ -500,48 +469,30 @@ body {
     transition: none !important;
   }
 
+  /* The intro overlay is skipped entirely for reduced motion (JS also skips it). */
+  #site-preloader {
+    display: none !important;
+  }
+
+  .site-preloader__inner,
+  .site-preloader__bar {
+    animation: none !important;
+  }
+
   .enter-rise,
   .enter-down,
-  .enter-up,
   .enter-left,
   .enter-right,
   .enter-scale,
   .enter-fade,
-  .hero-scan,
-  .hero-float,
-  .hud-radar-spin,
-  .hud-pulse-ring,
   .skill-shape,
   .filter-card,
-  .tab-panel,
-  .contact-sweep {
+  .tab-panel {
     animation: none !important;
-  }
-
-  .hero-scan,
-  .hud-pulse-ring {
-    opacity: 0 !important;
-  }
-
-  .bg-grid-drift,
-  .bg-scanline,
-  .bg-progress {
-    transform: none;
-  }
-
-  .bg-spotlight,
-  .bg-cross-x,
-  .bg-cross-y,
-  .contact-glow {
-    transition: none;
   }
 
   .about-parallax {
     animation: none !important;
-  }
-
-  .contact-sweep {
-    display: none;
   }
 
   .social-btn:hover,

@@ -8,8 +8,8 @@ import type { AboutSecProps, StatItem } from '@/types';
 /* ─── Defaults ─── */
 const DEFAULT_STATS: StatItem[] = [
   { label: 'Based in', value: 'Karachi, PK', Icon: FiMapPin },
-  { label: 'Role', value: 'Full & MERN @ Digitano', Icon: FiBriefcase },
-  { label: 'Focus', value: 'MERN · React Native', Icon: FiCode },
+  { label: 'Currently', value: 'Full-stack at Digitano', Icon: FiBriefcase },
+  { label: 'Working with', value: 'React, Next.js & React Native', Icon: FiCode },
 ];
 
 const HIGHLIGHTS = ['Haad Sheikh', 'SMIT', 'Hybrid Innovations', 'SmW Global', 'Digitano', 'Karachi'];
@@ -28,10 +28,11 @@ function renderDescription(text: string) {
 
 /** Split title at first "with" — lead white, tail gradient */
 function renderTitle(title: string) {
-  const match = title.match(/\s+with\s+/i);
+  const clean = title.replace(/\.$/, '');
+  const match = clean.match(/\s+with\s+/i);
   if (match && match.index && match.index > 0) {
-    const lead = title.slice(0, match.index).trim();
-    const tail = title.slice(match.index + match[0].length).trim();
+    const lead = clean.slice(0, match.index).trim();
+    const tail = clean.slice(match.index + match[0].length).trim();
     return (
       <>
         {lead}{' '}
@@ -42,20 +43,20 @@ function renderTitle(title: string) {
       </>
     );
   }
-  return <>{title}<span className="text-[#D4FF24]">.</span></>;
+  return <>{clean}<span className="text-[#D4FF24]">.</span></>;
 }
 
 /* ─── Component ─── */
 export default function AboutSec({
-  badge = 'About',
-  title = 'ENGINEERING DIGITAL PRODUCTS WITH PRECISION, PERFORMANCE & PURPOSE',
+  badge = 'A little about me',
+  title = 'I build web and mobile apps that feel simple to use.',
   description = '',
   imageSrc = '/Images/mypic.webp',
-  imageAlt = 'Haad Sheikh — Full & MERN Stack Developer',
+  imageAlt = 'Haad Sheikh, full-stack developer in Karachi',
   stats = DEFAULT_STATS,
-  availability = 'Open to opportunities',
-  ctaPrimary = { label: 'Read full story', href: '/about' },
-  ctaSecondary = { label: 'Get in touch', href: '/contact' },
+  availability = 'Open to new work',
+  ctaPrimary = { label: 'Read my story', href: '/about' },
+  ctaSecondary = { label: 'Say hello', href: '/contact' },
 }: AboutSecProps) {
   return (
     <section className="relative z-10 px-6 py-20 sm:px-10 lg:px-16 max-w-7xl mx-auto">

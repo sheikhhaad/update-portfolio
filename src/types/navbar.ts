@@ -10,5 +10,4 @@ export interface SocialLink {
   name: string;
   url: string;
   icon: IconType;
-  hoverColor: string;
 }
